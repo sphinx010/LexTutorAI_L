@@ -108,8 +108,8 @@ export default function Engine() {
           </div>
           <div className="lx-proof-copy">
             <p className="lx-statement-s" data-reveal>
-              The engine is not tied to one exam. Draft Lab already checks every component of 43 court processes against
-              the drafting rules that govern them, whatever the matter.
+              The engine is not tied to one exam. Draft Lab already checks every component of 77 court processes, deeds,
+              resolutions and practice forms against the drafting rules that govern them, whatever the matter.
             </p>
             <dl className="lx-stats">
               {engine.stats.map((s) => (

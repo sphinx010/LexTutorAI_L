@@ -14,7 +14,7 @@ const geist = localFont({
 export const metadata: Metadata = {
   title: "LexTutor — Legal work, checked against the law it answers to",
   description:
-    "LexTutor audits legal drafts and procedural matters against the rules and authorities that govern them. Demonstrated across the Nigerian Bar Finals, 2010–2025.",
+    "LexTutor audits legal drafts and procedural matters against the rules and authorities that govern them. Live across all five Nigerian Bar Finals courses, 2009–2026.",
   icons: {
     icon: "/images/logo/LT_logo_type_1_white_L_gold_T.svg",
   },
