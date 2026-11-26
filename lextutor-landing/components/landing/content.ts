@@ -1,6 +1,6 @@
 // Landing copy, kept apart from layout so words change in one place.
 // Product lines are the app's own copy; counts come from the app's data (topic-frequency API,
-// Draft Lab process library, /api/courses) as of 2026-10-27. Law is quoted from the local
+// Draft Lab process library, /api/courses) as of 2026-11-26. Law is quoted from the local
 // High Court of Lagos State (Civil Procedure) Rules 2019 text.
 
 export const CONTACT_EMAIL = "paul@lextutor.online";
@@ -17,7 +17,7 @@ export const hero = {
   label: "Legal evaluation engine",
   lines: ["Legal work,", "checked against", "the law it answers to."],
   lede: "LexTutor audits legal drafts and procedural matters against the rules and authorities that govern them.",
-  proof: "Demonstrated across the Nigerian Bar Finals, 2010 to 2025.",
+  proof: "Live across all five Nigerian Bar Finals courses, 2009 to 2026.",
   primary: "Request access",
   secondary: "See the workspaces",
 };
@@ -43,7 +43,7 @@ export const workspaces: Workspace[] = [
     n: "01",
     verb: "Answer",
     name: "Paper Practice",
-    line: "Every Bar Finals question, 2010 to 2025. Lexa reads your answer, names the fatal omission, and places you from Not quite to Exam-ready.",
+    line: "Every Bar Finals question across all five courses, 2009 to 2026. Lexa reads your answer, names the fatal omission, and places you from Not quite to Exam-ready.",
     fact: "Court and procedure · Omission and consequence · Authority and pinpoint",
   },
   {
@@ -59,8 +59,8 @@ export const workspaces: Workspace[] = [
     n: "03",
     verb: "Build",
     name: "Draft Lab",
-    line: "Draft any court process. Every component is checked against the drafting rules that govern it, whatever the matter.",
-    fact: "10 categories · 43 court processes",
+    line: "Draft any court process or legal instrument. Every component is checked against the drafting rules that govern it, whatever the matter.",
+    fact: "5 courses · 77 court processes and legal instruments",
   },
   {
     id: "review",
@@ -126,9 +126,9 @@ export const engine = {
     },
   ],
   stats: [
-    { value: 18, suffix: "", label: "Civil sittings traced, 2010 to 2025" },
-    { value: 15, suffix: "", label: "Civil topics mapped question by question" },
-    { value: 43, suffix: "", label: "Court processes checked in Draft Lab" },
+    { value: 89, suffix: "", label: "Bar Finals sittings traced, 2009 to 2026" },
+    { value: 75, suffix: "", label: "Bar Finals topics mapped question by question" },
+    { value: 77, suffix: "", label: "Court processes and legal instruments in Draft Lab" },
   ],
 };
 
@@ -138,9 +138,9 @@ export const courses = {
   rows: [
     { name: "Civil Litigation", status: "Live", tags: [] },
     { name: "Criminal Litigation", status: "Live", tags: [] },
-    { name: "Corporate Law Practice", status: "Next", tags: [] },
-    { name: "Property Law Practice", status: "Next", tags: [] },
-    { name: "Professional Ethics", status: "Next", tags: [] },
+    { name: "Corporate Law Practice", status: "Live", tags: [] },
+    { name: "Property Law Practice", status: "Live", tags: [] },
+    { name: "Professional Ethics", status: "Live", tags: [] },
   ],
 };
 
