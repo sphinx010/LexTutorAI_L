@@ -20,7 +20,7 @@ export const viewport: Viewport = {
 };
 
 // Card B, the crystal (founder, 2026-12-16). The version changes with the card: crawlers keep an image by its address.
-const SHARE_CARD = "https://app.lextutor.online/assets/branding/lextutor-share-card.jpg?v=2";
+const SHARE_CARD = "https://app.lextutor.online/assets/branding/lextutor-share-crystal.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lextutor.online"),
