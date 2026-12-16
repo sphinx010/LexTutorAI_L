@@ -19,7 +19,8 @@ export const viewport: Viewport = {
   themeColor: "#1c0a04",
 };
 
-const SHARE_CARD = "https://app.lextutor.online/assets/branding/lextutor-share-card.jpg";
+// Card B, the crystal (founder, 2026-12-16). The version changes with the card: crawlers keep an image by its address.
+const SHARE_CARD = "https://app.lextutor.online/assets/branding/lextutor-share-card.jpg?v=2";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lextutor.online"),
