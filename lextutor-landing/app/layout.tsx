@@ -19,11 +19,13 @@ export const viewport: Viewport = {
   themeColor: "#1c0a04",
 };
 
+const SHARE_CARD = "https://app.lextutor.online/assets/branding/lextutor-share-card.jpg";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://lextutor.online"),
   title: "LexTutor: Train the judgment the exam demands",
   description:
-    "LexTutor (lextutor.online) is a written theory and legal drafting evaluation platform proven across all five Nigerian Law School Bar Part II courses: 2,972 past question parts (2009 to 2026), 576 Draft Lab exercises, 79 indexed Nigerian statutes and rules of court, and 415 landmark cases read in full judgment or law report.",
+    "LexTutor (lextutor.online) is a written theory and legal drafting evaluation platform proven across all five Nigerian Law School Bar Part II courses: 2,972 past question parts (2009 to 2026), 576 Draft Lab exercises, 79 indexed Nigerian statutes and rules of court, and 415 cases read in the full judgment or law report.",
   alternates: {
     canonical: "/",
   },
@@ -37,29 +39,32 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
     },
   },
+  // Link previews: card A and one line for a first-time reader (founder, 2026-12-16; the link goes to the
+  // Assistant Director-General of the Nigerian Law School). The card says the promise; the title is the name.
+  // The card is read from the app, which serves it on every deploy: a path here would resolve against
+  // metadataBase (lextutor.online), which a preview deploy does not serve. No og:url, so a preview link
+  // describes the page it opens; the canonical link still names lextutor.online.
   openGraph: {
     type: "website",
     siteName: "LexTutor",
-    title: "LexTutor: Train the judgment the exam demands",
-    description:
-      "Build procedural fluency to Nigerian Law School examinable standards using actual Bar examination papers (2009 to 2026), Draft Lab court processes, and line-by-line Lexa Points anchored to primary Nigerian statutes and report-verified judicial precedent.",
-    url: "https://lextutor.online/",
+    title: "LexTutor",
+    description: "Written answers and drafting for the Bar Final Examinations, reviewed against Nigerian law.",
     locale: "en_NG",
     images: [
       {
-        url: "/landing/og-cover.jpg",
-        width: 2880,
-        height: 1800,
-        alt: "LexTutor: Train the judgment the exam demands",
+        url: SHARE_CARD,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "LexTutor. Train the judgment the exam demands.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "LexTutor: Train the judgment the exam demands",
-    description:
-      "Build procedural fluency to Nigerian Law School examinable standards across all five Bar Part II courses, 2009 to 2026.",
-    images: ["/landing/og-cover.jpg"],
+    title: "LexTutor",
+    description: "Written answers and drafting for the Bar Final Examinations, reviewed against Nigerian law.",
+    images: [SHARE_CARD],
   },
   icons: {
     icon: [
