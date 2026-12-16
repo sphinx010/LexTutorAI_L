@@ -6,7 +6,6 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Headings and statements marked data-reveal rise into place once as they enter.
 export default function Reveals() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -15,12 +14,13 @@ export default function Reveals() {
         gsap.to(el, {
           opacity: 1,
           y: 0,
-          duration: 1,
+          duration: 0.95,
           ease: "expo.out",
-          scrollTrigger: { trigger: el, start: "top 86%", once: true },
+          scrollTrigger: { trigger: el, start: "top 88%", once: true },
         });
       });
     });
   });
+
   return null;
 }

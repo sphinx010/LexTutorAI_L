@@ -8,34 +8,46 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll() {
-    useEffect(() => {
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            orientation: "vertical",
-            gestureOrientation: "vertical",
-            smoothWheel: true,
-            wheelMultiplier: 1,
-            touchMultiplier: 2,
-        });
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-        const onLenisScroll = () => ScrollTrigger.update();
-        lenis.on("scroll", onLenisScroll);
+    const lenis = new Lenis({
+      lerp: 0.1,
+      wheelMultiplier: 0.92,
+      orientation: "vertical",
+      gestureOrientation: "vertical",
+      smoothWheel: true,
+    });
 
-        const update = (time: number) => {
-            // GSAP ticker time is in seconds; Lenis expects milliseconds.
-            lenis.raf(time * 1000);
-        };
+    const onLenisScroll = () => ScrollTrigger.update();
+    lenis.on("scroll", onLenisScroll);
 
-        gsap.ticker.add(update);
-        gsap.ticker.lagSmoothing(0);
+    const update = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
 
-        return () => {
-            gsap.ticker.remove(update);
-            lenis.off("scroll", onLenisScroll);
-            lenis.destroy();
-        };
-    }, []);
+    const onAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!target) return;
+      const id = target.getAttribute("href");
+      if (!id || id.length <= 1) return;
+      const dest = document.querySelector<HTMLElement>(id);
+      if (!dest) return;
+      e.preventDefault();
+      lenis.scrollTo(dest, { offset: id === "#top" ? 0 : -24 });
+    };
 
-    return null;
+    document.addEventListener("click", onAnchorClick);
+
+    return () => {
+      document.removeEventListener("click", onAnchorClick);
+      gsap.ticker.remove(update);
+      lenis.off("scroll", onLenisScroll);
+      lenis.destroy();
+    };
+  }, []);
+
+  return null;
 }
