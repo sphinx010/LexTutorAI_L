@@ -1,4 +1,5 @@
 import Nav from "@/components/landing/Nav";
+import Room from "@/components/landing/Room";
 import Hero from "@/components/landing/Hero";
 import Install from "@/components/landing/Install";
 import Proof from "@/components/landing/Proof";
@@ -15,7 +16,8 @@ export default function Home() {
     <>
       <Nav />
       <main id="top">
-        <div className="lx-ch-ember lx-grain">
+        <div className="lx-ch-ember lx-opening">
+          <Room />
           <Hero />
           <Install />
           <Proof />

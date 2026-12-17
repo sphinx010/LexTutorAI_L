@@ -76,8 +76,9 @@ export const metadata: Metadata = {
   },
 };
 
-// Before paint: arm entrance states only when motion is allowed, so a still page shows everything.
-const bootScript = `(function(){if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('lx-motion');})();`;
+// Before paint: arm entrance states only when motion is allowed, so a still page shows everything. If the page's scripts
+// have not come alive in six seconds, everything is shown as it is.
+const bootScript = `(function(){if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('lx-motion');setTimeout(function(){if(d.dataset.lxLive===undefined)d.classList.remove('lx-motion')},6000)}})();`;
 
 export default function RootLayout({
   children,

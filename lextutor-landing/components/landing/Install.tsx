@@ -1,49 +1,27 @@
 "use client";
 
-import { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef, useState } from "react";
 import Button, { TextLink } from "./Button";
 import { APP_HREF, INSTALL_HREF } from "./content";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+import { whileSeen } from "./seen";
 
 // Straight after the hero (founder, 2026-12-17: "we need that install stuff in view").
 export default function Install() {
   const root = useRef<HTMLElement>(null);
   const [instStep, setInstStep] = useState(0);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        let timer: number | undefined;
-        let step = 0;
-
-        // The three beats play while the section is on screen.
-        const st = ScrollTrigger.create({
-          trigger: root.current,
-          start: "top 78%",
-          end: "bottom top",
-          onToggle: (self) => {
-            window.clearInterval(timer);
-            if (!self.isActive) return;
-            timer = window.setInterval(() => {
-              step = (step + 1) % 3;
-              setInstStep(step);
-            }, 2600);
-          },
-        });
-
-        return () => {
-          window.clearInterval(timer);
-          st.kill();
-        };
-      });
-    },
-    { scope: root }
-  );
+  // The three beats play while the section is on screen.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let timer = 0;
+    return whileSeen(
+      root.current,
+      () => {
+        timer = window.setInterval(() => setInstStep((step) => (step + 1) % 3), 2600);
+      },
+      () => window.clearInterval(timer)
+    );
+  }, []);
 
   return (
     <section ref={root} id="install" className="lx-section lx-close-section lx-install" aria-labelledby="lx-install-title">

@@ -2,11 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { onceSeen } from "./seen";
 import { premiseCopy } from "./content";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 export default function Proof() {
   const root = useRef<HTMLDivElement>(null);
@@ -104,14 +104,9 @@ export default function Proof() {
         const proxy = { v: 0 };
         const proofTl = gsap.timeline({
           paused: true,
-          scrollTrigger: {
-            trigger: proofBandRef.current,
-            start: "top 72%",
-            once: true,
-            onEnter: () => {
-              drawLeader();
-              proofTl.play();
-            },
+          // Set down as ordinary text once it has arrived.
+          onComplete: () => {
+            gsap.set([proofNoteRef.current, proofRuleRef.current], { clearProps: "opacity,transform" });
           },
         });
 
@@ -130,6 +125,15 @@ export default function Proof() {
           )
           .to(proofNoteRef.current, { opacity: 1, y: 0, duration: 0.65, ease: "expo.out" }, 0.72)
           .to(proofRuleRef.current, { opacity: 1, y: 0, duration: 0.75, ease: "expo.out" }, 0.92);
+
+        return onceSeen(
+          proofBandRef.current,
+          () => {
+            drawLeader();
+            proofTl.play();
+          },
+          "0px 0px -28% 0px"
+        );
       });
 
       mm.add("(prefers-reduced-motion: reduce)", () => {

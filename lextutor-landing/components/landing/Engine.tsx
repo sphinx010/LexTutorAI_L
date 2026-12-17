@@ -2,10 +2,10 @@
 
 import { useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { onceSeen } from "./seen";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 export default function Engine() {
   const root = useRef<HTMLElement>(null);
@@ -14,34 +14,20 @@ export default function Engine() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.to(".lx-tier-rule", {
-          scaleX: 1,
-          duration: 1,
-          ease: "expo.out",
-          stagger: 0.14,
-          scrollTrigger: { trigger: ".lx-tiers", start: "top 78%", once: true },
-        });
-        gsap.to(".lx-tier-body", {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          ease: "power3.out",
-          stagger: 0.14,
-          scrollTrigger: { trigger: ".lx-tiers", start: "top 78%", once: true },
-        });
+        const stops: (() => void)[] = [];
         gsap.utils.toArray<HTMLElement>(".lx-stat-n").forEach((el) => {
           const end = Number(el.dataset.value);
           const o = { v: 0 };
-          gsap.to(o, {
+          stops.push(onceSeen(el, () => gsap.to(o, {
             v: end,
             duration: 1.35,
             ease: "power2.out",
-            scrollTrigger: { trigger: el, start: "top 86%", once: true },
             onUpdate: () => {
               el.textContent = Math.round(o.v).toLocaleString("en-US");
             },
-          });
+          }), "0px 0px -14% 0px"));
         });
+        return () => stops.forEach((stop) => stop());
       });
     },
     { scope: root }
@@ -66,7 +52,7 @@ export default function Engine() {
           </div>
         </div>
 
-        <div className="lx-wrap lx-split lx-tiers">
+        <div className="lx-wrap lx-split lx-tiers" data-seen>
           <span className="lx-split-side" aria-hidden="true" />
           <ol className="lx-tier-list lx-split-main">
             <li className="lx-tier">

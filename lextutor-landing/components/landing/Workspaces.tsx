@@ -2,12 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { whileSeen } from "./seen";
 import { TextLink } from "./Button";
 import { WORKSPACES_HREF, dtcData, spotlightSteps, workspaceIndex } from "./content";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 const DTC_HIGHLIGHTS = [19, 16, 14, 12, 9, 6, 3, 0];
 const DRV_WORDS = ["Solid", "Strong", "Exam-ready"] as const;
@@ -223,102 +223,63 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
   useEffect(() => {
     const onResize = () => computeDtcTagX(dtcIdx);
     window.addEventListener("resize", onResize);
-    return () => {
-      window.removeEventListener("resize", onResize);
-      stopQc();
-    };
-  }, [dtcIdx, computeDtcTagX, stopQc]);
+    return () => window.removeEventListener("resize", onResize);
+  }, [dtcIdx, computeDtcTagX]);
 
   useGSAP(
     () => {
-      const intervals: number[] = [];
       const mm = gsap.matchMedia();
 
       // Sticky left workspace rail active tracking
-      const wsCards = gsap.utils.toArray<HTMLElement>(".lx-ws-card");
-      wsCards.forEach((card, i) => {
-        ScrollTrigger.create({
-          trigger: card,
-          start: "top 52%",
-          end: "bottom 52%",
-          onToggle: (s) => {
-            if (s.isActive) setActiveNav(i);
-          },
-        });
-      });
+      const stops = gsap.utils
+        .toArray<HTMLElement>(".lx-ws-card")
+        .map((card, i) => whileSeen(card, () => setActiveNav(i), undefined, "-52% 0px -47% 0px"));
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        ScrollTrigger.create({
-          trigger: "#answerStage",
-          start: "top 78%",
-          once: true,
-          onEnter: () => playQcShow(),
-        });
-
-        ScrollTrigger.create({
-          trigger: "#dtcEmbed",
-          start: "top 90%",
-          once: true,
-          onEnter: () => {
-            const cObj = { v: 0 };
-            gsap.to(cObj, {
-              v: 17,
-              duration: 1.0,
-              ease: "power2.out",
-              onUpdate: () => {
-                if (dtcSetNumRef.current) dtcSetNumRef.current.textContent = String(Math.round(cObj.v));
-              },
-            });
-            gsap.fromTo("#dtcCols .dtc-up, #dtcCols .dtc-dn", { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: "expo.out", stagger: 0.018 });
-            let hi = 0;
-            intervals.push(
-              window.setInterval(() => {
-                setDtcIdx(DTC_HIGHLIGHTS[hi % DTC_HIGHLIGHTS.length]);
-                hi++;
-              }, 2200)
-            );
-          },
-        });
-
-        ScrollTrigger.create({
-          trigger: "#dlxSpot",
-          start: "top 78%",
-          once: true,
-          onEnter: () => {
-            let si = 0;
-            intervals.push(
-              window.setInterval(() => {
-                si = (si + 1) % spotlightSteps.length;
-                setSpotIdx(si);
-              }, 3400)
-            );
-          },
-        });
-
-        ScrollTrigger.create({
-          trigger: "#drvEmbed",
-          start: "top 78%",
-          once: true,
-          onEnter: () => {
-            let fi = 0;
-            intervals.push(
-              window.setInterval(() => {
-                fi = (fi + 1) % 3;
-                setDrvIdx(fi);
-              }, 2900)
-            );
-          },
-        });
-
-        return () => {
-          intervals.forEach((id) => window.clearInterval(id));
-          stopQc();
+        // Each demo plays while it is on screen, and rests when it is not.
+        const demo = (sel: string, ms: number, next: () => void, first?: () => void) => {
+          let timer = 0;
+          return whileSeen(
+            root.current?.querySelector(sel) ?? null,
+            () => {
+              first?.();
+              first = undefined;
+              timer = window.setInterval(next, ms);
+            },
+            () => window.clearInterval(timer)
+          );
         };
+        let hi = 0;
+        const demos = [
+          whileSeen(root.current?.querySelector("#answerStage") ?? null, playQcShow, stopQc),
+          demo(
+            "#dtcEmbed",
+            2200,
+            () => setDtcIdx(DTC_HIGHLIGHTS[hi++ % DTC_HIGHLIGHTS.length]),
+            () => {
+              const count = { v: 0 };
+              gsap.to(count, {
+                v: 17,
+                duration: 1.0,
+                ease: "power2.out",
+                onUpdate: () => {
+                  if (dtcSetNumRef.current) dtcSetNumRef.current.textContent = String(Math.round(count.v));
+                },
+              });
+              gsap.fromTo("#dtcCols .dtc-up, #dtcCols .dtc-dn", { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: "expo.out", stagger: 0.018 });
+            }
+          ),
+          demo("#dlxSpot", 3400, () => setSpotIdx((i) => (i + 1) % spotlightSteps.length)),
+          demo("#drvEmbed", 2900, () => setDrvIdx((i) => (i + 1) % 3)),
+        ];
+        return () => demos.forEach((stop) => stop());
       });
 
       mm.add("(prefers-reduced-motion: reduce)", () => {
         if (qcBeatsRef.current) qcBeatsRef.current.style.display = "none";
       });
+
+      return () => stops.forEach((stop) => stop());
     },
     { scope: root }
   );

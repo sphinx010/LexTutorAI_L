@@ -1,12 +1,4 @@
-"use client";
-
-import { useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { APP_HREF, FOUNDER_EMAIL, INSTALL_HREF, PRIVACY_HREF, TERMS_HREF, footerItems } from "./content";
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const WORDMARK_LETTERS = [
   { ch: "L", gold: false },
@@ -20,27 +12,8 @@ const WORDMARK_LETTERS = [
 ];
 
 export default function Footer() {
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Monumental Rising LexTutor Wordmark at Footer (triggers reliably on phones too)
-        gsap.to(".lx-mark-letter", {
-          y: 0,
-          duration: 1.15,
-          ease: "expo.out",
-          stagger: 0.05,
-          scrollTrigger: { trigger: "#lxWordmark", start: "top bottom", once: true },
-        });
-      });
-    },
-    { scope: root }
-  );
-
   return (
-    <footer ref={root} className="lx-foot">
+    <footer className="lx-foot">
       <div className="lx-wrap lx-foot-row">
         <span>© 2026 LexTutor</span>
         <nav aria-label="Footer">
@@ -56,7 +29,7 @@ export default function Footer() {
         </nav>
         <a href={`mailto:${FOUNDER_EMAIL}`}>{FOUNDER_EMAIL}</a>
       </div>
-      <p className="lx-wordmark" id="lxWordmark" aria-hidden="true">
+      <p className="lx-wordmark" id="lxWordmark" data-seen aria-hidden="true">
         {WORDMARK_LETTERS.map((item, idx) => (
           <span key={`${item.ch}-${idx}`} className="lx-mark-mask">
             <span className={`lx-mark-letter${item.gold ? " is-gold" : ""}`}>{item.ch}</span>
