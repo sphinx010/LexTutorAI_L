@@ -29,10 +29,11 @@ export default function SmoothScroll() {
     gsap.ticker.lagSmoothing(0);
 
     const onAnchorClick = (e: MouseEvent) => {
-      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
-      if (!target) return;
-      const id = target.getAttribute("href");
-      if (!id || id.length <= 1) return;
+      // A link to a place on this page, written "#install" or "/#install"; on any other page it is an ordinary link.
+      const target = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href*="#"]');
+      if (!target || target.origin !== window.location.origin || target.pathname !== window.location.pathname) return;
+      const id = target.hash;
+      if (id.length <= 1) return;
       const dest = document.querySelector<HTMLElement>(id);
       if (!dest) return;
       e.preventDefault();

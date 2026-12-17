@@ -1,13 +1,15 @@
 import Nav from "@/components/landing/Nav";
 import Hero from "@/components/landing/Hero";
-import Premise from "@/components/landing/Premise";
+import Install from "@/components/landing/Install";
+import Proof from "@/components/landing/Proof";
 import Workspaces from "@/components/landing/Workspaces";
-import Engine from "@/components/landing/Engine";
+import Detail from "@/components/landing/Detail";
 import Courses from "@/components/landing/Courses";
-import Library from "@/components/landing/Library";
 import Founder from "@/components/landing/Founder";
+import Footer from "@/components/landing/Footer";
 import Reveals from "@/components/landing/Reveals";
 
+// Product-led with install early (founder, 2026-12-17). The engine, the library and the questions have pages of their own.
 export default function Home() {
   return (
     <>
@@ -15,13 +17,16 @@ export default function Home() {
       <main id="top">
         <div className="lx-ch-ember lx-grain">
           <Hero />
-          <Premise />
+          <Install />
+          <Proof />
         </div>
         <Workspaces />
-        <Engine />
+        <Detail />
         <Courses />
-        <Library />
-        <Founder />
+        <div className="lx-ch-ember lx-grain lx-closing">
+          <Founder />
+          <Footer />
+        </div>
       </main>
       <Reveals />
     </>

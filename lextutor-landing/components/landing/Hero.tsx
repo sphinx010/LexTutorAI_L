@@ -17,12 +17,7 @@ export default function Hero() {
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap
-          .timeline({ defaults: { ease: "expo.out" } })
-          .to(".lx-h1-line > span", { y: 0, duration: 1.15, stagger: 0.09 }, 0.08)
-          .to(".lx-hero-fade", { opacity: 1, y: 0, duration: 0.85, stagger: 0.07 }, 0.45)
-          .to(".lx-stage-wrap", { opacity: 1, y: 0, duration: 1.1 }, 0.58);
-
+        // The hero's own opening is in landing.css, so it plays at first paint and waits for no script.
         gsap.fromTo(
           "#heroFrame",
           { scale: 0.93 },

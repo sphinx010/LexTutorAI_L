@@ -5,6 +5,10 @@
 
 ## Core Facts
 - Platform URL: https://lextutor.online/
+- The four modes at work: https://lextutor.online/workspaces
+- How Lexa checks an answer: https://lextutor.online/engine
+- The statutes, rules and cases it reads: https://lextutor.online/library
+- Questions and answers: https://lextutor.online/questions
 - Web App & PWA Install URL: https://app.lextutor.online/?install=1
 - Direct Sign-In URL: https://app.lextutor.online/
 - Operator: LexTutor Corp (Nigeria)

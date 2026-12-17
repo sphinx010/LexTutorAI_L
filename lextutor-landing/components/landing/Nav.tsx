@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Button from "./Button";
-import { APP_HREF, INSTALL_HREF, navItems } from "./content";
+import { APP_HREF, HOME_HREF, INSTALL_HREF, navItems } from "./content";
 
-export default function Nav() {
+export default function Nav({ page = false }: { page?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -15,9 +15,9 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className={`lx-nav${scrolled ? " is-scrolled" : ""}`} id="lxNav">
+    <header className={`lx-nav${scrolled || page ? " is-scrolled" : ""}`} id="lxNav">
       <div className="lx-wrap lx-nav-inner">
-        <a className="lx-brand" href="#top" aria-label="LexTutor home">
+        <a className="lx-brand" href={page ? HOME_HREF : "#top"} aria-label="LexTutor home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/landing/art/lextutor_lt_logo_white.svg" alt="" width={22} height={22} />
           <span>

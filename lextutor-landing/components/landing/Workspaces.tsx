@@ -4,14 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { dtcData, spotlightSteps, workspaceIndex } from "./content";
+import { TextLink } from "./Button";
+import { WORKSPACES_HREF, dtcData, spotlightSteps, workspaceIndex } from "./content";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const DTC_HIGHLIGHTS = [19, 16, 14, 12, 9, 6, 3, 0];
 const DRV_WORDS = ["Solid", "Strong", "Exam-ready"] as const;
 
-export default function Workspaces() {
+// On the landing a phone reads the four modes in brief, with one way on to the page that shows each of them at work
+// ("page"); a wider screen has both in one place.
+export default function Workspaces({ page = false }: { page?: boolean }) {
+  const Title = page ? "h1" : "h2";
   const root = useRef<HTMLElement>(null);
   const qcStageRef = useRef<HTMLDivElement>(null);
   const qcBeatsRef = useRef<HTMLDivElement>(null);
@@ -45,7 +49,7 @@ export default function Workspaces() {
     stopQc();
     const qcStage = qcStageRef.current;
     const qcBeats = qcBeatsRef.current;
-    if (!qcStage || !qcBeats) return;
+    if (!qcStage || !qcBeats || !qcStage.getClientRects().length) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       qcBeats.style.display = "none";
       return;
@@ -324,16 +328,16 @@ export default function Workspaces() {
   const drvLvlIdx = 2 + (drvIdx % 3);
 
   return (
-    <section ref={root} id="workspaces" className="lx-section lx-ch-green" aria-labelledby="lx-ws-title">
+    <section ref={root} id="workspaces" className={`lx-section lx-ch-green${page ? "" : " is-brief"}`} aria-labelledby="lx-ws-title">
       <div className="lx-cols" aria-hidden="true" />
       <div className="lx-wrap lx-ws-grid">
         <div className="lx-ws-side">
           <div className="lx-ws-sticky">
-            <h2 id="lx-ws-title" className="lx-h2" data-reveal>
+            <Title id="lx-ws-title" className="lx-h2" data-reveal>
               Four modes.
               <br />
               <span className="lx-accent">One engine.</span>
-            </h2>
+            </Title>
             <p className="lx-body lx-ws-intro" data-reveal>
               One coherent system pointed at the four movements of written examination work: an answer, a topic’s
               history, a formal court document, and a pinpoint review.
@@ -993,6 +997,12 @@ export default function Workspaces() {
               </p>
             </div>
           </article>
+
+          {!page && (
+            <p className="lx-ws-more">
+              <TextLink href={WORKSPACES_HREF}>See each mode at work</TextLink>
+            </p>
+          )}
         </div>
       </div>
     </section>

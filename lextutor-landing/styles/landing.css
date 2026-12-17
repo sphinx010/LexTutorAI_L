@@ -298,7 +298,9 @@ button {
   position: relative;
   padding-top: calc(var(--nav-h) + clamp(44px, 7.5vh, 102px));
   padding-bottom: clamp(44px, 6vh, 84px);
-  overflow: clip;
+  /* Cut at the sides only: the light and the devices’ shadow run on into the install section. */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 .lx-hero-art {
   position: absolute;
@@ -1210,33 +1212,6 @@ button {
 .lx-tier p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--muted); }
 .lx-tier-ex { font-family: var(--mono); font-size: 12px; line-height: 1.55; color: var(--ink); padding-left: 14px; border-left: 1px solid rgba(122, 22, 34, 0.34); }
 
-.lx-bench {
-  margin-top: clamp(80px, 9vw, 128px);
-  padding-top: clamp(64px, 7vw, 96px);
-  border-top: 1px solid rgba(42, 11, 16, 0.16);
-}
-.lx-bench-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
-  margin-top: 36px;
-  border-top: 1px solid rgba(42, 11, 16, 0.20);
-  border-bottom: 1px solid rgba(42, 11, 16, 0.20);
-}
-.lx-bench-cell {
-  padding: 28px 28px 28px 0;
-  border-bottom: 1px solid rgba(42, 11, 16, 0.12);
-}
-.lx-bench-cell:nth-child(odd) { padding-right: 34px; border-right: 1px solid rgba(42, 11, 16, 0.14); }
-.lx-bench-cell:nth-child(even) { padding-left: 34px; padding-right: 0; }
-.lx-bench-cell:nth-last-child(-n+2) { border-bottom: 0; }
-.lx-bench-num {
-  display: block; margin-bottom: 8px; font-family: var(--mono); font-size: 10.5px;
-  letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent);
-}
-.lx-bench-cell h3 { margin: 0 0 12px; font-family: var(--display); font-size: 22px; font-weight: 500; letter-spacing: -0.024em; color: var(--ink); }
-.lx-bench-cell p { margin: 0; font-size: 15.5px; line-height: 1.56; color: var(--muted); }
-.lx-bench-cite { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(42, 11, 16, 0.10); font-family: var(--mono); font-size: 11px; color: var(--accent); }
 
 .lx-proof {
   display: grid;
@@ -1410,7 +1385,7 @@ button {
 /* Cases: verified authorities in two rows travelling against each other with the scroll */
 .lx-cases { padding-bottom: clamp(8px, 1vw, 16px); }
 .lx-cases-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; padding-top: clamp(44px, 5.5vw, 76px); row-gap: 12px; }
-.lx-cases-head h3 { grid-column: 1 / span 4; margin: 0; font-family: var(--display); font-size: clamp(26px, 2.5vw, 38px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.06; }
+.lx-cases-head :is(h2, h3) { grid-column: 1 / span 4; margin: 0; font-family: var(--display); font-size: clamp(26px, 2.5vw, 38px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.06; }
 .lx-cases-head p { grid-column: 5 / span 5; margin: 0.5em 0 0; font-size: 15.5px; line-height: 1.55; color: var(--muted); max-width: 52ch; }
 .lx-cites {
   position: relative;
@@ -1580,12 +1555,11 @@ button {
 .lx-demo-scene.on .lx-sc3-ring { animation: lxTap 1.6s var(--ease-out) 0.45s infinite; }
 .lx-end-url { margin-top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--quiet); }
 
+/* Install, straight after the hero: the room the hero already stands in */
+.lx-install { padding-block: clamp(64px, 8vw, 116px) clamp(72px, 8vw, 120px); }
+
 /* Founder Signature Strip ("Founder & Legal Engineer") */
-.lx-founder-strip {
-  margin-top: clamp(76px, 9vw, 128px);
-  padding-top: clamp(44px, 5vw, 68px);
-  border-top: 1px solid rgba(255, 244, 234, 0.14);
-}
+.lx-founder { padding-block: clamp(84px, 9vw, 136px) clamp(56px, 6vw, 88px); }
 .lx-founder-name {
   margin: 0; font-family: var(--display); font-size: clamp(24px, 3.2vw, 48px);
   font-weight: 500; letter-spacing: -0.03em; color: #fff4ea;
@@ -1624,8 +1598,14 @@ button {
 .lx-mark-letter.is-gold { color: rgba(210, 180, 129, 0.34); }
 
 /* ── Pre-Paint Motion States ────────────────────────────── */
-.lx-motion .lx-h1-line > span { transform: translateY(112%); }
-.lx-motion .lx-hero-fade, .lx-motion .lx-stage-wrap { opacity: 0; transform: translateY(20px); }
+/* The hero opens by itself at first paint: on a slow line it is read before the page's scripts arrive. */
+.lx-motion .lx-h1-line > span { animation: lxLine 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+.lx-motion .lx-h1-line + .lx-h1-line > span { animation-delay: 0.17s; }
+.lx-motion .lx-hero-fade { animation: lxArrive 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+.lx-motion .lx-hero-actions { animation-delay: 0.42s; }
+.lx-motion .lx-stage-wrap { animation: lxArrive 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.48s both; }
+@keyframes lxLine { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes lxArrive { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
 .lx-motion [data-reveal] { opacity: 0; transform: translateY(26px); }
 .lx-motion .lx-tier-rule { transform: scaleX(0); }
 .lx-motion .lx-tier-body { opacity: 0; transform: translateY(18px); }
@@ -1642,7 +1622,7 @@ button {
 }
 
 @media (max-width: 900px) {
-  .lx-split, .lx-ws-grid, .lx-proof, .lx-hero-foot, .lx-proof-grid, .lx-ledger, .lx-install-grid, .lx-bench-grid, .drv-g {
+  .lx-split, .lx-ws-grid, .lx-proof, .lx-hero-foot, .lx-proof-grid, .lx-ledger, .lx-install-grid, .drv-g {
     grid-template-columns: minmax(0, 1fr);
   }
   .lx-split > .lx-split-side, .lx-split > .lx-split-main,
@@ -1653,21 +1633,24 @@ button {
     grid-column: 1; grid-row: auto;
   }
   .lx-hero-actions { justify-self: start; margin-top: 24px; }
-  .lx-device-pair { display: block; }
-  .lx-window-frame { width: 100%; }
-  .lx-hero-phone { display: none; }
+  .lx-hero-art { height: 100%; -webkit-mask-image: linear-gradient(#000 44%, transparent 86%); mask-image: linear-gradient(#000 44%, transparent 86%); }
+  /* The same pair a desktop shows, at a phone's size (founder, 2026-12-17). */
+  .lx-window-frame { border-radius: 8px; }
+  .lx-hero-phone { width: 27%; margin-left: -11%; margin-bottom: -12px; padding: 5px; border-radius: 20px; }
+  .lx-hero-phone-scr { border-radius: 15px; }
   .lx-leader-svg, .drv-gut { display: none; }
   .lx-proof-note { margin-top: 28px; }
   .lx-ws-side { padding-right: 0; margin-bottom: 34px; }
   .lx-ws-sticky { position: static; }
   .lx-ws-index { display: none; }
-  .lx-bench-cell:nth-child(odd) { border-right: 0; padding-left: 0; padding-right: 0; }
-  .lx-bench-cell:nth-child(even) { padding-left: 0; padding-right: 0; }
-  .lx-bench-cell:nth-last-child(2) { border-bottom: 1px solid rgba(42, 11, 16, 0.12); }
   .lx-proof-copy { margin-top: 36px; }
   .lx-install-right { margin-top: 16px; }
+  /* The landing reads the four modes in brief; the page behind "See each mode at work" shows each one working. */
+  .is-brief .lx-ws-cards { gap: 22px; }
+  .is-brief :is(.lx-ans-stage, .dtc-embed, .dlx-spot-embed, .drv-embed) { display: none; }
+  .is-brief .lx-ws-line { margin-bottom: 0; }
   .dlx-sp-remark { grid-template-columns: 1fr; gap: 4px; }
-  .lx-cases-head h3, .lx-cases-head p { grid-column: 1 / -1; }
+  .lx-cases-head :is(h2, h3), .lx-cases-head p { grid-column: 1 / -1; }
   .lx-cites li i { font-size: 22px; }
 
   /* Mobile Flagship Full-Bleed Five-World Cinema (Zero Cheap Boxed Cards!) */
@@ -1780,6 +1763,11 @@ button {
   }
 }
 
+@media (min-width: 601px) and (max-width: 900px) {
+  .lx-install-grid { grid-template-columns: minmax(0, 1fr) 274px; gap: 0 40px; }
+  .lx-install-right { grid-column: 2; grid-row: 1; margin-top: 0; }
+}
+
 @media (max-width: 600px) {
   :root { --nav-h: 62px; --m: 18px; }
   .lx-cols::before { background-image: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px calc(100% / 4)); }
@@ -1801,9 +1789,53 @@ button {
   .drv-g, .drv-ready-foot, .drv-top { padding-inline: 16px; }
   .lx-ledger ul { columns: 1; }
   .lx-foot-row { flex-direction: column; align-items: flex-start; }
+  .lx-window-bar { height: 18px; padding: 0 8px; gap: 4px; }
+  .lx-window-bar span { width: 5px; height: 5px; }
+  .lx-window-bar em { margin-left: 5px; font-size: 8px; }
+  .lx-hero-phone { width: 29%; border-radius: 17px; padding: 4px; }
+  .lx-hero-phone-scr { border-radius: 13px; }
+  .lx-install { padding-block: 72px 64px; }
+  /* Install in one view: the line, the button, then the phone playing each step beside its words. */
+  .lx-install-grid { grid-template-columns: 154px minmax(0, 1fr); gap: 0 18px; align-items: start; }
+  .lx-install-left { display: contents; }
+  .lx-close-line, .lx-install-sub, .lx-install .lx-close-actions { grid-column: 1 / -1; }
+  .lx-install-sub { margin-top: 16px; font-size: 17px; }
+  .lx-install .lx-close-actions { margin-top: 24px; }
+  .lx-install-right { grid-column: 1; grid-row: 4; display: block; width: 154px; height: 321px; margin-top: 32px; }
+  .lx-install .lx-demo-phone { transform: scale(0.56); transform-origin: 0 0; box-shadow: 0 28px 70px -24px rgba(8, 2, 0, 0.8); }
+  .lx-install .lx-end-url { display: none; }
+  .lx-inst-beats { grid-column: 2; grid-row: 4; margin-top: 32px; }
+  .lx-inst-beat { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 0; }
+  .lx-inst-beat span { display: none; }
+  .lx-inst-beat:not(.on) { opacity: 0.58; }
+  .lx-inst-beat b { font-size: 15px; line-height: 1.25; text-wrap: balance; }
+  .lx-inst-beat em { font-size: 13px; line-height: 1.4; }
+  .lx-detail-list a { gap: 16px; padding: 20px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lx-btn, .lx-btn-label, .lx-btn-arrow, .lx-tlink::after, .lx-ws-index a, .lx-worlds { transition: none; }
   .lx-demo-scene.on .lx-tap-ring, .lx-demo-scene.on .lx-sc3-ring, .qc-lw-in, .drv-gut i { animation: none; }
 }
+
+/* ── The way to the detail, and the detail's own pages ──── */
+.lx-ws-more { display: none; margin: 0; }
+.lx-detail { position: relative; padding-block: clamp(40px, 5vw, 72px); }
+.lx-detail-list { margin: 0; padding-block: 0; list-style: none; }
+.lx-detail-list li { border-top: 1px solid rgba(42, 11, 16, 0.16); }
+.lx-detail-list li:last-child { border-bottom: 1px solid rgba(42, 11, 16, 0.16); }
+.lx-detail-list a { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: clamp(22px, 2.4vw, 34px) 0; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.lx-detail-list b { display: block; font-family: var(--display); font-size: clamp(21px, 2.5vw, 38px); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+.lx-detail-list em { display: block; margin-top: 8px; font-style: normal; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.lx-detail-list svg { flex: none; width: 24px; height: 24px; color: var(--accent); transition: transform 220ms var(--ease-out); }
+.lx-detail-list a:active svg { transform: translateX(4px); }
+@media (hover: hover) { .lx-detail-list a:hover svg { transform: translateX(6px); } }
+@media (max-width: 900px) { .lx-ws-more { display: block; } }
+.lx-detail-page > :first-child { padding-top: calc(var(--nav-h) + clamp(8px, 1vw, 20px)); }
+.lx-detail-page > .lx-corpus-band:first-child { padding-top: calc(var(--nav-h) + clamp(40px, 5vw, 76px)); }
+.lx-detail-page > .lx-section:first-child { padding-top: calc(var(--nav-h) + clamp(48px, 6vw, 92px)); }
+.lx-detail-page .lx-ledger-wrap { border-top: 0; }
+.lx-detail-page .lx-ledger { padding-top: 0; }
+.lx-ledger-head h1 { margin: 0; font-family: var(--display); font-size: clamp(32px, 3.1vw, 48px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; }
+.lx-questions-sub { margin: 14px 0 0; max-width: 30ch; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 900px) { .lx-questions .lx-faq-list { margin-top: 32px; } }

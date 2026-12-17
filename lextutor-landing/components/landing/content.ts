@@ -4,11 +4,31 @@ export const PRIVACY_HREF = "https://app.lextutor.online/privacy";
 export const TERMS_HREF = "https://app.lextutor.online/terms";
 export const FOUNDER_EMAIL = "paul@lextutor.online";
 
+export const HOME_HREF = "/";
+export const WORKSPACES_HREF = "/workspaces";
+export const ENGINE_HREF = "/engine";
+export const LIBRARY_HREF = "/library";
+export const QUESTIONS_HREF = "/questions";
+
 export const navItems = [
-  { href: "#workspaces", label: "Workspaces" },
-  { href: "#engine", label: "Engine" },
-  { href: "#courses", label: "Courses" },
-  { href: "#install", label: "Install" },
+  { href: "/#install", label: "Install" },
+  { href: "/#workspaces", label: "Workspaces" },
+  { href: ENGINE_HREF, label: "Engine" },
+  { href: "/#courses", label: "Courses" },
+] as const;
+
+export const footerItems = [
+  { href: "/#workspaces", label: "Workspaces" },
+  { href: "/#courses", label: "Courses" },
+  { href: ENGINE_HREF, label: "Engine" },
+  { href: LIBRARY_HREF, label: "Library" },
+  { href: QUESTIONS_HREF, label: "Questions" },
+] as const;
+
+export const detailItems = [
+  { href: ENGINE_HREF, title: "How Lexa checks an answer", line: "Fixed rules, then typed decisions, then the note on your own words." },
+  { href: LIBRARY_HREF, title: "The statutes, rules and cases it reads", line: "79 Nigerian enactments, and 415 cases read in the judgment or law report." },
+  { href: QUESTIONS_HREF, title: "Questions and answers", line: "Legal grounding, coverage and installation." },
 ] as const;
 
 export const heroCopy = {
@@ -406,14 +426,16 @@ export const structuredData = {
         },
       ],
     },
-    {
-      "@type": "FAQPage",
-      "@id": "https://lextutor.online/#faq",
-      mainEntity: faqItems.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    },
   ],
+};
+
+export const questionsData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://lextutor.online/questions#faq",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
 };

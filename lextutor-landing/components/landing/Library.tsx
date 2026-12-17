@@ -4,7 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { casesRowA, casesRowB, faqItems, indexedStatutes } from "./content";
+import { casesRowA, casesRowB, indexedStatutes } from "./content";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -40,12 +40,12 @@ export default function Library() {
   );
 
   return (
-    <section ref={root} className="lx-corpus-band" aria-label="Primary legal library and questions">
+    <section ref={root} className="lx-corpus-band" aria-labelledby="lx-library-title">
       <div className="lx-cols" aria-hidden="true" />
       <div className="lx-wrap lx-ledger-wrap">
         <div className="lx-ledger">
           <div className="lx-ledger-head">
-            <h3>The law Lexa reads</h3>
+            <h1 id="lx-library-title">The law Lexa reads</h1>
             <p>
               79 Nigerian statutes, procedural rules, and practice regulations indexed verbatim in the local library,
               never recalled from memory.
@@ -62,7 +62,7 @@ export default function Library() {
       {/* Counter-scrolling Verified Cases Ribbon */}
       <div className="lx-cases" aria-labelledby="lx-cases-title">
         <div className="lx-wrap lx-cases-head">
-          <h3 id="lx-cases-title">Cases, read in the report</h3>
+          <h2 id="lx-cases-title">Cases, read in the report</h2>
           <p>
             415 judicial authorities read directly in the full judgment or Nigerian law report, checked for exact ratio
             and statutory currency.
@@ -97,39 +97,6 @@ export default function Library() {
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-
-      {/* GEO & Student Questions Accordion */}
-      <div className="lx-wrap lx-faq-wrap">
-        <div className="lx-split">
-          <div className="lx-split-side">
-            <h3
-              style={{
-                margin: 0,
-                fontFamily: "var(--display)",
-                fontSize: 24,
-                fontWeight: 500,
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Questions
-            </h3>
-            <p style={{ margin: "8px 0 0", fontSize: "14.5px", color: "var(--muted)", lineHeight: 1.5 }}>
-              Direct answers on legal grounding, coverage, and installation.
-            </p>
-          </div>
-          <div className="lx-split-main lx-faq-list">
-            {faqItems.map((item) => (
-              <details key={item.q} open={item.defaultOpen}>
-                <summary>
-                  {item.q}
-                  <i aria-hidden="true">+</i>
-                </summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
         </div>
       </div>
     </section>
