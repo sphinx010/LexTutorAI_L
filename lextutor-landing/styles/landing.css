@@ -421,111 +421,6 @@ button {
 .lx-fill-word { display: inline; }
 
 /* ── Live Pinpoint Statutory Proof (Self-Animating on Scroll) ── */
-.lx-proof-band { position: relative; padding-block: clamp(32px, 5vw, 68px) clamp(110px, 12vw, 168px); }
-.lx-proof-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
-  row-gap: 44px;
-}
-.lx-proof-src {
-  grid-column: 1 / span 6;
-  margin: 0;
-  padding-left: 18px;
-  border-left: 1px solid rgba(255, 215, 168, 0.42);
-  font-size: 16px;
-  line-height: 1.56;
-  color: var(--muted);
-}
-.lx-proof-src b {
-  display: block;
-  margin-bottom: 5px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.lx-proof-said {
-  grid-column: 1 / span 7;
-  grid-row: 2;
-  margin: 0;
-  font-family: var(--doc);
-  font-size: clamp(23px, 2.35vw, 35px);
-  line-height: 1.44;
-  letter-spacing: -0.01em;
-  color: #fff4ea;
-}
-.lx-proof-said .rest { transition: color 600ms ease; }
-.lx-proof-band.is-focus .lx-proof-said .rest { color: rgba(255, 244, 234, 0.40); }
-.lx-proof-said .flag {
-  --p: 1;
-  padding: 0 0 3px;
-  background-image: linear-gradient(#ffd7a8, #ffd7a8);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: calc(var(--p) * 100%) 2px;
-  color: #fff4ea;
-}
-.lx-proof-note {
-  grid-column: 9 / -1;
-  grid-row: 2;
-  padding: 20px 22px;
-  background: rgba(20, 8, 4, 0.72);
-  border: 1px solid rgba(255, 215, 168, 0.24);
-  border-top: 2px solid #ffd7a8;
-  border-radius: 3px;
-  backdrop-filter: blur(10px);
-}
-.lx-proof-note b {
-  display: block;
-  margin-bottom: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: #ffd7a8;
-}
-.lx-proof-note p { margin: 0; font-family: var(--lexa); font-size: 16px; line-height: 1.54; color: #fff4ea; }
-.lx-proof-note cite { display: block; margin-top: 12px; font-style: normal; font-family: var(--mono); font-size: 11.5px; color: var(--quiet); }
-
-.lx-proof-rule {
-  grid-column: 1 / span 8;
-  grid-row: 3;
-  padding-top: 26px;
-  border-top: 1px solid var(--rule);
-}
-.lx-proof-rule span {
-  display: block;
-  margin-bottom: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.lx-proof-rule blockquote {
-  margin: 0;
-  font-family: var(--doc);
-  font-size: clamp(16.5px, 1.3vw, 19.5px);
-  line-height: 1.66;
-  color: rgba(255, 244, 234, 0.72);
-}
-.lx-proof-rule mark { background: none; color: #fff4ea; border-bottom: 1px solid rgba(255, 215, 168, 0.6); }
-
-.lx-leader-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%; height: 100%;
-  pointer-events: none;
-  overflow: visible;
-  z-index: 3;
-}
-.lx-leader-svg path { fill: none; stroke: #ffd7a8; stroke-width: 1.25; }
-.lx-leader-svg circle { fill: #ffd7a8; }
 
 /* ── ACT II: Racing Green Workspaces (Authentic Shell UI + Animations) ── */
 .lx-ws-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: stretch; }
@@ -1217,7 +1112,6 @@ button {
 .lx-tier p { margin: 0; font-size: 16.5px; line-height: 1.55; color: var(--muted); }
 .lx-tier-ex { font-family: var(--mono); font-size: 12px; line-height: 1.55; color: var(--ink); padding-left: 14px; border-left: 1px solid rgba(122, 22, 34, 0.34); }
 
-
 .lx-proof {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -1247,39 +1141,22 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── ACT IV: FIVE COURSES — AMBIENT FIVE-WORLD CHAMBER (DESKTOP PINNED + MOBILE FULL-BLEED CINEMA) ── */
+/* ── Five courses: the page's scroll moves the cards (components/landing/courses-motion.ts) ── */
 .lx-worlds {
   position: relative;
   isolation: isolate;
-  --w-deep: #0b241d;
-  --w-mid: #12493c;
   --w-hi: #a8f0c6;
-  --w-glow-soft: rgba(52, 168, 137, 0.24);
-  background: var(--w-deep);
+  background: #0b241d;
   color: #f4f1ea;
-  transition: background-color 650ms ease;
-}
-.lx-worlds-ambient {
-  position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  background:
-    radial-gradient(88% 72% at 78% 22%, var(--w-mid) 0%, transparent 64%),
-    radial-gradient(64% 58% at 18% 82%, var(--w-glow-soft) 0%, transparent 66%);
-  transition: background 650ms ease;
 }
 .lx-worlds-crystal {
   position: absolute; right: 0; top: 0; bottom: 0; width: 48%;
-  z-index: 0; pointer-events: none; opacity: 0.16; mix-blend-mode: screen;
+  pointer-events: none; opacity: 0.16; mix-blend-mode: screen;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%);
   mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%);
 }
 .lx-worlds-crystal img { width: 100%; height: 100%; object-fit: cover; }
-
-.lx-worlds-stage {
-  position: relative; z-index: 2;
-  min-height: 100vh;
-  display: flex; flex-direction: column; justify-content: center;
-  padding-block: clamp(78px, 8vw, 118px);
-}
+.lx-worlds-stage { position: relative; z-index: 2; }
 .lx-worlds-top {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: end; margin-bottom: clamp(38px, 5vh, 64px);
@@ -1294,73 +1171,107 @@ button {
   color: rgba(244, 241, 234, 0.74);
 }
 
-.lx-worlds-grid {
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: stretch;
-  border-top: 1px solid rgba(244, 241, 234, 0.16);
-  border-bottom: 1px solid rgba(244, 241, 234, 0.16);
-}
-.lx-w-rail {
-  grid-column: 1 / span 5;
-  margin: 0; padding: 0; list-style: none;
-  border-right: 1px solid rgba(244, 241, 234, 0.14);
-  position: relative;
-}
-.lx-w-beam {
-  position: absolute; left: 0; top: 0; width: 3px; height: 20%;
-  background: var(--w-hi);
-  transition: transform 520ms var(--ease-out), background-color 520ms ease;
-}
-.lx-w-item {
-  padding: 22px 24px 22px 26px;
-  border-bottom: 1px solid rgba(244, 241, 234, 0.10);
-  opacity: 0.42;
-  transition: opacity 360ms ease, background-color 360ms ease;
-}
-.lx-w-item:last-child { border-bottom: 0; }
-.lx-w-item.is-on { opacity: 1; background: rgba(255, 255, 255, 0.04); }
-.lx-w-item span { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--w-hi); margin-bottom: 4px; }
-.lx-w-item strong { display: block; font-family: var(--display); font-size: clamp(20px, 2vw, 28px); font-weight: 500; letter-spacing: -0.025em; color: #f4f1ea; }
+.lx-worlds { --ease: cubic-bezier(0.23, 1, 0.32, 1); }
+/* Each course's colour is a layer of its own; only its opacity changes, so the turn is smooth and costs nothing. */
+.cs-amb { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.cs-amb i { position: absolute; inset: 0; opacity: 0; transition: opacity 620ms linear; background: radial-gradient(88% 72% at 78% 22%, var(--mid) 0%, transparent 64%), radial-gradient(64% 58% at 18% 82%, var(--glow) 0%, transparent 66%), var(--deep); }
+.cs-amb i.is-on { opacity: 1; }
+.cs { position: relative; }
+.cs-track { display: contents; }
+.cs button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cs :focus-visible { outline: 2px solid var(--w-hi); outline-offset: 3px; }
+.cs h3 { margin: 0; font-family: var(--display); font-weight: 500; letter-spacing: -0.034em; line-height: 1.04; color: #fff; }
+.cs p { margin: 0; }
 
-.lx-w-display {
-  grid-column: 6 / -1;
-  padding: clamp(32px, 4vw, 56px);
-  display: flex; flex-direction: column; justify-content: space-between;
-  gap: 28px;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.045), rgba(0, 0, 0, 0.20));
-}
-.lx-w-display-top {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
-  padding-bottom: 24px; border-bottom: 1px solid rgba(244, 241, 234, 0.12);
-}
-.lx-w-course-head span {
-  display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em;
-  text-transform: uppercase; color: var(--w-hi); margin-bottom: 8px;
-}
-.lx-w-course-head h3 {
-  margin: 0; font-family: var(--display); font-size: clamp(28px, 3vw, 44px);
-  font-weight: 500; line-height: 1.02; letter-spacing: -0.035em; color: #fff;
-}
-.lx-w-big-meta { text-align: right; flex: none; }
-.lx-w-big-num {
-  font-family: var(--display); font-size: clamp(54px, 5.4vw, 84px);
-  font-weight: 500; line-height: 0.88; letter-spacing: -0.05em; color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-.lx-w-big-sub { margin-top: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--w-hi); }
+/* The record: sittings across, questions down. */
+.cs-rec { display: grid; grid-template-columns: 14px minmax(0, 1fr); column-gap: 6px; --side: 20px; }
+.cs-rows { display: grid; grid-template-rows: repeat(6, 1fr); row-gap: var(--gap); font: 500 10px/1 var(--display); color: rgba(244, 241, 234, 0.5); align-items: center; }
+.cs-rows b { color: #fff; font-weight: 600; }
+/* The app's grid and its light: entrance.css, "A. The record", in its dark tones. */
+.cs-rec { --q-hot: #fff8e2; --q-glow: 255, 221, 150; --gap: 3px; container-type: inline-size; }
+.qr-cells { position: relative; aspect-ratio: var(--n) / 6; height: calc((100cqw - var(--side) - (var(--n) - 1) * var(--gap)) / var(--n) * 6 + 5 * var(--gap)); }
+.qr-cells canvas { position: absolute; pointer-events: none; }
+.qr-lamp { position: absolute; left: 0; top: 0; pointer-events: none; border-radius: 2px; opacity: 0; background: radial-gradient(closest-side, var(--q-hot) 0%, var(--q-hot) 24%, rgba(var(--q-glow), 0.55) 64%, rgba(var(--q-glow), 0) 100%); box-shadow: 0 0 12px 3px rgba(var(--q-glow), 0.55), 0 0 28px 8px rgba(var(--q-glow), 0.2); }
+.qr-mote { position: absolute; left: 0; top: 0; width: 3px; height: 3px; margin: -1.5px 0 0 -1.5px; border-radius: 50%; opacity: 0; pointer-events: none; background: var(--q-hot); box-shadow: 0 0 6px 1px rgba(var(--q-glow), 0.85); }
+.cs-years { grid-column: 2; display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; font-size: 12px; line-height: 1.2; color: rgba(244, 241, 234, 0.62); }
+.cs-topics { display: grid; }
+.cs-topics button { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; column-gap: 11px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(244, 241, 234, 0.12); color: rgba(244, 241, 234, 0.66); transition: color 200ms; }
+.cs-topics i { width: 7px; height: 7px; border-radius: 2px; background: rgba(244, 241, 234, 0.2); transform: translateY(-1px); transition: background-color 200ms; }
+.cs-topics span { font-size: 15.5px; line-height: 1.34; }
+.cs-topics em { font-style: normal; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; color: rgba(244, 241, 234, 0.6); }
+.cs-topics em b { display: inline-block; min-width: 1.2em; text-align: right; font: 600 16px/1 var(--display); color: inherit; }
+.cs-topics .is-on { color: #fff; } .cs-topics .is-on i { background: #e2c082; } .cs-topics .is-on em b { color: #e2c082; }
+.cs-sum { font-size: 14.5px; line-height: 1.45; color: rgba(244, 241, 234, 0.74); }
 
-.lx-w-desc { margin: 0; font-size: clamp(17.5px, 1.45vw, 21px); line-height: 1.5; color: rgba(244, 241, 234, 0.90); max-width: 48ch; }
-.lx-w-specs {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px; padding-top: 22px; border-top: 1px solid rgba(244, 241, 234, 0.14);
+/* ── Phone ── */
+@media (max-width: 900px) {
+  .lx-worlds .lx-worlds-stage { padding-block: 78px 64px; }
+  .lx-worlds .lx-worlds-top { margin-bottom: 22px; }
+  .cs-tabs { position: relative; display: flex; justify-content: space-between; margin-bottom: 16px; border-bottom: 1px solid rgba(244, 241, 234, 0.14); }
+  .cs-tabs button { position: relative; height: 46px; font: 500 15px/46px var(--display); letter-spacing: -0.012em; color: rgba(244, 241, 234, 0.6); transition: color 200ms; }
+  .cs-tabs button::after { content: ""; position: absolute; inset: 0 -9px; }
+  .cs-tabs .is-on { color: #fff; }
+  .cs-tabs .full { display: none; }
+  @media (max-width: 350px) { .cs-tabs button { font-size: 13.5px; } }
+  .cs-ind { position: absolute; left: 0; bottom: -1px; width: 100px; height: 2px; background: var(--w-hi); transform-origin: 0 50%; transition: transform 380ms var(--ease), background-color 400ms; }
+  .cs-strip { display: flex; gap: 12px; margin-inline: calc(var(--m) * -1); padding: 2px var(--m) 4px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--m); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .cs-strip::-webkit-scrollbar { display: none; }
+  .cs-card { position: relative; flex: 0 0 calc(100% - var(--m) * 2 - 22px); flex-basis: calc(100vw - var(--m) * 2 - 24px); box-sizing: border-box; scroll-snap-align: start; scroll-snap-stop: always; border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(244, 241, 234, 0.15); background: radial-gradient(120% 72% at 92% 0%, var(--c-mid) 0%, transparent 70%), var(--c-deep); }
+  .cs-card h3 { font-size: 27px; }
+  .cs .cs-card { display: flex; flex-direction: column; padding: 20px 18px 16px; }
+  .cs-ask { margin: 6px 0 15px !important; font-size: 15px; line-height: 1.4; color: rgba(244, 241, 234, 0.74); }
+  .cs .cs-topics { margin-top: 13px; } .cs .cs-topics button { padding: 10px 0 11px; }
+  .cs .cs-sum { margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(244, 241, 234, 0.12); }
 }
-.lx-w-spec strong { display: block; font-family: var(--display); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; color: #fff; font-variant-numeric: tabular-nums; }
-.lx-w-spec span { display: block; margin-top: 4px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(244, 241, 234, 0.62); }
-.lx-w-laws {
-  padding-top: 18px; border-top: 1px solid rgba(244, 241, 234, 0.12);
-  font-family: var(--mono); font-size: 11.5px; line-height: 1.68; color: var(--w-hi);
+
+/* ── Held: the section stands still and the page's scroll moves the cards. Heights in svh, which a phone's address bar never changes. ── */
+.cs-back { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-hold .cs-back { position: sticky; inset: auto; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: clip; }
+  /* A step of scroll for each course, and half a step over. It is here from the first paint, before any code runs. */
+  .is-hold .cs-run::after { content: ""; display: block; height: calc(34svh * 4.5); }
+  .is-hold .cs-run > .cs { position: sticky; top: calc(var(--bar, var(--nav-h)) + max(6px, (100svh - var(--bar, var(--nav-h)) - var(--tall, 560px)) / 2)); }
+  .is-hold .cs .cs-ind { transition: background-color 400ms; }
+  @media (max-width: 900px) {
+    .lx-worlds.is-hold .cs-strip { display: block; padding-inline: 0; overflow-x: clip; overflow-y: visible; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+    .is-hold .cs-track { display: flex; gap: 12px; padding-inline: var(--m); will-change: transform; }
+    @media (max-height: 700px) { .is-hold .cs-tabs { margin-bottom: 10px; } .is-hold .cs-tabs button { height: 42px; line-height: 42px; } .is-hold.lx-worlds .cs .cs-card { padding: 16px 16px 12px; } .is-hold .cs-card h3 { font-size: 25px; } .is-hold .cs-ask { margin-bottom: 12px !important; } .is-hold .cs .cs-topics { margin-top: 10px; } .is-hold .cs .cs-topics button { padding: 8px 0 9px; } .is-hold .cs .cs-sum { padding-top: 11px; } }
+  }
+  @media (min-width: 901px) {
+    .is-hold .cs .cs-strip { overflow: clip; min-width: 0; }
+    .is-hold .cs-track { display: flex; min-width: 0; will-change: transform; }
+    .is-hold .cs .cs-card { flex: 0 0 100%; min-height: clamp(500px, 100svh - 210px, 640px); opacity: 1; visibility: visible; transition: none; }
+    .is-hold .cs .cs-card + .cs-card { border-left: 1px solid rgba(244, 241, 234, 0.12); }
+    /* A small laptop's window: the same panel, closer set. */
+    @media (max-height: 760px) { .is-hold .cs .cs-card { min-height: 400px; padding: 22px 34px 18px; } .is-hold .cs-ask { margin-bottom: 15px !important; font-size: 23px; } .is-hold .cs .cs-rec { width: min(100%, 520px); } .is-hold .cs .cs-topics { margin-top: 13px; } .is-hold .cs .cs-topics button { padding: 8px 0 9px; } .is-hold .cs .cs-topics span { font-size: 16px; } .is-hold .cs .cs-sum { padding-top: 12px; } }
+  }
 }
-.lx-w-mobile-cinema { display: none; }
+
+/* ── Desk ── */
+@media (min-width: 901px) {
+  .lx-worlds .lx-worlds-stage { min-height: 0; padding-block: clamp(84px, 8vw, 124px); }
+  .cs { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); border-block: 1px solid rgba(244, 241, 234, 0.16); }
+  .cs .cs-tabs { grid-column: 1 / span 5; position: relative; display: grid; grid-template-rows: repeat(5, 1fr); border-right: 1px solid rgba(244, 241, 234, 0.14); }
+  .cs .cs-tabs button { padding: 0 26px; border-bottom: 1px solid rgba(244, 241, 234, 0.1); font: 500 clamp(20px, 2vw, 28px)/1.1 var(--display); letter-spacing: -0.028em; color: rgba(244, 241, 234, 0.5); transition: color 220ms, background-color 220ms; }
+  .cs .cs-tabs button:nth-child(5) { border-bottom: 0; }
+  .cs .cs-tabs button:hover { color: rgba(244, 241, 234, 0.82); }
+  .cs .cs-tabs .is-on, .cs .cs-tabs .is-on:hover { color: #fff; background: rgba(255, 255, 255, 0.045); }
+  .cs-tabs .short { display: none; }
+  .cs .cs-ind { position: absolute; left: 0; top: 0; width: 3px; height: 20%; background: var(--w-hi); transition: transform 420ms var(--ease), background-color 420ms; }
+  .cs .cs-strip { grid-column: 6 / -1; display: grid; background: linear-gradient(150deg, rgba(255, 255, 255, 0.045), rgba(0, 0, 0, 0.2)); }
+  .cs .cs-card { grid-area: 1 / 1; box-sizing: border-box; min-height: 560px; display: flex; flex-direction: column; padding: clamp(32px, 3.4vw, 50px); opacity: 0; visibility: hidden; transition: opacity 180ms linear, visibility 0s 180ms; }
+  .cs .cs-card.is-on { opacity: 1; visibility: visible; transition: opacity 340ms linear 120ms; }
+  /* The course is named beside it, so the panel opens on what it shows. */
+  .cs h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cs-ask { margin: 0 0 26px !important; font: 500 clamp(24px, 2.1vw, 30px)/1.1 var(--display); letter-spacing: -0.028em; color: #fff; }
+  .cs .cs-rec { grid-template-columns: 16px minmax(0, 1fr); column-gap: 10px; --side: 26px; --gap: 6px; }
+  .cs .cs-rows { font-size: 12px; } .cs .cs-years { font-size: 13.5px; }
+  .cs .cs-topics { margin-top: 24px; } .cs .cs-topics span { font-size: 17px; } .cs .cs-topics em b { font-size: 19px; }
+  .cs .cs-topics button:hover { color: rgba(244, 241, 234, 0.9); }
+  .cs .cs-sum { margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(244, 241, 234, 0.12); font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .cs *, .cs-amb i { transition-duration: 1ms !important; transition-delay: 0s !important; } }
 
 /* ── Corpus Ledger + FAQ on Warm Bone Paper ─────────────── */
 .lx-corpus-band {
@@ -1643,13 +1554,12 @@ button {
 }
 
 @media (max-width: 900px) {
-  .lx-split, .lx-ws-grid, .lx-proof, .lx-hero-foot, .lx-proof-grid, .lx-ledger, .lx-install-grid, .drv-g {
+  .lx-split, .lx-ws-grid, .lx-proof, .lx-hero-foot, .lx-ledger, .lx-install-grid, .drv-g {
     grid-template-columns: minmax(0, 1fr);
   }
   .lx-split > .lx-split-side, .lx-split > .lx-split-main,
   .lx-ws-side, .lx-ws-cards, .lx-proof-shot, .lx-proof-copy,
   .lx-hero-lede, .lx-hero-actions,
-  .lx-proof-src, .lx-proof-said, .lx-proof-note, .lx-proof-rule,
   .lx-ledger-head, .lx-ledger ul, .lx-install-left, .lx-install-right {
     grid-column: 1; grid-row: auto;
   }
@@ -1659,12 +1569,11 @@ button {
   .lx-window-frame { border-radius: 8px; }
   .lx-hero-phone { width: 27%; margin-left: -11%; margin-bottom: -12px; padding: 5px; border-radius: 20px; }
   .lx-hero-phone-scr { border-radius: 15px; }
-  .lx-leader-svg, .drv-gut { display: none; }
+  .drv-gut { display: none; }
   /* A phone recombines what is blurred or blended on every frame of a scroll: the header is near solid, and the film grain stays with the desk. */
   .lx-grain::after { display: none; }
   .lx-nav.is-scrolled { background: rgba(20, 9, 4, 0.96); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .lx-proof-note { background: rgba(20, 8, 4, 0.86); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .lx-proof-note { margin-top: 28px; }
+
   .lx-ws-side { padding-right: 0; margin-bottom: 34px; }
   .lx-ws-sticky { position: static; }
   .lx-ws-index { display: none; }
@@ -1678,114 +1587,8 @@ button {
   .lx-cases-head :is(h2, h3), .lx-cases-head p { grid-column: 1 / -1; }
   .lx-cites li i { font-size: 22px; }
 
-  /* Mobile Flagship Full-Bleed Five-World Cinema (Zero Cheap Boxed Cards!) */
-  .lx-worlds-stage { min-height: 0; padding-bottom: 0; }
-  .lx-worlds-top { grid-template-columns: 1fr; gap: 14px; margin-bottom: 36px; }
+  .lx-worlds-top { grid-template-columns: 1fr; gap: 14px; }
   .lx-worlds-top h2, .lx-worlds-top p { grid-column: 1; }
-  .lx-worlds-grid { display: none; }
-  .lx-w-mobile-cinema {
-    display: flex;
-    flex-direction: column;
-    margin-inline: calc(var(--m) * -1);
-  }
-  .lx-wm-world {
-    position: relative;
-    overflow: hidden;
-    padding: 46px var(--m) 44px;
-    border-top: 1px solid rgba(244, 241, 234, 0.14);
-    background:
-      radial-gradient(115% 80% at 88% 8%, var(--c-mid) 0%, transparent 65%),
-      var(--c-deep);
-  }
-  .lx-wm-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid rgba(244, 241, 234, 0.14);
-  }
-  .lx-wm-ord {
-    display: block;
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--c-hi);
-    margin-bottom: 6px;
-  }
-  .lx-wm-head h3 {
-    margin: 0;
-    font-family: var(--display);
-    font-size: 29px;
-    font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -0.032em;
-    color: #fff;
-  }
-  .lx-wm-num {
-    text-align: right;
-    flex: none;
-  }
-  .lx-wm-num b {
-    display: block;
-    font-family: var(--display);
-    font-size: 46px;
-    font-weight: 500;
-    line-height: 0.88;
-    letter-spacing: -0.05em;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
-  }
-  .lx-wm-num span {
-    display: block;
-    margin-top: 5px;
-    font-family: var(--mono);
-    font-size: 9px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--c-hi);
-  }
-  .lx-wm-desc {
-    margin: 18px 0 0;
-    font-size: 15.5px;
-    line-height: 1.56;
-    color: rgba(244, 241, 234, 0.88);
-  }
-  .lx-wm-specs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 20px;
-    padding: 16px 0;
-    border-top: 1px solid rgba(244, 241, 234, 0.12);
-    border-bottom: 1px solid rgba(244, 241, 234, 0.12);
-  }
-  .lx-wm-specs strong {
-    display: block;
-    font-family: var(--display);
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
-  }
-  .lx-wm-specs span {
-    display: block;
-    margin-top: 3px;
-    font-family: var(--mono);
-    font-size: 9.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(244, 241, 234, 0.58);
-  }
-  .lx-wm-laws {
-    margin-top: 14px;
-    font-family: var(--mono);
-    font-size: 11px;
-    line-height: 1.62;
-    color: var(--c-hi);
-  }
 }
 
 @media (min-width: 601px) and (max-width: 900px) {
@@ -1839,7 +1642,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lx-btn, .lx-btn-label, .lx-btn-arrow, .lx-tlink::after, .lx-ws-index a, .lx-worlds { transition: none; }
+  .lx-btn, .lx-btn-label, .lx-btn-arrow, .lx-tlink::after, .lx-ws-index a { transition: none; }
   .lx-demo-scene.on .lx-tap-ring, .lx-demo-scene.on .lx-sc3-ring, .qc-lw-in, .drv-gut i { animation: none; }
 }
 

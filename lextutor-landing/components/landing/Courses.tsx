@@ -1,199 +1,122 @@
 "use client";
 
-import { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { courseWorlds } from "./content";
+import { useEffect, useRef } from "react";
+import { courses, coursesCopy } from "./content";
+import { runCourses } from "./courses-motion";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+const QUESTIONS = ["1", "2", "3", "4", "5", "6"];
+const SPARKS = [0, 1, 2, 3];
 
+/** React draws this once; courses-motion.ts moves it, straight on the page, so scrolling never waits for a render.
+ *  It is drawn already held (is-hold), so the page has its full height from the start and a reload lands where it was. */
 export default function Courses() {
   const root = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const numRef = useRef<HTMLDivElement>(null);
-  const activeIdxRef = useRef(0);
-  const [activeIdx, setActiveIdx] = useState(0);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
-        const st = ScrollTrigger.create({
-          trigger: stageRef.current,
-          start: "top top",
-          end: "+=280%",
-          pin: true,
-          scrub: true,
-          onUpdate: (self) => {
-            const idx = Math.min(courseWorlds.length - 1, Math.floor(self.progress * courseWorlds.length));
-            if (idx === activeIdxRef.current) return;
-            activeIdxRef.current = idx;
-            setActiveIdx(idx);
-            const targetNum = courseWorlds[idx].num;
-            if (numRef.current) {
-              const cur = Number(numRef.current.textContent) || 0;
-              const o = { v: cur };
-              gsap.to(o, {
-                v: targetNum,
-                duration: 0.55,
-                ease: "power2.out",
-                onUpdate: () => {
-                  if (numRef.current) numRef.current.textContent = String(Math.round(o.v));
-                },
-              });
-            }
-          },
-        });
-        return () => st.kill();
-      });
-    },
-    { scope: root }
-  );
-
-  const w = courseWorlds[activeIdx];
+  useEffect(() => (root.current ? runCourses(root.current) : undefined), []);
 
   return (
-    <section
-      ref={root}
-      id="courses"
-      className="lx-worlds lx-grain"
-      aria-labelledby="lx-courses-title"
-      style={
-        {
-          "--w-deep": w.deep,
-          "--w-mid": w.mid,
-          "--w-hi": w.hi,
-          "--w-glow-soft": w.glowSoft,
-        } as React.CSSProperties
-      }
-    >
-      <div className="lx-worlds-ambient" aria-hidden="true" />
-      <div className="lx-worlds-crystal" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/landing/art/prism-crystal.webp" width={864} height={1152} loading="lazy" alt="" />
+    <section ref={root} id="courses" className="lx-worlds is-hold" aria-labelledby="lx-courses-title">
+      <div className="cs-back" aria-hidden="true">
+        <div className="cs-amb">
+          {courses.map((c, i) => (
+            <i
+              key={c.title}
+              className={i ? undefined : "is-on"}
+              style={{ "--deep": c.deep, "--mid": c.mid, "--glow": c.glow } as React.CSSProperties}
+            />
+          ))}
+        </div>
+        <div className="lx-worlds-crystal">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/landing/art/prism-crystal.webp" width={864} height={1152} loading="lazy" alt="" />
+        </div>
       </div>
       <div className="lx-cols" aria-hidden="true" style={{ "--rule": "rgba(244,241,234,0.07)" } as React.CSSProperties} />
 
-      <div ref={stageRef} className="lx-wrap lx-worlds-stage" id="worldsStage">
+      <div className="lx-wrap lx-worlds-stage">
         <div className="lx-worlds-top">
           <h2 id="lx-courses-title">
             Five courses.
             <br />
             Each in its own world.
           </h2>
-          <p>
-            Scroll through the entire Nigerian Law School Bar Part II syllabus. Every course carries its own
-            environmental colour, statutory library, past-paper archive, and drafting forms.
-          </p>
+          <p>{coursesCopy.intro}</p>
         </div>
 
-        {/* Desktop Scroll-Choreographed Five-World Chamber */}
-        <div className="lx-worlds-grid">
-          <ol className="lx-w-rail" id="worldRail" aria-label="Five Nigerian Law School courses">
-            <span
-              className="lx-w-beam"
-              id="worldBeam"
-              aria-hidden="true"
-              style={{ transform: `translateY(${activeIdx * 100}%)` }}
-            />
-            {courseWorlds.map((course, idx) => (
-              <li
-                key={course.title}
-                className={`lx-w-item${idx === activeIdx ? " is-on" : ""}`}
-                data-wi={idx}
-              >
-                <span>{course.railTag}</span>
-                <strong>{course.title}</strong>
-              </li>
-            ))}
-          </ol>
-
-          <div className="lx-w-display" id="worldDisplay">
-            <div className="lx-w-display-top">
-              <div className="lx-w-course-head">
-                <span id="wOrd">{w.ord}</span>
-                <h3 id="wTitle">{w.title}</h3>
-              </div>
-              <div className="lx-w-big-meta">
-                <div ref={numRef} className="lx-w-big-num" id="wBigNum">
-                  {w.num}
-                </div>
-                <div className="lx-w-big-sub" id="wBigSub">
-                  {w.sub}
-                </div>
-              </div>
+        <div className="cs-run">
+          <div className="cs">
+            <div className="cs-tabs" role="group" aria-label="Five courses">
+              {courses.map((c, i) => (
+                <button key={c.title} type="button" data-i={i} className={i ? undefined : "is-on"} aria-pressed={i === 0} aria-label={c.title}>
+                  <span className="short">{c.short}</span>
+                  <span className="full">{c.title}</span>
+                </button>
+              ))}
+              <span className="cs-ind" aria-hidden="true" />
             </div>
 
-            <p className="lx-w-desc" id="wDesc">
-              {w.desc}
-            </p>
+            <div className="cs-strip">
+              <div className="cs-track">
+                {courses.map((c, i) => {
+                  const sittings = c.topics[0].asked.length;
+                  return (
+                    <article
+                      key={c.title}
+                      className={`cs-card${i ? "" : " is-on"}`}
+                      style={{ "--c-deep": c.cardDeep, "--c-mid": c.cardMid, "--w-hi": c.hi } as React.CSSProperties}
+                    >
+                      <h3>{c.title}</h3>
+                      <p className="cs-ask">{coursesCopy.ask}</p>
 
-            <div className="lx-w-specs">
-              <div className="lx-w-spec">
-                <strong id="wPapers">{w.papers}</strong>
-                <span>Past papers</span>
-              </div>
-              <div className="lx-w-spec">
-                <strong id="wQuestions">{w.questions}</strong>
-                <span>Questions</span>
-              </div>
-              <div className="lx-w-spec">
-                <strong id="wDrafts">{w.drafts}</strong>
-                <span>Draft Lab</span>
-              </div>
-            </div>
+                      <div className="cs-rec" style={{ "--n": sittings } as React.CSSProperties}>
+                        <div className="cs-rows" aria-hidden="true">
+                          {QUESTIONS.map((q) => (c.compulsory.includes(q) ? <b key={q}>{q}</b> : <span key={q}>{q}</span>))}
+                        </div>
+                        <div className="qr-cells" role="img" aria-label={`${sittings} sittings, six questions each`}>
+                          <canvas aria-hidden="true" />
+                          {SPARKS.map((k) => (
+                            <b key={k} className="qr-lamp" />
+                          ))}
+                          {SPARKS.map((k) => (
+                            <b key={k} className="qr-mote" />
+                          ))}
+                        </div>
+                        <div className="cs-years">
+                          <span>{c.years[0]}</span>
+                          {c.compulsory ? <span>Questions 1 and 4 are compulsory</span> : null}
+                          <span>{c.years[1]}</span>
+                        </div>
+                      </div>
 
-            <div className="lx-w-laws" id="wLaws">
-              {w.laws}
+                      <div className="cs-topics">
+                        {c.topics.map((t, k) => {
+                          const set = t.asked.filter(Boolean).length;
+                          return (
+                            <button
+                              key={t.name}
+                              type="button"
+                              data-t={k}
+                              className={k ? undefined : "is-on"}
+                              aria-pressed={k === 0}
+                              aria-label={`${t.name}, set in ${set} of ${sittings} sittings`}
+                            >
+                              <i />
+                              <span>{t.name}</span>
+                              <em>
+                                <b>{set}</b>
+                                {` of ${sittings}`}
+                              </em>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <p className="cs-sum">{`${c.papers} past papers, ${c.questions} questions, ${c.drafts} drafts`}</p>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
-
-        {/* Mobile Full-Bleed Five-World Editorial Chapters */}
-        <div className="lx-w-mobile-cinema" aria-label="Five Nigerian Law School courses">
-          {courseWorlds.map((course, idx) => (
-            <article
-              key={course.title}
-              className="lx-wm-world"
-              style={
-                {
-                  "--c-deep": course.mobileDeep,
-                  "--c-mid": course.mobileMid,
-                  "--c-hi": course.hi,
-                } as React.CSSProperties
-              }
-            >
-              <div className="lx-wm-head">
-                <div>
-                  <span className="lx-wm-ord">
-                    {`0${idx + 1} / 05 · ${course.railTag.split(" · ")[1]}`}
-                  </span>
-                  <h3>{course.title}</h3>
-                </div>
-                <div className="lx-wm-num">
-                  <b>{course.num}</b>
-                  <span>Parts</span>
-                </div>
-              </div>
-              <p className="lx-wm-desc">{course.mobileDesc}</p>
-              <div className="lx-wm-specs">
-                <div>
-                  <strong>{course.papers}</strong>
-                  <span>Papers</span>
-                </div>
-                <div>
-                  <strong>{course.questions}</strong>
-                  <span>Questions</span>
-                </div>
-                <div>
-                  <strong>{course.drafts}</strong>
-                  <span>Draft Lab</span>
-                </div>
-              </div>
-              <div className="lx-wm-laws">{course.mobileLaws}</div>
-            </article>
-          ))}
         </div>
       </div>
     </section>

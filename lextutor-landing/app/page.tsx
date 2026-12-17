@@ -2,7 +2,6 @@ import Nav from "@/components/landing/Nav";
 import Room from "@/components/landing/Room";
 import Hero from "@/components/landing/Hero";
 import Install from "@/components/landing/Install";
-import Proof from "@/components/landing/Proof";
 import Workspaces from "@/components/landing/Workspaces";
 import Detail from "@/components/landing/Detail";
 import Courses from "@/components/landing/Courses";
@@ -20,7 +19,6 @@ export default function Home() {
           <Room />
           <Hero />
           <Install />
-          <Proof />
         </div>
         <Workspaces />
         <Detail />

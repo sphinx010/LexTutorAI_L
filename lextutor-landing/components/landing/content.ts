@@ -1,3 +1,5 @@
+import type { RecordTopic } from "./record-light";
+
 export const INSTALL_HREF = "https://app.lextutor.online/?install=1";
 export const APP_HREF = "https://app.lextutor.online/";
 export const PRIVACY_HREF = "https://app.lextutor.online/privacy";
@@ -41,17 +43,6 @@ export const heroCopy = {
 export const premiseCopy = {
   statement:
     "Law is structural and interpretive. LexTutor checks the structure with fixed rules, reads the interpretation with a model held to the record, and ties each finding to the rule or authority behind it.",
-  proofSourceTitle: "2025 Question 3(a) · Civil Litigation",
-  proofSourceText:
-    "A rice dealer in Lagos is owed the balance of ₦200,000,000.00 plus ₦2,000,000.00 transportation. What procedure will you use to recover the money expeditiously without full trial? Give reasons.",
-  proofBefore: "I will commence the action under the ",
-  proofFlag: "undefended list procedure",
-  proofAfter: ", since the debtor has no defence to the claim.",
-  proofNoteTitle: "Correction",
-  proofNoteBody:
-    "You advised the undefended list, but Lagos has no undefended list procedure. File an application for summary judgment with the originating process, supported by an affidavit and a written brief.",
-  proofNoteCite: "Order 13 Rule 1 · High Court of Lagos State (Civil Procedure) Rules 2019",
-  proofRuleLabel: "Order 13 Rule 1, as written",
 } as const;
 
 export const workspaceIndex = [
@@ -117,132 +108,178 @@ export const spotlightSteps = [
   },
 ] as const;
 
-export interface CourseWorld {
+export interface Course {
+  title: string;
+  short: string;
+  /** The course's room: its dark, its colour and its glow. */
   deep: string;
   mid: string;
+  glow: string;
+  cardDeep: string;
+  cardMid: string;
   hi: string;
-  glowSoft: string;
-  mobileDeep: string;
-  mobileMid: string;
-  ord: string;
-  railTag: string;
-  title: string;
-  num: number;
-  sub: string;
-  papers: string;
-  questions: string;
-  drafts: string;
-  desc: string;
-  mobileDesc: string;
-  laws: string;
-  mobileLaws: string;
+  papers: number;
+  questions: number;
+  drafts: number;
+  /** First and last sitting on the record. */
+  years: [string, string];
+  /** The compulsory questions: "14" is Questions 1 and 4. */
+  compulsory: string;
+  /** The three topics set most often, from the app's own record of its past papers. */
+  topics: RecordTopic[];
 }
 
-export const courseWorlds: CourseWorld[] = [
+export const coursesCopy = {
+  intro:
+    "The whole Nigerian Law School Bar Part II syllabus. Each course keeps its own colour, statutes, past papers and drafting forms.",
+  ask: "What the papers keep asking",
+};
+
+export const courses: Course[] = [
   {
+    title: "Civil Litigation",
+    short: "Civil",
     deep: "#0b241d",
     mid: "#12493c",
+    glow: "rgba(52, 168, 137, 0.24)",
+    cardDeep: "#081c16",
+    cardMid: "#145646",
     hi: "#a8f0c6",
-    glowSoft: "rgba(52, 168, 137, 0.24)",
-    mobileDeep: "#081c16",
-    mobileMid: "#145646",
-    ord: "01 / 05 · WEEKLY CURRICULUM",
-    railTag: "01 · 2010–2026",
-    title: "Civil Litigation",
-    num: 635,
-    sub: "PAST QUESTION PARTS · 2010–2026",
-    papers: "20",
-    questions: "120",
-    drafts: "173 tasks",
-    desc: "Jurisdiction, modes of commencement, pleadings, front-loading, interlocutory applications, summary judgment, trial advocacy, judgment enforcement, and appellate procedure across Lagos, FCT Abuja, and Federal High Courts.",
-    mobileDesc:
-      "Jurisdiction, commencement, front-loading, interlocutory applications, summary judgment, enforcement, and appeals across Lagos, FCT Abuja, and Federal High Courts.",
-    laws: "Lagos State High Court (Civil Procedure) Rules 2019 · FCT Abuja CPR 2025 · Federal High Court CPR 2019 · Court of Appeal Rules 2021 · Evidence Act 2011 · CFRN 1999",
-    mobileLaws: "Lagos CPR 2019 · FCT CPR 2025 · FHC CPR 2019 · Court of Appeal Rules 2021 · Evidence Act 2011",
+    papers: 20,
+    questions: 120,
+    drafts: 173,
+    years: ["2010", "2026"],
+    compulsory: "14",
+    topics: [
+      {
+        name: "Commencement of Actions in High Court",
+        asked: ["13", "24", "156", "6", "4", "12", "13", "14", "146", "1236", "4", "125", "16", "5", "46", "", "24", "1345", "56", "146"],
+      },
+      {
+        name: "Parties to a Civil Suit",
+        asked: ["12", "3", "146", "46", "12356", "25", "134", "146", "4", "3", "", "2", "1", "2", "134", "3", "16", "1", "6", "24"],
+      },
+      {
+        name: "Closing Address, Judgment and Enforcement of Judgment",
+        asked: ["5", "5", "", "2", "3", "", "35", "45", "16", "1", "1", "45", "26", "16", "126", "1", "4", "13456", "2", "356"],
+      },
+    ],
   },
   {
+    title: "Criminal Litigation",
+    short: "Criminal",
     deep: "#2b0810",
     mid: "#5e131f",
+    glow: "rgba(209, 61, 77, 0.24)",
+    cardDeep: "#23060c",
+    cardMid: "#6b1724",
     hi: "#ffcabd",
-    glowSoft: "rgba(209, 61, 77, 0.24)",
-    mobileDeep: "#23060c",
-    mobileMid: "#6b1724",
-    ord: "02 / 05 · WEEKLY CURRICULUM",
-    railTag: "02 · 2013–2026",
-    title: "Criminal Litigation",
-    num: 522,
-    sub: "PAST QUESTION PARTS · 2013–2026",
-    papers: "16",
-    questions: "96",
-    drafts: "42 tasks",
-    desc: "Arrest, searches, constitutional rights of suspects, criminal jurisdiction, institution of proceedings, drafting charges and informations, bail, plea bargaining, trial, sentencing, and criminal appeals.",
-    mobileDesc:
-      "Arrest, searches, constitutional rights of suspects, criminal jurisdiction, drafting charges and informations, bail, plea bargaining, trial, sentencing, and criminal appeals.",
-    laws: "Administration of Criminal Justice Act 2015 · ACJL Lagos 2021 · Criminal Code Act · Penal Code Act 1960 · Police Act 2020 · Evidence Act 2011",
-    mobileLaws: "ACJA 2015 · ACJL Lagos 2021 · Criminal Code Act · Penal Code Act 1960 · Police Act 2020",
+    papers: 16,
+    questions: 96,
+    drafts: 42,
+    years: ["2013", "2026"],
+    compulsory: "14",
+    topics: [
+      {
+        name: "Examination of Witnesses",
+        asked: ["2", "4", "4", "4", "4", "6", "4", "4", "245", "45", "4", "34", "45", "456", "24", "46"],
+      },
+      {
+        name: "Drafting, Quashing and Amending Charges",
+        asked: ["1", "16", "1", "1", "1", "15", "1", "12", "12", "1", "13", "1", "1", "15", "13", "1"],
+      },
+      {
+        name: "Attendance of Parties and Arraignment",
+        asked: ["456", "345", "235", "2", "24", "234", "156", "2356", "5", "25", "", "23", "36", "5", "12346", "1256"],
+      },
+    ],
   },
   {
+    title: "Corporate Law Practice",
+    short: "Corporate",
     deep: "#0a1836",
     mid: "#17366f",
+    glow: "rgba(73, 129, 224, 0.24)",
+    cardDeep: "#08132c",
+    cardMid: "#1a3f82",
     hi: "#bdd7ff",
-    glowSoft: "rgba(73, 129, 224, 0.24)",
-    mobileDeep: "#08132c",
-    mobileMid: "#1a3f82",
-    ord: "03 / 05 · WEEKLY CURRICULUM",
-    railTag: "03 · 2009–2026",
-    title: "Corporate Law Practice",
-    num: 587,
-    sub: "PAST QUESTION PARTS · 2009–2026",
-    papers: "20",
-    questions: "119",
-    drafts: "93 tasks",
-    desc: "Company incorporation, business names, incorporated trustees, foreign participation, corporate governance, meetings and resolutions, share capital, debentures, restructuring, insolvency, and capital markets.",
-    mobileDesc:
-      "Incorporation, business names, incorporated trustees, foreign participation, meetings and resolutions, share capital, restructuring, insolvency, and capital markets.",
-    laws: "Companies and Allied Matters Act 2020 · Companies Regulations 2021 · Investments and Securities Act 2025 · BOFIA 2020 · FCCPA 2019 · Arbitration and Mediation Act 2023",
-    mobileLaws: "CAMA 2020 · Companies Regulations 2021 · ISA 2025 · BOFIA 2020 · FCCPA 2019 · AMA 2023",
+    papers: 20,
+    questions: 119,
+    drafts: 93,
+    years: ["2009", "2026"],
+    compulsory: "14",
+    topics: [
+      {
+        name: "Corporate Governance: Legal Framework, Directors and Secretaries",
+        asked: ["456", "5", "46", "456", "2", "2", "5", "56", "4", "26", "5", "146", "6", "34", "3", "6", "1", "1246", "46", "124"],
+      },
+      {
+        name: "Membership, Meetings and Resolutions",
+        asked: ["134", "24", "56", "6", "2", "46", "5", "12", "3", "24", "2", "1", "5", "", "", "6", "1", "12", "46", "34"],
+      },
+      {
+        name: "Post-Incorporation Matters in Business and Non-Business Organisations",
+        asked: ["1", "56", "6", "123", "", "23456", "2", "13", "35", "2346", "", "134", "15", "14", "", "13456", "456", "12", "6", "136"],
+      },
+    ],
   },
   {
+    title: "Property Law Practice",
+    short: "Property",
     deep: "#381506",
     mid: "#8a3a17",
+    glow: "rgba(230, 124, 60, 0.26)",
+    cardDeep: "#2d1004",
+    cardMid: "#99421a",
     hi: "#ffe0ba",
-    glowSoft: "rgba(230, 124, 60, 0.26)",
-    mobileDeep: "#2d1004",
-    mobileMid: "#99421a",
-    ord: "04 / 05 · WEEKLY CURRICULUM",
-    railTag: "04 · 2009–2026",
-    title: "Property Law Practice",
-    num: 660,
-    sub: "PAST QUESTION PARTS · 2009–2026",
-    papers: "22",
-    questions: "132",
-    drafts: "155 tasks",
-    desc: "Deeds and powers of attorney, sale of land, investigation of title, leases and tenancies, mortgages, perfection and Governor’s consent, Lagos electronic land registration, wills, probate, and property taxation.",
-    mobileDesc:
-      "Deeds and powers of attorney, sale of land, investigation of title, leases and tenancies, mortgages, Governor’s consent, Lagos land registration, wills, and probate.",
-    laws: "Land Use Act · Lagos State Tenancy Law 2011 · Land Registration Law of Lagos State 2015 · Mortgage and Property Law 2010 · PCL 1959 · Wills Law",
-    mobileLaws: "Land Use Act · Lagos Tenancy Law 2011 · Land Registration Law 2015 · PCL 1959 · Wills Law",
+    papers: 22,
+    questions: 132,
+    drafts: 155,
+    years: ["2009", "2026"],
+    compulsory: "14",
+    topics: [
+      {
+        name: "Sale of Land: Title, Completion and Perfection",
+        asked: ["1245", "1236", "12356", "146", "4", "1235", "135", "12456", "123456", "2356", "136", "13", "245", "2", "245", "12356", "1234", "136", "1", "14", "256", "12456"],
+      },
+      {
+        name: "Leases: Covenants, Determination and Drafting",
+        asked: ["56", "145", "134", "13", "1235", "15", "4", "46", "56", "5", "135", "3", "4", "1", "3", "56", "24", "235", "35", "23", "46", "14"],
+      },
+      {
+        name: "Transactions Affecting Land, the Applicable Laws and Billing",
+        asked: ["156", "1456", "1246", "123", "2346", "1236", "2356", "15", "35", "1", "235", "12356", "23456", "2", "4", "126", "1234", "6", "1", "4", "", "14"],
+      },
+    ],
   },
   {
+    title: "Professional Ethics & Skills",
+    short: "Ethics",
     deep: "#1e0e30",
     mid: "#43235f",
+    glow: "rgba(153, 96, 216, 0.24)",
+    cardDeep: "#180a26",
+    cardMid: "#4e2970",
     hi: "#e5ceff",
-    glowSoft: "rgba(153, 96, 216, 0.24)",
-    mobileDeep: "#180a26",
-    mobileMid: "#4e2970",
-    ord: "05 / 05 · WEEKLY CURRICULUM",
-    railTag: "05 · 2010–2026",
-    title: "Professional Ethics & Skills",
-    num: 568,
-    sub: "PAST QUESTION PARTS · 2010–2026",
-    papers: "21",
-    questions: "106",
-    drafts: "113 tasks",
-    desc: "Regulatory organs of the legal profession, duties of counsel to client, court, state, and colleagues, trial advocacy skills, ADR, legal drafting and letter writing, law office management, remuneration, and discipline.",
-    mobileDesc:
-      "Regulatory organs of the Bar, duties of counsel to client, court, state, and colleagues, trial advocacy, ADR, legal drafting and letters, remuneration, and discipline.",
-    laws: "Legal Practitioners Act · Rules of Professional Conduct for Legal Practitioners 2023 · Legal Practitioners’ Remuneration Order 2023 · Notaries Public Act 2023",
-    mobileLaws: "Legal Practitioners Act · Rules of Professional Conduct 2023 · Remuneration Order 2023",
+    papers: 21,
+    questions: 106,
+    drafts: 113,
+    years: ["2010", "2026"],
+    compulsory: "",
+    topics: [
+      {
+        name: "Duties to Court, State, Colleagues, Profession and Contempt",
+        asked: ["4", "1", "", "2", "24", "124", "124", "134", "24", "1", "12346", "346", "14", "123", "2", "1456", "6", "35", "3456", "13", "2345"],
+      },
+      {
+        name: "Letters, Minutes, Office Memoranda, CVs and Legal Opinions",
+        asked: ["3", "23", "24", "134", "12", "14", "13", "13", "13", "12", "34", "45", "125", "26", "16", "245", "134", "4", "", "2456", "136"],
+      },
+      {
+        name: "Duties of Counsel to Client",
+        asked: ["1", "12", "12", "13", "1", "4", "2", "134", "123", "12", "", "", "123", "12", "245", "5", "345", "156", "245", "12", "12345"],
+      },
+    ],
   },
 ];
 

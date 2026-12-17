@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Lenis from "@studio-freight/lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { carryPage } from "./landing/page-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,6 +23,7 @@ export default function SmoothScroll() {
 
     const onLenisScroll = () => ScrollTrigger.update();
     lenis?.on("scroll", onLenisScroll);
+    const handBack = lenis ? carryPage((top) => lenis.scrollTo(top)) : undefined;
 
     const update = (time: number) => {
       lenis?.raf(time * 1000);
@@ -50,6 +52,7 @@ export default function SmoothScroll() {
     return () => {
       document.removeEventListener("click", onAnchorClick);
       gsap.ticker.remove(update);
+      handBack?.();
       lenis?.off("scroll", onLenisScroll);
       lenis?.destroy();
     };
