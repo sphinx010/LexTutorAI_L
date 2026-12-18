@@ -4,6 +4,7 @@ import "../styles/globals.css";
 import "../styles/landing.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { structuredData } from "@/components/landing/content";
+import { sharePage } from "@/components/landing/share";
 
 // Lexa's notes are set in Geist.
 const geist = localFont({
@@ -18,9 +19,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   themeColor: "#1c0a04",
 };
-
-// Card B, the crystal (founder, 2026-12-16). The version changes with the card: crawlers keep an image by its address.
-const SHARE_CARD = "https://app.lextutor.online/assets/branding/lextutor-share-crystal.jpg";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lextutor.online"),
@@ -40,33 +38,10 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
     },
   },
-  // Link previews: card A and one line for a first-time reader (founder, 2026-12-16; the link goes to the
-  // Assistant Director-General of the Nigerian Law School). The card says the promise; the title is the name.
-  // The card is read from the app, which serves it on every deploy: a path here would resolve against
-  // metadataBase (lextutor.online), which a preview deploy does not serve. No og:url, so a preview link
-  // describes the page it opens; the canonical link still names lextutor.online.
-  openGraph: {
-    type: "website",
-    siteName: "LexTutor",
-    title: "LexTutor",
-    description: "Written answers and drafting for the Bar Final Examinations, reviewed against Nigerian law.",
-    locale: "en_NG",
-    images: [
-      {
-        url: SHARE_CARD,
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: "LexTutor. Train the judgment the exam demands.",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "LexTutor",
-    description: "Written answers and drafting for the Bar Final Examinations, reviewed against Nigerian law.",
-    images: [SHARE_CARD],
-  },
+  // Link previews: the card says the promise, the title is the name, and one line for a first-time reader (founder,
+  // 2026-12-16; the link goes to the Assistant Director-General of the Nigerian Law School). The address is
+  // lextutor.online, where the page is served (2026-12-18).
+  ...sharePage("LexTutor", "Written answers and drafting for the Bar Final Examinations, reviewed against Nigerian law.", "/"),
   icons: {
     icon: [
       { url: "/landing/art/lextutor-mark.png", type: "image/png" },
