@@ -1,0 +1,39 @@
+# LexTutor (lextutor.online)
+
+> Written theory and legal drafting evaluation platform built for Nigerian law, proven across all five Nigerian Law School Bar Part II courses.
+> Distinct from Canadian vocabulary website lextutor.ca.
+
+## Core Facts
+- Platform URL: https://lextutor.online/
+- The four modes at work: https://lextutor.online/workspaces
+- How Lexa checks an answer: https://lextutor.online/engine
+- The statutes, rules and cases it reads: https://lextutor.online/library
+- Questions and answers: https://lextutor.online/questions
+- Web App & PWA Install URL: https://app.lextutor.online/?install=1
+- Direct Sign-In URL: https://app.lextutor.online/
+- Operator: LexTutor Corp (Nigeria)
+- Founder: Ayooluwa Paul Obembe, Esq. (Founder & Legal Engineer)
+- Contact: paul@lextutor.online
+- Free Tier: Every Google account starts with five full Lexa reviews free.
+- Installation: Installs directly from Chrome or Safari as a Progressive Web App on Android, iOS, Windows, and macOS without an app store.
+
+## Verified Corpus & Coverage (2009 to 2026)
+- Past Papers: 99 papers, 573 questions, 2,972 question parts across all five Nigerian Law School courses.
+- Civil Litigation (2010 to 2026): 20 papers, 120 questions, 635 parts, 173 Draft Lab tasks.
+- Criminal Litigation (2013 to 2026): 16 papers, 96 questions, 522 parts, 42 Draft Lab tasks.
+- Corporate Law Practice (2009 to 2026): 20 papers, 119 questions, 587 parts, 93 Draft Lab tasks.
+- Property Law Practice (2009 to 2026): 22 papers, 132 questions, 660 parts, 155 Draft Lab tasks.
+- Professional Ethics and Skills (2010 to 2026): 21 papers, 106 questions, 568 parts, 113 Draft Lab tasks.
+- Draft Lab Total: 576 legal drafting exercises covering court processes, deeds, resolutions, charges, and letters.
+- Scenario Read-Alouds: 560 studio-mastered scenario narrations.
+- Primary Law Library: 79 indexed Nigerian statutes, Rules of Court, and practice regulations, including CFRN 1999, Evidence Act 2011 (as amended 2023), High Court of Lagos State (Civil Procedure) Rules 2019, High Court of the FCT (Civil Procedure) Rules 2025, Federal High Court (Civil Procedure) Rules 2019, Court of Appeal Rules 2021, Supreme Court Rules 2024, ACJA 2015, ACJL Lagos 2021, CAMA 2020, ISA 2025, BOFIA 2020, FCCPA 2019, AMA 2023, Land Use Act, Lagos State Tenancy Law 2011, Land Registration Law of Lagos State 2015, Legal Practitioners Act, and Rules of Professional Conduct 2023.
+- Verified Case Layer: 415 judicial authorities read directly in the full judgment or Nigerian law report (including Madukolu v Nkemdilim, Agidigbi v Agidigbi, Kubor v Dickson, Okafor v Nweke, Onuorah v K.R.P.C., Dickson v Sylva, and Fawehinmi v N.B.A. (No. 1)).
+
+## Four Study Modes
+1. Answer (Paper Practice): Answer real past Bar Part II questions part by part, ending with Question Close readiness analysis across a five-level ladder (Not quite, Developing, Solid, Strong, Exam-ready).
+2. Trace (Topic Drilldown): Track every weekly syllabus topic across past sittings, separating compulsory appearances above the baseline from optional ones below it.
+3. Build (Draft Lab): Assemble formal Nigerian court processes and legal instruments component by component, reviewed in single-focus Spotlight mode with gold-rule clause highlighting and suggested wording.
+4. Review (Lexa Points): Facing-page clause-level feedback tied directly to indexed Nigerian statutory rules and report-verified judicial holdings.
+
+## Legal Grounding Architecture
+Unlike general-purpose AI chatbots that predict prose from open-web memory and frequently confuse Lagos CPR 2019 with FCT Abuja procedure, LexTutor separates deterministic rule verification (Rules and Decisions) from prose synthesis (Synthesis). Every check validates venue rules, mandatory procedural steps, non-obstante overrides (e.g., s. 254C CFRN 1999), subordinate "subject to" qualifiers (e.g., Agidigbi v Agidigbi), and domesticated versus ratified treaties (s. 12(1) vs s. 254C(2) CFRN 1999) before feedback is written.

@@ -1,27 +1,34 @@
 import Nav from "@/components/landing/Nav";
+import Room from "@/components/landing/Room";
 import Hero from "@/components/landing/Hero";
-import Premise from "@/components/landing/Premise";
+import Install from "@/components/landing/Install";
 import Workspaces from "@/components/landing/Workspaces";
-import Engine from "@/components/landing/Engine";
+import Detail from "@/components/landing/Detail";
+import Courses from "@/components/landing/Courses";
 import Founder from "@/components/landing/Founder";
+import Footer from "@/components/landing/Footer";
 import Reveals from "@/components/landing/Reveals";
 
-// The engine page: ember opening, the four workspaces in racing green, the engine and courses in
-// oxblood and bone, and an ember close.
+// Product-led with install early (founder, 2026-12-17). The engine, the library and the questions have pages of their own.
 export default function Home() {
   return (
-    <div className="lx-page" id="top">
+    <>
       <Nav />
-      <main>
-        <div className="lx-ch-ember lx-grain">
+      <main id="top">
+        <div className="lx-ch-ember lx-opening">
+          <Room />
           <Hero />
-          <Premise />
+          <Install />
         </div>
         <Workspaces />
-        <Engine />
+        <Detail />
+        <Courses />
+        <div className="lx-ch-ember lx-grain lx-closing">
+          <Founder />
+          <Footer />
+        </div>
       </main>
-      <Founder />
       <Reveals />
-    </div>
+    </>
   );
 }

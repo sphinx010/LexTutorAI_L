@@ -1,24 +1,29 @@
-// The house action: square, solid, with a label that rolls to its twin and an arrow that
-// leaves and returns on hover. Motion is transform-only and still under reduced motion.
-
 type Props = {
   href: string;
   children: string;
-  variant?: "solid" | "line";
+  variant?: "default" | "cream";
   size?: "md" | "sm";
 };
 
 export function ArrowGlyph() {
   return (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      <path d="M3 8h9.5M8.5 4l4 4-4 4" strokeLinecap="square" />
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" />
     </svg>
   );
 }
 
-export default function Button({ href, children, variant = "solid", size = "md" }: Props) {
+export default function Button({ href, children, variant = "default", size = "md" }: Props) {
+  const cls = [
+    "lx-btn",
+    size === "sm" ? "lx-btn--sm" : "",
+    variant === "cream" ? "lx-btn--cream" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <a href={href} className={`lx-btn lx-btn--${variant} lx-btn--${size}`}>
+    <a href={href} className={cls}>
       <span className="lx-btn-roll">
         <span className="lx-btn-label">{children}</span>
         <span className="lx-btn-label" aria-hidden="true">
@@ -40,8 +45,7 @@ export default function Button({ href, children, variant = "solid", size = "md" 
 export function TextLink({ href, children }: { href: string; children: string }) {
   return (
     <a href={href} className="lx-tlink">
-      <span>{children}</span>
-      <ArrowGlyph />
+      {children}
     </a>
   );
 }

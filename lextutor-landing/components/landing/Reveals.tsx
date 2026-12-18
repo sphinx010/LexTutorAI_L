@@ -1,26 +1,20 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useEffect } from "react";
+import { onceSeen } from "./seen";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-// Headings and statements marked data-reveal rise into place once as they enter.
+// Marks what has come into view; the movement itself is in landing.css ("Pre-Paint Motion States") and leaves nothing
+// behind once it ends. If this never runs, the page shows everything (the boot script in app/layout.tsx).
 export default function Reveals() {
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
-        gsap.to(el, {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: "expo.out",
-          scrollTrigger: { trigger: el, start: "top 86%", once: true },
-        });
-      });
-    });
-  });
+  useEffect(() => {
+    document.documentElement.dataset.lxLive = "";
+    const mark = (margin: string) => (el: HTMLElement) => onceSeen(el, () => (el.dataset.in = ""), margin);
+    const stops = [
+      ...Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"), mark("0px 0px -8% 0px")),
+      ...Array.from(document.querySelectorAll<HTMLElement>("[data-seen]"), mark("0px")),
+    ];
+    return () => stops.forEach((stop) => stop());
+  }, []);
+
   return null;
 }
