@@ -23,7 +23,11 @@ export default function SmoothScroll() {
 
     const onLenisScroll = () => ScrollTrigger.update();
     lenis?.on("scroll", onLenisScroll);
-    const handBack = lenis ? carryPage((top) => lenis.scrollTo(top)) : undefined;
+    const handBack = lenis
+      ? carryPage((top, how) =>
+          lenis.scrollTo(top, how?.duration ? { duration: how.duration, lock: true, onComplete: how.done } : {})
+        )
+      : undefined;
 
     const update = (time: number) => {
       lenis?.raf(time * 1000);

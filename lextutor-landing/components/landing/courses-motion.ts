@@ -1,14 +1,23 @@
 import { courses } from "./content";
-import { scrollPage } from "./page-scroll";
+import { scrollPage, smoothed } from "./page-scroll";
 import { recordLight } from "./record-light";
 
 // The five courses. Where the whole block fits the screen it stands still (position: sticky) and the page's own scroll
 // moves the cards, one course at a time; a swipe or a name scrolls the page to that course, so the page and the cards
 // always agree. Where it does not fit, or movement is turned off, the cards are swiped by hand and the page scrolls past.
+//
+// Each course is a stop, so its light plays before the next comes, however fast the page is scrolled (founder,
+// 2026-12-18: "it shouldn't move according to the speed of their scroll"). On a touch screen the page cannot pass a
+// course in one flick (scroll-snap-stop); with a mouse a turn of the wheel moves one course, and the next waits until
+// this one's light has had its time. Before the first course and past the last, the page scrolls as it always does.
 
 /** How far the first card waits, and the last card stays, in steps. landing.css gives the run 4.5 steps. */
 const LEAD = 0.2;
 const TAIL = 0.3;
+/** With a mouse: how long the page takes to glide to the next course (s), and how long a course's light has before the
+ * wheel may move on (ms). */
+const GLIDE = 0.9;
+const DWELL = 1000;
 
 interface Held {
   go(i: number): void;
@@ -21,6 +30,7 @@ export function runCourses(section: HTMLElement) {
   const one = <T extends HTMLElement = HTMLElement>(s: string) => section.querySelector<T>(s)!;
   const all = <T extends HTMLElement = HTMLElement>(s: string) => Array.from(section.querySelectorAll<T>(s));
   const wide = window.matchMedia("(min-width: 901px)");
+  const mouse = window.matchMedia("(hover: hover) and (pointer: fine)"); // as components/SmoothScroll.tsx
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const run = one(".cs-run");
   const host = one(".cs");
@@ -144,9 +154,48 @@ export function runCourses(section: HTMLElement) {
       return of[i] + (of[i + 1] - of[i]) * (n - i);
     };
     const where = () => (rest - run.getBoundingClientRect().top) / stepH - LEAD;
+    const topOf = (i: number) => window.scrollY + run.getBoundingClientRect().top - rest + (i + LEAD) * stepH;
+
+    // On a touch screen, a stop at each course: the page comes to rest there and never passes it in one flick. The rest
+    // of the page has no stops, so it scrolls as before.
+    const stops = mouse.matches
+      ? []
+      : cards.map((_, i) => {
+          const stop = document.createElement("i");
+          stop.className = "cs-stop";
+          stop.setAttribute("aria-hidden", "true");
+          stop.style.top = `${(i + LEAD) * stepH - rest}px`;
+          run.append(stop);
+          return stop;
+        });
+    // The stops hold the page only on its way into or through the courses. Past the last going down, or before the first
+    // going up, they let go, so even a slow drag leaves; they hold again once the page turns back toward the courses (a
+    // stop switched on mid-scroll waits for the scroll to end), or once it is out of their reach.
+    let snapping = false;
+    const snap = (on: boolean) => {
+      if (on === snapping || !stops.length) return;
+      snapping = on;
+      document.documentElement.classList.toggle("cs-snap", on);
+    };
+    snap(true);
 
     const ended = new AbortController();
     const until = { signal: ended.signal, passive: true };
+    // A link to a place on the page lands exactly there (the menu's Courses link shows the heading); the stops wait for the
+    // next touch.
+    let away = false;
+    if (stops.length) {
+      window.addEventListener(
+        "click",
+        (e) => {
+          if (!(e.target instanceof Element) || !e.target.closest('a[href*="#"]')) return;
+          away = true;
+          snap(false);
+        },
+        { ...until, capture: true }
+      );
+      window.addEventListener("touchstart", () => (away = false), { ...until, passive: true });
+    }
     let x = 0;
     let raf = 0;
     let then = 0;
@@ -155,6 +204,13 @@ export function runCourses(section: HTMLElement) {
     let pull = 0;
     let finger: { id: number; x: number; at: number; moved: boolean } | null = null;
     let dragged = false;
+    let gliding = false;
+    let readyAt = 0;
+    let wheeled = -1e9;
+    let glideEnd = 0;
+    let lastTurn = -1e9; // when the wheel last turned (as the event was made, not handled)
+    let hardest = 0; // the hardest turn since the wheel last paused
+    let was = where();
 
     function paint() {
       track.style.transform = `translate3d(${-between(left, x)}px,0,0)`;
@@ -188,12 +244,79 @@ export function runCourses(section: HTMLElement) {
       "scroll",
       () => {
         const r = run.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > window.innerHeight + 200) return;
+        const p = (rest - r.top) / stepH - LEAD;
+        if (r.bottom < -200 || r.top > window.innerHeight + 200) {
+          snap(!away); // far from every stop: holding again pulls nothing
+          was = p;
+          return;
+        }
+        // A stop reaches about a third of the screen: beyond half a screen from both ends, holding pulls nothing.
+        const reach = (window.innerHeight * 0.45) / stepH;
+        snap(!away && (p > last + reach || p < -reach || !((p > last + 0.02 && p > was) || (p < -0.02 && p < was))));
         moved = performance.now();
         wake();
+        // With a mouse, the smoothed scroll still gliding from the wheel stops at the first course it reaches.
+        if (smoothed() && !gliding && goal === null && moved - wheeled < 1200) {
+          const k = p > was ? Math.ceil(was + 0.001) : Math.floor(was - 0.001);
+          if (k >= 0 && k <= last && (p > was ? p >= k : p <= k)) glide(k);
+        }
+        was = p;
       },
       until
     );
+
+    // With a mouse: a turn of the wheel inside the courses moves one course, at a set pace.
+    function glide(i: number) {
+      gliding = true;
+      goal = clamp(i);
+      moved = performance.now();
+      wake();
+      const end = () => {
+        if (!gliding) return;
+        gliding = false;
+        readyAt = performance.now() + DWELL;
+        clearTimeout(glideEnd);
+      };
+      glideEnd = window.setTimeout(end, GLIDE * 1000 + 400); // in case the glide is cut short and never says so
+      scrollPage(topOf(goal), { duration: GLIDE, done: end });
+    }
+    if (mouse.matches) {
+      window.addEventListener("wheel", () => (wheeled = performance.now()), until);
+      // A press or a click (a link, a name, the scroll bar) or a key moves the page another way: never caught at a course.
+      const unwheel = () => (wheeled = -1e9);
+      window.addEventListener("pointerdown", unwheel, { ...until, capture: true });
+      window.addEventListener("click", unwheel, { ...until, capture: true }); // a screen reader opens a link with no press
+      window.addEventListener("keydown", unwheel, { ...until, capture: true });
+      window.addEventListener(
+        "wheel",
+        (e) => {
+          if (e.ctrlKey || !smoothed()) return; // a pinch zooms
+          const dir = Math.sign(e.deltaY);
+          if (!dir) return;
+          const p = where();
+          // Before the first course going down, or past the last going on: the page's own.
+          if (dir > 0 ? !(p > -0.5 && p < last + 0.02) : !(p > -0.02 && p < last + 0.5)) return;
+          // A trackpad goes on sending a fading tail after the fingers lift. That is not a new turn; a pause and a fresh
+          // swipe, or a wheel still spinning about as hard as it was, is. (Firefox counts in lines and pages.)
+          const now = performance.now(), turned = e.timeStamp || now;
+          const size = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1);
+          if (turned - lastTurn > 150) hardest = 0;
+          lastTurn = turned;
+          hardest = Math.max(hardest, size);
+          const fading = size < 4 || size < 0.9 * hardest;
+          const ready = !gliding && now >= readyAt && !fading;
+          // At the last course going on, or the first going back, the page leaves, once the course has had its time.
+          if ((dir > 0 ? p >= last - 0.02 : p <= 0.02) && ready) return;
+          e.preventDefault();
+          e.stopImmediatePropagation(); // the smoothed scroll never sees it
+          if (!ready) return;
+          const near = clamp(Math.round(p));
+          const off = p - near;
+          glide(clamp(dir > 0 ? (off < -0.02 ? near : near + 1) : off > 0.02 ? near : near - 1));
+        },
+        { signal: ended.signal, passive: false, capture: true }
+      );
+    }
     const send = (i: number) => {
       goal = clamp(i);
       moved = performance.now();
@@ -255,6 +378,9 @@ export function runCourses(section: HTMLElement) {
       undo() {
         ended.abort();
         cancelAnimationFrame(raf);
+        clearTimeout(glideEnd);
+        stops.forEach((stop) => stop.remove());
+        snap(false);
         track.style.transform = "";
         cards.forEach((n) => {
           n.removeAttribute("data-on");
