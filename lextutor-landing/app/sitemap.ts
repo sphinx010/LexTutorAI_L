@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-12-17");
+  // The day the site was built: every build of main is a change to what the pages say, so the date never goes stale.
+  const lastModified = new Date();
   return [
     { url: "https://lextutor.online/", lastModified, changeFrequency: "weekly", priority: 1 },
     ...["workspaces", "engine", "library", "questions"].map((page) => ({
