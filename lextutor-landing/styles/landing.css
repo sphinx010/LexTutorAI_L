@@ -1230,7 +1230,14 @@ button {
 @media (prefers-reduced-motion: no-preference) {
   .is-hold .cs-back { position: sticky; inset: auto; top: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: clip; }
   /* A step of scroll for each course, and half a step over. It is here from the first paint, before any code runs. */
-  .is-hold .cs-run::after { content: ""; display: block; height: calc(34svh * 4.5); }
+  .is-hold .cs-run { position: relative; }
+  /* Half a screen a course (it was a third, and a flick skimmed past the lights: founder, 2026-12-18, "a bit longer"). */
+  .is-hold .cs-run::after { content: ""; display: block; height: calc(50svh * 4.5); }
+  /* On a touch screen each course is a stop the page cannot pass in one flick (courses-motion.ts). */
+  html.cs-snap { scroll-snap-type: y proximity; }
+  .cs-stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; scroll-snap-align: start; scroll-snap-stop: always; }
+  /* Held, the strip does not scroll, so the cards' own swipe stops would hold the page: they are off. */
+  .is-hold .cs-card { scroll-snap-align: none; }
   .is-hold .cs-run > .cs { position: sticky; top: calc(var(--bar, var(--nav-h)) + max(6px, (100svh - var(--bar, var(--nav-h)) - var(--tall, 560px)) / 2)); }
   .is-hold .cs .cs-ind { transition: background-color 400ms; }
   @media (max-width: 900px) {
