@@ -1,5 +1,5 @@
 import Button, { TextLink } from "./Button";
-import { APP_HREF, INSTALL_HREF, heroCopy } from "./content";
+import { APP_HREF, heroCopy } from "./content";
 
 // The hero opens once, in landing.css, and then stands still: nothing in it is tied to the scroll, so it is the same each
 // time it is come back to (founder, 2026-12-17). The room behind it is Room.tsx.
@@ -22,7 +22,8 @@ export default function Hero() {
         <div className="lx-hero-foot">
           <p className="lx-hero-lede lx-hero-fade">{heroCopy.lede}</p>
           <div className="lx-hero-actions lx-hero-fade">
-            <Button href={INSTALL_HREF}>{heroCopy.primary}</Button>
+            {/* The pinned header holds the one install button; the hero leads to what the product does. */}
+            <Button href="/#workspaces">{heroCopy.primary}</Button>
             <TextLink href={APP_HREF}>{heroCopy.secondary}</TextLink>
           </div>
         </div>

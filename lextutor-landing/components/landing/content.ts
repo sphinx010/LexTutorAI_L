@@ -13,7 +13,6 @@ export const LIBRARY_HREF = "/library";
 export const QUESTIONS_HREF = "/questions";
 
 export const navItems = [
-  { href: "/#install", label: "Install" },
   { href: "/#workspaces", label: "Workspaces" },
   { href: ENGINE_HREF, label: "Engine" },
   { href: "/#courses", label: "Courses" },
@@ -36,7 +35,7 @@ export const detailItems = [
 export const heroCopy = {
   lines: ["Train the judgment", "the exam demands."],
   lede: "Build procedural fluency to Nigerian Law School examinable standards using actual Bar examination papers, assemble court processes in strict sequence, and see every answer checked line by line against the Nigerian statutes and judicial precedents it answers to.",
-  primary: "Install the app",
+  primary: "See the four modes",
   secondary: "Sign in",
 } as const;
 
