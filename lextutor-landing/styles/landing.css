@@ -436,7 +436,7 @@ button {
 .lx-ws-index li { border-bottom: 1px solid var(--rule); }
 .lx-ws-index a {
   display: grid;
-  grid-template-columns: 34px 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
   gap: 10px;
   padding: 15px 0;
@@ -444,11 +444,10 @@ button {
   color: var(--quiet);
   transition: color 220ms ease, padding-left 260ms var(--ease-out);
 }
-.lx-ws-index span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; }
 .lx-ws-index strong { font-family: var(--display); font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
 .lx-ws-index em { font-style: normal; font-size: 13px; color: var(--quiet); }
 .lx-ws-index li.is-active a { color: #f2f0ea; padding-left: 8px; }
-.lx-ws-index li.is-active span, .lx-ws-index li.is-active em { color: var(--accent); }
+.lx-ws-index li.is-active em { color: var(--accent); }
 
 .lx-ws-cards { grid-column: 5 / -1; display: flex; flex-direction: column; gap: clamp(56px, 6.5vw, 96px); }
 
@@ -1532,12 +1531,9 @@ button {
 .lx-motion .lx-stage-wrap { animation: lxArrive 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.48s backwards; }
 @keyframes lxLine { from { transform: translateY(112%); } to { transform: none; } }
 @keyframes lxArrive { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
-.lx-motion [data-reveal]:not([data-in]) { opacity: 0; transform: translateY(26px); }
-.lx-motion [data-reveal][data-in] { transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1); }
+/* Below the hero, words are there when they are reached: only the demos, the rules and the wordmark move (founder, 2026-12-19). */
 .lx-motion [data-seen]:not([data-in]) .lx-tier-rule { transform: scaleX(0); }
 .lx-motion [data-in] .lx-tier-rule { transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
-.lx-motion [data-seen]:not([data-in]) .lx-tier-body { opacity: 0; transform: translateY(18px); }
-.lx-motion [data-in] .lx-tier-body { transition: opacity 0.75s ease-out, transform 0.75s ease-out; }
 .lx-motion [data-in] .lx-tier:nth-child(2) > * { transition-delay: 0.14s; }
 .lx-motion [data-in] .lx-tier:nth-child(3) > * { transition-delay: 0.28s; }
 .lx-motion [data-seen]:not([data-in]) .lx-mark-letter { transform: translateY(105%); }

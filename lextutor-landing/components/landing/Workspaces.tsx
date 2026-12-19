@@ -294,20 +294,19 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
       <div className="lx-wrap lx-ws-grid">
         <div className="lx-ws-side">
           <div className="lx-ws-sticky">
-            <Title id="lx-ws-title" className="lx-h2" data-reveal>
-              Four modes.
+            <Title id="lx-ws-title" className="lx-h2">
+              Four ways
               <br />
-              <span className="lx-accent">One engine.</span>
+              <span className="lx-accent">to practise</span>
             </Title>
-            <p className="lx-body lx-ws-intro" data-reveal>
-              One coherent system pointed at the four movements of written examination work: an answer, a topic’s
-              history, a formal court document, and a pinpoint review.
+            <p className="lx-body lx-ws-intro">
+              One engine behind the four movements of written examination work: an answer, a topic’s history, a formal
+              court document, and a pinpoint review.
             </p>
             <ol className="lx-ws-index" aria-label="Product modes">
               {workspaceIndex.map((item, idx) => (
                 <li key={item.id} className={activeNav === idx ? "is-active" : undefined}>
                   <a href={`#${item.id}`}>
-                    <span>{item.num}</span>
                     <strong>{item.verb}</strong>
                     <em>{item.mode}</em>
                   </a>
@@ -331,14 +330,14 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
               />
               <div className="lx-mode-plate-over">
                 <h3 id="ws-answer-t">Answer</h3>
-                <span>01 · Paper Practice</span>
+                <span>Paper Practice</span>
               </div>
             </div>
             <div className="lx-ws-body">
               <p className="lx-ws-line">
-                Answer real Bar Part II questions part by part under realistic exam conditions. When a question closes,
-                LexTutor counts every examiner point you made, ranks each part from strongest to fix first, and places
-                your readiness across the five-level ladder.
+                Answer Bar Part II questions part by part. When a question closes, LexTutor counts every examiner point
+                you made, ranks each part from strongest to fix first, and places your readiness across the five-level
+                ladder.
               </p>
 
               <div className="lx-ans-stage" id="answerStage">
@@ -511,7 +510,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
               </div>
 
               <p className="lx-ws-fact">
-                99 past papers · 573 questions · 2,972 parts · 560 studio-mastered scenario read-alouds
+                99 past papers, 573 questions, 2,972 parts and 560 studio-mastered scenario read-alouds
               </p>
             </div>
           </article>
@@ -529,7 +528,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
               />
               <div className="lx-mode-plate-over">
                 <h3 id="ws-trace-t">Trace</h3>
-                <span>02 · Topic Drilldown</span>
+                <span>Topic Drilldown</span>
               </div>
             </div>
             <div className="lx-ws-body">
@@ -700,7 +699,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
               />
               <div className="lx-mode-plate-over">
                 <h3 id="ws-build-t">Build</h3>
-                <span>03 · Draft Lab</span>
+                <span>Draft Lab</span>
               </div>
             </div>
             <div className="lx-ws-body">
@@ -816,10 +815,6 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                   </div>
                 </div>
               </div>
-
-              <p className="lx-ws-fact">
-                Form · Sequence · Authority · Court processes, deeds, resolutions &amp; letters across all 5 courses
-              </p>
             </div>
           </article>
 
@@ -836,7 +831,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
               />
               <div className="lx-mode-plate-over">
                 <h3 id="ws-review-t">Review</h3>
-                <span>04 · Lexa Points</span>
+                <span>Lexa Points</span>
               </div>
             </div>
             <div className="lx-ws-body">
@@ -951,11 +946,6 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                   </div>
                 </div>
               </div>
-
-              <p className="lx-ws-fact">
-                Recognised · Correct this · Develop this · Clause-level review tied directly to primary Nigerian
-                authority
-              </p>
             </div>
           </article>
 

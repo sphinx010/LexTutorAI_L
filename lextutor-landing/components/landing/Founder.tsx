@@ -23,13 +23,13 @@ export default function Founder() {
         <div className="lx-split">
           <div className="lx-split-side" aria-hidden="true" />
           <div className="lx-split-main">
-            <h3 className="lx-founder-name" data-reveal>
+            <h3 className="lx-founder-name">
               Ayooluwa Paul Obembe, Esq.
             </h3>
-            <p className="lx-founder-title" data-reveal>
+            <p className="lx-founder-title">
               Founder &amp; Legal Engineer
             </p>
-            <p className="lx-body lx-founder-text" data-reveal>
+            <p className="lx-body lx-founder-text">
               LexTutor is a legal evaluation system built to hold legal work to the rules, authorities, and procedural
               discipline that govern it, proven first across the Nigerian Law School’s procedural regimen for the Bar
               Part II examination, as a structured preparation companion that trains active written judgment and

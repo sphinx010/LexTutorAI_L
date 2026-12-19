@@ -29,12 +29,12 @@ export default function Install() {
 
       <div className="lx-wrap lx-install-grid">
         <div className="lx-install-left">
-          <h2 id="lx-install-title" className="lx-close-line" data-reveal>
+          <h2 id="lx-install-title" className="lx-close-line">
             Install
             <br />
             LexTutor.
           </h2>
-          <p className="lx-install-sub" data-reveal>
+          <p className="lx-install-sub">
             Installs directly from Chrome or Safari straight to your home screen. Then sign in with Google and start
             with five full Lexa reviews free.
           </p>

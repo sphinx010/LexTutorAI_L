@@ -34,7 +34,7 @@ export const detailItems = [
 
 export const heroCopy = {
   lines: ["Train the judgment", "the exam demands."],
-  lede: "Build procedural fluency to Nigerian Law School examinable standards using actual Bar examination papers, assemble court processes in strict sequence, and see every answer checked line by line against the Nigerian statutes and judicial precedents it answers to.",
+  lede: "Build procedural fluency to Nigerian Law School examinable standards using past Bar examination papers, assemble court processes in strict sequence, and see every answer checked line by line against the Nigerian statutes and judicial precedents it answers to.",
   primary: "See the four modes",
   secondary: "Sign in",
 } as const;
@@ -45,10 +45,10 @@ export const premiseCopy = {
 } as const;
 
 export const workspaceIndex = [
-  { id: "ws-answer", num: "01", verb: "Answer", mode: "Paper Practice" },
-  { id: "ws-trace", num: "02", verb: "Trace", mode: "Topic Drilldown" },
-  { id: "ws-build", num: "03", verb: "Build", mode: "Draft Lab" },
-  { id: "ws-review", num: "04", verb: "Review", mode: "Lexa Points" },
+  { id: "ws-answer", verb: "Answer", mode: "Paper Practice" },
+  { id: "ws-trace", verb: "Trace", mode: "Topic Drilldown" },
+  { id: "ws-build", verb: "Build", mode: "Draft Lab" },
+  { id: "ws-review", verb: "Review", mode: "Lexa Points" },
 ] as const;
 
 export interface SittingPoint {

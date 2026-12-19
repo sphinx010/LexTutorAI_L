@@ -41,10 +41,10 @@ export default function Engine() {
         <div className="lx-wrap lx-split">
           <div className="lx-split-side" aria-hidden="true" />
           <div className="lx-split-main">
-            <h1 id="lx-engine-title" className="lx-h2" data-reveal>
+            <h1 id="lx-engine-title" className="lx-h2">
               Fixed rules where the law is fixed. <span className="lx-accent">Judgment where it is not.</span>
             </h1>
-            <p className="lx-body" style={{ marginTop: 22, maxWidth: "56ch" }} data-reveal>
+            <p className="lx-body" style={{ marginTop: 22, maxWidth: "56ch" }}>
               Built for exact Nigerian statutory and procedural rigor rather than open-web prediction. Every evaluation
               runs against indexed Nigerian statutes, Rules of Court, and report-verified authorities before a word of
               feedback is written.
@@ -76,7 +76,7 @@ export default function Engine() {
                   Typed requirement checks resolve every statutory element, proviso, and jurisdictional boundary against
                   the local library before a word of feedback is drafted.
                 </p>
-                <div className="lx-tier-ex">Result: No · Omission flagged under Order 43 Rule 1(1), Lagos 2019</div>
+                <div className="lx-tier-ex">Result: No. Omission flagged under Order 43 Rule 1(1), Lagos 2019</div>
               </div>
             </li>
             <li className="lx-tier">
@@ -101,7 +101,7 @@ export default function Engine() {
               <span />
               <span />
               <span />
-              <em>app.lextutor.online · Draft Lab</em>
+              <em>app.lextutor.online</em>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -113,7 +113,7 @@ export default function Engine() {
             />
           </div>
           <div className="lx-proof-copy">
-            <p className="lx-statement-s" data-reveal>
+            <p className="lx-statement-s">
               Designed to close the divide between passive reading and disciplined written execution across the weekly
               curriculum.
             </p>

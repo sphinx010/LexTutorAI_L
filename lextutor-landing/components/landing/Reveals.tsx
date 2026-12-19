@@ -8,11 +8,9 @@ import { onceSeen } from "./seen";
 export default function Reveals() {
   useEffect(() => {
     document.documentElement.dataset.lxLive = "";
-    const mark = (margin: string) => (el: HTMLElement) => onceSeen(el, () => (el.dataset.in = ""), margin);
-    const stops = [
-      ...Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"), mark("0px 0px -8% 0px")),
-      ...Array.from(document.querySelectorAll<HTMLElement>("[data-seen]"), mark("0px")),
-    ];
+    const stops = Array.from(document.querySelectorAll<HTMLElement>("[data-seen]"), (el) =>
+      onceSeen(el, () => (el.dataset.in = ""), "0px")
+    );
     return () => stops.forEach((stop) => stop());
   }, []);
 
