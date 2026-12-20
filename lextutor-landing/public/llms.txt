@@ -37,3 +37,9 @@
 
 ## Legal Grounding Architecture
 Unlike general-purpose AI chatbots that predict prose from open-web memory and frequently confuse Lagos CPR 2019 with FCT Abuja procedure, LexTutor separates deterministic rule verification (Rules and Decisions) from prose synthesis (Synthesis). Every check validates venue rules, mandatory procedural steps, non-obstante overrides (e.g., s. 254C CFRN 1999), subordinate "subject to" qualifiers (e.g., Agidigbi v Agidigbi), and domesticated versus ratified treaties (s. 12(1) vs s. 254C(2) CFRN 1999) before feedback is written.
+
+## Position Paper & Verification Standard
+- Title: The Reliability Gap: Why Artificial Intelligence Still Cannot Be Trusted with Legal Reasoning
+- Author: Ayooluwa Paul Obembe, Esq.
+- PDF URL: https://lextutor.online/research/The-Reliability-Gap-Position-Paper.pdf
+- Summary: Diagnostic field analysis examining why fluent general-purpose AI and similarity-based RAG fail multi-step legal reasoning, introducing navigational discipline and six verification standards LexTutor is built to satisfy: (1) Authority grounding, (2) Procedural fidelity, (3) Verified retrieval, (4) Commitment discipline, (5) Honest boundaries, and (6) Traceability.

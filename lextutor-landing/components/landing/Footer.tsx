@@ -1,4 +1,12 @@
-import { APP_HREF, FOUNDER_EMAIL, INSTALL_HREF, PRIVACY_HREF, TERMS_HREF, footerItems } from "./content";
+import {
+  APP_HREF,
+  FOUNDER_EMAIL,
+  INSTALL_HREF,
+  POSITION_PAPER_HREF,
+  PRIVACY_HREF,
+  TERMS_HREF,
+  footerItems,
+} from "./content";
 
 const WORDMARK_LETTERS = [
   { ch: "L", gold: false },
@@ -22,6 +30,9 @@ export default function Footer() {
               {item.label}
             </a>
           ))}
+          <a href={POSITION_PAPER_HREF} target="_blank" rel="noopener noreferrer">
+            Position Paper
+          </a>
           <a href={INSTALL_HREF}>Install</a>
           <a href={APP_HREF}>Sign in</a>
           <a href={PRIVACY_HREF}>Privacy</a>

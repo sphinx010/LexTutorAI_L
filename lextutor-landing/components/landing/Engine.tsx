@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { onceSeen } from "./seen";
+import { POSITION_PAPER_HREF } from "./content";
 
 gsap.registerPlugin(useGSAP);
 
@@ -151,6 +152,32 @@ export default function Engine() {
                 </dd>
               </div>
             </dl>
+          </div>
+        </div>
+
+        {/* Position Paper Lineage Callout */}
+        <div className="lx-wrap lx-paper-callout" data-reveal>
+          <div className="lx-split">
+            <div className="lx-split-side">
+              <span className="lx-paper-kicker">Position paper</span>
+            </div>
+            <div className="lx-split-main">
+              <h3 className="lx-paper-title">The Reliability Gap</h3>
+              <p className="lx-body lx-paper-copy">
+                Before building LexTutor, we published a field analysis diagnosing why general-purpose AI and basic
+                retrieval fail multi-step legal reasoning, and defining the six verification standards any credible
+                system must satisfy: authority grounding, procedural fidelity, verified retrieval, commitment
+                discipline, honest boundaries, and traceability. LexTutor is built to satisfy that standard.
+              </p>
+              <a
+                className="lx-tlink lx-paper-link"
+                href={POSITION_PAPER_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Read the position paper (PDF)
+              </a>
+            </div>
           </div>
         </div>
       </div>
