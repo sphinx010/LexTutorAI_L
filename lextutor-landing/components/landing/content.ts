@@ -28,15 +28,9 @@ export const footerItems = [
 ] as const;
 
 export const detailItems = [
-  { href: ENGINE_HREF, title: "How Lexa checks an answer", line: "Fixed rules, then typed decisions, then the note on your own words.", external: false },
-  { href: LIBRARY_HREF, title: "The statutes, rules and cases it reads", line: "79 Nigerian enactments, and 415 cases read in the judgment or law report.", external: false },
-  { href: QUESTIONS_HREF, title: "Questions and answers", line: "Legal grounding, coverage and installation.", external: false },
-  {
-    href: POSITION_PAPER_HREF,
-    title: "The Reliability Gap: Position Paper (PDF)",
-    line: "Before building LexTutor, we analysed why fluent AI and basic retrieval fail multi-step legal reasoning, and defined the six standards a credible system must satisfy.",
-    external: true,
-  },
+  { href: ENGINE_HREF, title: "How Lexa checks an answer", line: "Fixed rules, then typed decisions, then the note on your own words." },
+  { href: LIBRARY_HREF, title: "The statutes, rules and cases it reads", line: "79 Nigerian enactments, and 415 cases read in the judgment or law report." },
+  { href: QUESTIONS_HREF, title: "Questions and answers", line: "Legal grounding, coverage and installation." },
 ] as const;
 
 export const heroCopy = {

@@ -31,7 +31,7 @@ export default function Footer() {
             </a>
           ))}
           <a href={POSITION_PAPER_HREF} target="_blank" rel="noopener noreferrer">
-            Position Paper
+            Research Foundation
           </a>
           <a href={INSTALL_HREF}>Install</a>
           <a href={APP_HREF}>Sign in</a>

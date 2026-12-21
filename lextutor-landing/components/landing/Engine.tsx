@@ -155,11 +155,11 @@ export default function Engine() {
           </div>
         </div>
 
-        {/* Position Paper Lineage Callout */}
+        {/* Research Foundation Lineage Callout (embedded /engine page only) */}
         <div className="lx-wrap lx-paper-callout" data-reveal>
           <div className="lx-split">
             <div className="lx-split-side">
-              <span className="lx-paper-kicker">Position paper</span>
+              <span className="lx-paper-kicker">Research foundation</span>
             </div>
             <div className="lx-split-main">
               <h3 className="lx-paper-title">The Reliability Gap</h3>
@@ -175,7 +175,7 @@ export default function Engine() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Read the position paper (PDF)
+                Read the research paper (PDF)
               </a>
             </div>
           </div>

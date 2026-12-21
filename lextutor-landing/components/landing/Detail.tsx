@@ -8,11 +8,7 @@ export default function Detail() {
       <ul className="lx-wrap lx-detail-list">
         {detailItems.map((item) => (
           <li key={item.href}>
-            <a
-              href={item.href}
-              target={item.external ? "_blank" : undefined}
-              rel={item.external ? "noopener noreferrer" : undefined}
-            >
+            <a href={item.href}>
               <span>
                 <b>{item.title}</b>
                 <em>{item.line}</em>
