@@ -11,6 +11,7 @@ export const WORKSPACES_HREF = "/workspaces";
 export const ENGINE_HREF = "/engine";
 export const LIBRARY_HREF = "/library";
 export const QUESTIONS_HREF = "/questions";
+export const POSITION_PAPER_HREF = "/research/The-Reliability-Gap-Position-Paper.pdf";
 
 export const navItems = [
   { href: "/#workspaces", label: "Workspaces" },
@@ -461,6 +462,22 @@ export const structuredData = {
             "21 papers, 106 questions, 568 parts (2010 to 2026), 113 Draft Lab tasks. Legal Practitioners Act, Rules of Professional Conduct 2023, Legal Practitioners Remuneration Order 2023.",
         },
       ],
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://lextutor.online/research/The-Reliability-Gap-Position-Paper.pdf",
+      headline: "The Reliability Gap: Why Artificial Intelligence Still Cannot Be Trusted with Legal Reasoning",
+      url: "https://lextutor.online/research/The-Reliability-Gap-Position-Paper.pdf",
+      encodingFormat: "application/pdf",
+      inLanguage: "en",
+      author: {
+        "@type": "Person",
+        name: "Ayooluwa Paul Obembe, Esq.",
+        jobTitle: "Founder & Legal Engineer",
+      },
+      publisher: { "@id": "https://lextutor.online/#organization" },
+      description:
+        "A diagnostic field analysis examining the gap between fluent legal language and reliable legal reasoning across controlled studies and courtroom sanction records, introducing navigational discipline and six verification standards any credible legal AI system must satisfy: authority grounding, procedural fidelity, verified retrieval, commitment discipline, honest boundaries, and traceability.",
     },
   ],
 };
