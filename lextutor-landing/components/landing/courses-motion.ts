@@ -49,6 +49,9 @@ export function runCourses(section: HTMLElement) {
   let held: Held | null = null;
   let inView = false;
   let tidy = 0;
+  // A link to a place on the page lands exactly there (the Courses link shows the heading), from this page, from another or
+  // from outside: the stops wait for the next touch.
+  let away = Boolean(window.location.hash);
 
   // The light reads a course's record once its card has arrived and can be seen, never while a card is on its way.
   const lights = cards.map((card, i) => recordLight(card, courses[i].topics, () => inView && (!held || held.rests())));
@@ -177,13 +180,10 @@ export function runCourses(section: HTMLElement) {
       snapping = on;
       document.documentElement.classList.toggle("cs-snap", on);
     };
-    snap(true);
+    snap(!away);
 
     const ended = new AbortController();
     const until = { signal: ended.signal, passive: true };
-    // A link to a place on the page lands exactly there (the menu's Courses link shows the heading); the stops wait for the
-    // next touch.
-    let away = false;
     if (stops.length) {
       window.addEventListener(
         "click",

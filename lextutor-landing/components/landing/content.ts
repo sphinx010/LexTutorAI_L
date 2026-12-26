@@ -45,8 +45,10 @@ export const premiseCopy = {
     "Law is structural and interpretive. LexTutor checks the structure with fixed rules, reads the interpretation with a model held to the record, and ties each finding to the rule or authority behind it.",
 } as const;
 
-// Lexa introduces herself, then reads an answer to a past question twice. What she says of the two answers is hers, from
-// two live reviews of these words on 26 December 2026 (Civil Litigation, 2025 Question 3(a)): Solid, then Exam-ready.
+// Lexa introduces herself, then reads one answer to a past question: one good point, then one to fix (founder, 26 December
+// 2026: "one good point then one bad point is enough"). What she says of it is hers, from a live review of these words that
+// day (Civil Litigation, 2025 Question 3(a)): Solid. The same answer with that fix made was Exam-ready (second, again, more):
+// that second try is told in the Review demo on a computer, not here.
 export const lexaCopy = {
   levels: ["Not quite", "Developing", "Solid", "Strong", "Exam-ready"],
   first: 2,
@@ -64,9 +66,7 @@ export const lexaCopy = {
   again: { kind: "Recognised", text: "Your grounding facts nail the three essentials: supply, confirmed delivery, and the unpaid balance." },
   says: {
     open: ["Let me show you.", ""],
-    first: ["Solid work. Now push on.", "Add those facts and send it again."],
-    end: ["Flawless. Every point made.", "Now give me one of yours."],
-    back: ["Solid work. Now push on.", "Touch 2 to see what it needs."],
+    end: ["Solid. Fix that and it’s Exam-ready.", "Now give me one of yours."],
   },
 };
 /** The answer, in its two sentences; `more` is what the second try adds, before the full stop. */
