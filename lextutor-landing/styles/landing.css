@@ -234,6 +234,35 @@ button {
 }
 .lx-btn:active { transform: scale(0.96); }
 
+/* The bar's button says "Start free" for a moment (founder, 26 December 2026: "the button that says install the app can
+   momentarily stylize itself to start free"). It is the button's own roll, by itself: the words turn over, the arrow goes
+   and comes, both in burnt orange, and then it turns back; so it goes on (founder: "a momentary loop"), and waits while it is
+   pointed at. Its size and its link never change. */
+.lx-btn-own { grid-area: 1 / 1; display: grid; height: 1.2em; overflow: hidden; animation: lx-moment-own 8s 2s infinite; }
+.lx-btn-moment { grid-area: 1 / 1; color: #b0450a; transform: translateY(115%); animation: lx-moment-words 8s 2s infinite; }
+.lx-btn--moment .lx-btn-chip::before { content: ""; position: absolute; inset: 0; background: #b0450a; opacity: 0; animation: lx-moment-lit 8s 2s infinite; }
+.lx-btn--moment:is(:hover, :focus-visible) :is(.lx-btn-own, .lx-btn-moment, .lx-btn-go), .lx-btn--moment:is(:hover, :focus-visible) .lx-btn-chip::before { animation-play-state: paused; }
+.lx-btn-go { position: absolute; inset: 0; display: grid; place-items: center; animation: lx-moment-go 8s 2s infinite; }
+@keyframes lx-moment-own {
+  0% { transform: none; animation-timing-function: var(--ease-io); }
+  6%, 30% { transform: translateY(-115%); animation-timing-function: var(--ease-io); }
+  36%, 100% { transform: none; }
+}
+@keyframes lx-moment-words {
+  0% { transform: translateY(115%); animation-timing-function: var(--ease-io); }
+  6%, 30% { transform: none; animation-timing-function: var(--ease-io); }
+  36%, 100% { transform: translateY(115%); }
+}
+@keyframes lx-moment-lit { 0% { opacity: 0; } 5%, 31% { opacity: 1; } 36%, 100% { opacity: 0; } }
+/* the next arrow already waits 27px to the left (.lx-btn-arrow--in), so the pair moves along by that and starts again unseen */
+@keyframes lx-moment-go {
+  0% { transform: none; animation-timing-function: var(--ease-io); }
+  6% { transform: translateX(27px); animation-timing-function: step-end; }
+  6.01%, 100% { transform: none; }
+}
+@keyframes lx-moment-in { 0%, 36%, 100% { opacity: 0; } 5%, 31% { opacity: 1; } }
+@keyframes lx-moment-out { 0%, 36%, 100% { opacity: 1; } 5%, 31% { opacity: 0; } }
+
 .lx-tlink {
   position: relative;
   display: inline-flex;
@@ -1636,6 +1665,9 @@ button {
 
 @media (prefers-reduced-motion: reduce) {
   .lx-btn, .lx-btn-label, .lx-btn-arrow, .lx-tlink::after, .lx-ws-index a { transition: none; }
+  .lx-btn-moment { opacity: 0; transform: none; animation-name: lx-moment-in; }
+  .lx-btn-own { animation-name: lx-moment-out; }
+  .lx-btn-go { animation: none; }
   .lx-demo-scene.on .lx-tap-ring, .lx-demo-scene.on .lx-sc3-ring, .qc-lw-in, .drv-gut i { animation: none; }
 }
 

@@ -1,5 +1,5 @@
 // Lexa on the landing page: fetching her, standing her, and where she looks. Taken from the app's own guide
-// (exam-intelligence/shared/lexa-avatar/lexa.js); her drawing (lexa-head.js) and her model (lexa.bin.gz) are the app's,
+// (exam-intelligence/shared/lexa-avatar/lexa.js); her drawing (lexa-head.js) is the app's; her model (lexa.bin.gz) is packed for this page, whole at its wider turn (pack-guide.mjs, PX),
 // unchanged, in public/landing/lexa. She is silent: her words are the page's.
 //   She is a quarter of a megabyte in all and is fetched only when her section is near. Until then, and wherever a
 //   browser cannot draw her or is saving data, a still picture of her stands in the same place.
@@ -258,13 +258,13 @@ export function lexaStage(host) {
       plan = [];
       tx = x;
       ty = y;
-      Object.assign(B, { py: 0, tilt: 0, warm: 0 }, how);
+      Object.assign(B, { px: 0, py: 0, tilt: 0, warm: 0 }, how); // px turns her head further than her eyes go: past 0.35 the back of her hair shows
       if (face) mood(face);
     },
     greet() {
       B.warm = 0;
-      const you = () => { tx = 0; ty = 0; };
-      plan = [[0, () => { you(); mood("greet"); }], [0.5, () => mood("fond")], [3.4, () => mood("ease")]];
+      const you = () => { tx = 0; ty = 0; B.px = 0; };
+      plan = [[0, () => { you(); mood("greet"); }], [0.35, () => { mood("fond"); B.warm = 1; }], [4.2, () => mood("ease")]];
       plan.t = 0;
     },
     /** Off the screen she is not drawn. */
