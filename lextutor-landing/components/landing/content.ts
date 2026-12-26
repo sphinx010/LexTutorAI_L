@@ -367,7 +367,7 @@ export const faqItems = [
   },
   {
     q: "What is included for free when I sign in?",
-    a: "Every new Google account starts with five full reviews from Lexa free across past examination questions and Draft Lab processes before you decide to subscribe.",
+    a: "Every new Google account starts with three full reviews from Lexa free across past examination questions and Draft Lab processes before you decide to subscribe.",
     defaultOpen: false,
   },
 ] as const;
@@ -407,7 +407,7 @@ export const structuredData = {
         "@type": "Offer",
         price: "0",
         priceCurrency: "NGN",
-        description: "Five full reviews from Lexa, free on sign-in.",
+        description: "Three full reviews from Lexa, free on sign-in.",
       },
       featureList: [
         "Answer: Paper Practice across 99 past papers (2009 to 2026) with Question Close readiness analysis",

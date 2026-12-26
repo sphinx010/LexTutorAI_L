@@ -14,7 +14,7 @@
 - Operator: LexTutor Corp (Nigeria)
 - Founder: Ayooluwa Paul Obembe, Esq. (Founder & Legal Engineer)
 - Contact: paul@lextutor.online
-- Free Tier: Every Google account starts with five full Lexa reviews free.
+- Free Tier: Every Google account starts with three full Lexa reviews free.
 - Installation: Installs directly from Chrome or Safari as a Progressive Web App on Android, iOS, Windows, and macOS without an app store.
 
 ## Verified Corpus & Coverage (2009 to 2026)

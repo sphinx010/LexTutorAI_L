@@ -36,7 +36,7 @@ export default function Install() {
           </h2>
           <p className="lx-install-sub">
             Installs directly from Chrome or Safari straight to your home screen. Then sign in with Google and start
-            with five full Lexa reviews free.
+            with three full Lexa reviews free.
           </p>
           <div className="lx-close-actions">
             <Button href={INSTALL_HREF} variant="cream">
@@ -67,7 +67,7 @@ export default function Install() {
               <span>03</span>
               <div>
                 <b>Open and continue with Google</b>
-                <em>Launches full-screen with five full Lexa reviews free on your account.</em>
+                <em>Launches full-screen with three full Lexa reviews free on your account.</em>
               </div>
             </li>
           </ol>
