@@ -36,7 +36,7 @@ export const detailItems = [
 export const heroCopy = {
   lines: ["Train the judgment", "the exam demands."],
   lede: "Build procedural fluency to Nigerian Law School examinable standards using past Bar examination papers, assemble court processes in strict sequence, and see every answer checked line by line against the Nigerian statutes and judicial precedents it answers to.",
-  primary: "See the four modes",
+  primary: "See Lexa read an answer",
   secondary: "Sign in",
 } as const;
 
@@ -44,6 +44,84 @@ export const premiseCopy = {
   statement:
     "Law is structural and interpretive. LexTutor checks the structure with fixed rules, reads the interpretation with a model held to the record, and ties each finding to the rule or authority behind it.",
 } as const;
+
+// Lexa introduces herself, then reads an answer to a past question twice. What she says of the two answers is hers, from
+// two live reviews of these words on 26 December 2026 (Civil Litigation, 2025 Question 3(a)): Solid, then Exam-ready.
+export const lexaCopy = {
+  levels: ["Not quite", "Developing", "Solid", "Strong", "Exam-ready"],
+  first: 2,
+  second: 4,
+  notes: [
+    {
+      kind: "Recognised",
+      text: "You have correctly identified summary judgment as the expeditious procedure and cited Order 13 rule 1 of the High Court of Lagos State (Civil Procedure) Rules 2019 with precision.",
+    },
+    {
+      kind: "Fix first",
+      text: "State that delivery was confirmed and only payment remains outstanding, leaving nothing triable. Tie the “no defence” belief to those facts so the examiner sees you are not reciting the rule but applying it.",
+    },
+  ],
+  again: { kind: "Recognised", text: "Your grounding facts nail the three essentials: supply, confirmed delivery, and the unpaid balance." },
+  says: {
+    open: ["Let me show you.", ""],
+    first: ["Solid work. Now push on.", "Add those facts and send it again."],
+    end: ["Flawless. Every point made.", "Now give me one of yours."],
+    back: ["Solid work. Now push on.", "Touch 2 to see what it needs."],
+  },
+};
+/** The answer, in its two sentences; `more` is what the second try adds, before the full stop. */
+export const lexaAnswer = [
+  { n: 1, text: "I will apply for summary judgment under Order 13 Rule 1 of the High Court of Lagos State (Civil Procedure) Rules 2019", more: "" },
+  {
+    n: 2,
+    text: "The affidavit will state that the defendant has no defence to the action",
+    more: ": Alhaji Shinkafa supplied all 6,000 bags, Mallam Mai Rogo confirmed delivery, and ₦202,000,000.00 is still owed",
+  },
+] as const;
+
+// The authorities a learner keeps leaving out, as the app lists them (its Lexa Points). The sections are CAMA 2020's own
+// words and the questions are the ones that need them; the counts and dates are one example learner's.
+export const lexaPoints = [
+  {
+    pinpoint: "Section 18(2)",
+    area: "Types of companies that can be registered",
+    cited: 1,
+    needed: 4,
+    missed: "8 Dec",
+    holds: "one person may form and incorporate a private company",
+    answers: [
+      { when: "8 Dec", what: "2023 Question 1(c)", cited: false },
+      { when: "24 Nov", what: "2022 Question 1(a)", cited: false },
+      { when: "9 Nov", what: "2012 Question 1(a)", cited: true },
+    ],
+  },
+  {
+    pinpoint: "Section 241(1)",
+    area: "Increase and reduction in share capital and 1 more",
+    cited: 1,
+    needed: 3,
+    missed: "1 Dec",
+    holds: "The notice required for all types of general meetings is 21 days from the date on which the notice was sent out",
+    answers: [
+      { when: "1 Dec", what: "2017 Question 3(e)(i)", cited: false },
+      { when: "18 Nov", what: "2010 Question 6(d)", cited: false },
+      { when: "2 Nov", what: "2009 Question 4(c)", cited: true },
+    ],
+  },
+  {
+    pinpoint: "Section 258(2)",
+    area: "Conversion and re-registration of companies",
+    cited: 2,
+    needed: 5,
+    missed: "27 Nov",
+    holds: "A resolution is a special resolution when it has been passed by at least three fourths of the votes cast by members of the company",
+    answers: [
+      { when: "27 Nov", what: "2023 Question 5(a)", cited: false },
+      { when: "20 Nov", what: "2016 Question 3(a)", cited: true },
+      { when: "6 Nov", what: "2009 Question 1(c)", cited: false },
+    ],
+  },
+] as const;
 
 export const workspaceIndex = [
   { id: "ws-answer", verb: "Answer", mode: "Paper Practice" },
@@ -344,6 +422,11 @@ export const faqItems = [
     q: "How does LexTutor anchor every review to Nigerian law?",
     a: "Every evaluation is constrained to LexTutor’s indexed library of 79 Nigerian statutes, Rules of Court, and practice regulations alongside 415 judicial authorities read directly in the full judgment or Nigerian law report. Statutory construction, including non-obstante overrides, subordinate “subject to” qualifiers, domesticated versus ratified international conventions, and jurisdiction-specific procedure across Lagos, Abuja, and the Federal High Court, is checked before any note is written.",
     defaultOpen: true,
+  },
+  {
+    q: "Is Lexa a person?",
+    a: "No. Lexa is LexTutor’s AI. She checks your work against Nigerian statutes, rules and cases.",
+    defaultOpen: false,
   },
   {
     q: "How does LexTutor differ from general AI chatbots for Nigerian Law School preparation?",

@@ -67,7 +67,7 @@ export default function Install() {
               <span>03</span>
               <div>
                 <b>Open and continue with Google</b>
-                <em>Launches full-screen with three full Lexa reviews free on your account.</em>
+                <em>Opens full-screen, like any other app.</em>
               </div>
             </li>
           </ol>
