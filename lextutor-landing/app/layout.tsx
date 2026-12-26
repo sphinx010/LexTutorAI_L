@@ -45,10 +45,10 @@ export const metadata: Metadata = {
   ...sharePage("LexTutor", "Written answers and drafting for the Bar Final Examinations, reviewed against Nigerian law.", "/"),
   icons: {
     icon: [
-      { url: "/landing/art/lextutor-mark.png", type: "image/png" },
-      { url: "/images/logo/LT_logo_type_1_white_L_gold_T.svg", type: "image/svg+xml" },
+      { url: "/landing/art/lextutor-mark.png?v=2", type: "image/png" },
+      { url: "/landing/art/lextutor-mark.svg?v=2", type: "image/svg+xml" },
     ],
-    apple: "/landing/art/lextutor-mark.png",
+    apple: "/landing/art/lextutor-mark.png?v=2",
   },
 };
 

@@ -41,7 +41,7 @@ export default function Hero() {
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/landing/art/live-desk-signin-property.webp"
+              src="/landing/art/live-desk-signin-property.webp?v=2"
               width={2880}
               height={1800}
               alt="Live LexTutor desktop sign-in screen in Property Law Practice ember light reading Train the judgment the exam demands with Continue with Google."
@@ -55,7 +55,7 @@ export default function Hero() {
             <div className="lx-hero-phone-scr">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/landing/art/live-phone-signin-property.webp"
+                src="/landing/art/live-phone-signin-property.webp?v=2"
                 width={780}
                 height={1688}
                 alt="Live LexTutor mobile sign-in screen in Property Law Practice ember light."

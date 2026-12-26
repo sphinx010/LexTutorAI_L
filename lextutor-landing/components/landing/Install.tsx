@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Button, { TextLink } from "./Button";
-import { APP_HREF, INSTALL_HREF } from "./content";
+import { TextLink } from "./Button";
+import { APP_HREF } from "./content";
 import { whileSeen } from "./seen";
 
-// Straight after the hero (founder, 2026-12-17: "we need that install stuff in view").
+// Straight after the hero (founder, 2026-12-17: "we need that install stuff in view"). The button itself is the bar's,
+// in view at every scroll (founder, 2026-12-26: "there is a button there already at the bar").
 export default function Install() {
   const root = useRef<HTMLElement>(null);
   const [instStep, setInstStep] = useState(0);
@@ -39,9 +40,6 @@ export default function Install() {
             with three full Lexa reviews free.
           </p>
           <div className="lx-close-actions">
-            <Button href={INSTALL_HREF} variant="cream">
-              Install the app
-            </Button>
             <TextLink href={APP_HREF}>Open in your browser</TextLink>
           </div>
 
@@ -84,13 +82,13 @@ export default function Install() {
               <div className={`lx-demo-scene${instStep === 0 ? " on" : ""}`} data-sc="0">
                 <div className="lx-sc1-bar">app.lextutor.online/?install=1</div>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="lx-sc1-bg" src="/landing/art/live-phone-signin-property.webp" alt="" />
+                <img className="lx-sc1-bg" src="/landing/art/live-phone-signin-property.webp?v=2" alt="" />
                 <div className="lx-sc1-dim" aria-hidden="true" />
                 <div className="lx-sc1-sheet">
                   <div className="lx-sc1-row">
                     <span className="lx-sc1-ico">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src="/landing/art/lextutor-mark.png" alt="" />
+                      <img src="/landing/art/lextutor-mark.png?v=2" alt="" />
                     </span>
                     <div>
                       <b>Install LexTutor</b>
@@ -114,7 +112,7 @@ export default function Install() {
                     <div className="lx-sc2-app">
                       <div className="lx-sc2-lt">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/landing/art/lextutor-mark.png" alt="LexTutor app icon" />
+                        <img src="/landing/art/lextutor-mark.png?v=2" alt="LexTutor app icon" />
                       </div>
                       <span>LexTutor</span>
                     </div>
@@ -130,7 +128,7 @@ export default function Install() {
               <div className={`lx-demo-scene lx-sc3${instStep === 2 ? " on" : ""}`} data-sc="2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/landing/art/live-phone-signin-property.webp"
+                  src="/landing/art/live-phone-signin-property.webp?v=2"
                   alt="Live LexTutor Property Law Practice ember sign-in screen showing Continue with Google"
                 />
                 <span className="lx-sc3-ring" aria-hidden="true" />
