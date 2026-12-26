@@ -1,14 +1,14 @@
 // How Lexa's section plays. On a computer she reads the answer once, when it comes into view: word by word, a note as she
-// finds each point, the level, then the second try. On a phone the visitor's scrolling is her reading, forwards and back:
+// finds each of its two points, then the level. On a phone the visitor's scrolling is her reading, forwards and back:
 // nothing is timed there and nothing holds the page. With reduced motion the finished answer simply stands.
-// Every word she says of the answer is hers: two live reviews of these two answers on 26 December 2026 (content.ts, lexaCopy).
+// Every word she says of the answer is hers: a live review of it on 26 December 2026 (content.ts, lexaCopy).
 
 import { lexaStage } from "./stage";
 import { onceSeen, whileSeen } from "../seen";
 
 const STEP = 13; // points of scrolling to a step
-const IN = 20; // steps she stands large
-const BACK = 24; // steps of her drawing back
+const IN = 14; // steps she stands large
+const BACK = 20; // steps of her drawing back
 
 const sleep = (ms) => new Promise((done) => setTimeout(done, ms));
 const mix = (a, b, k) => a + (b - a) * k;
@@ -24,9 +24,9 @@ export function playLexa(root, copy) {
   const host = $(".lxi-her"), wrap = $(".lx-wrap"), side = $(".lxi-side"), head = $(".lxi-head"), slot = $(".lxi-slot"), says = $(".lxi-says"), sheet = $(".lxi-sheet"), inner = $(".lxi-in"), answer = $(".lxi-a");
   const small = window.matchMedia("(max-width: 900px)"), calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   const L = lexaStage(host);
-  const words = all(".lxi-a .w"), first = words.filter((w) => !w.closest(".lxi-more")), more = words.filter((w) => w.closest(".lxi-more"));
-  const { levels, notes, again, says: SAY } = copy;
-  let run = 0, second = false, done = false, seen = false, gone = false;
+  const words = all(".lxi-a .w");
+  const { levels, notes, says: SAY } = copy;
+  let run = 0, done = false, seen = false, gone = false;
 
   /* ---- what stands on the sheet and in her bubble ---- */
   const wake = (e) => {
@@ -47,7 +47,7 @@ export function playLexa(root, copy) {
   }
   const lit = (n) => all(".lxi-n, .lxi-m").forEach((e) => e.classList.toggle("on", e.dataset.n === String(n)));
   function note(n) {
-    const x = second && n === 2 ? again : notes[n - 1];
+    const x = notes[n - 1];
     lit(n);
     tell(x.kind, x.text);
   }
@@ -56,16 +56,13 @@ export function playLexa(root, copy) {
     if (n >= 0) $(".lxi-ready b").textContent = levels[n];
     all(".lxi-ready li").forEach((e, i) => e.classList.toggle("on", i <= n));
   }
-  /** Stands on one of the two tries, whole: its words and its level. */
-  function stand(two) {
-    second = two;
+  /** The answer read whole: its words, its two notes and its level. */
+  function stand() {
     lit(0);
-    root.classList.toggle("is-second", two);
     root.classList.add("is-done");
     words.forEach((e) => e.classList.add("read"));
     all(".lxi-m, .lxi-n").forEach((e) => e.classList.add("found"));
-    all("[data-try]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.try === "2") === two)));
-    level(two ? copy.second : copy.first);
+    level(copy.first);
   }
 
   /* ---- where she looks ---- */
@@ -79,16 +76,7 @@ export function playLexa(root, copy) {
   }
 
   /* ---- told once, by itself ---- */
-  /** Room for the second try from the start, so nothing below moves. */
-  function room() {
-    const had = root.classList.contains("is-second");
-    answer.style.minHeight = "";
-    root.classList.add("is-second");
-    answer.style.minHeight = `${answer.offsetHeight}px`;
-    root.classList.toggle("is-second", had);
-  }
   function place() {
-    room();
     const W = root.clientWidth, H = root.clientHeight, edge = Math.max(0, (W - 1440) / 2);
     if (small.matches) L.stand(0, slot.offsetTop + slot.offsetHeight + 56, 1.2);
     else {
@@ -98,8 +86,7 @@ export function playLexa(root, copy) {
   }
   function end() {
     done = true;
-    stand(true);
-    $('.lxi-m[data-n="2"]').classList.add("on");
+    stand();
     tell(...SAY.end);
     you("fond", { warm: 1 });
     setTimeout(() => done && you("ease", { warm: 1 }), 3800);
@@ -110,15 +97,15 @@ export function playLexa(root, copy) {
     L.greet();
     await sleep(1900);
     if (!on()) return;
-    at(first[0], "notice");
+    at(words[0], "notice");
     await sleep(500);
-    for (const [i, el] of first.entries()) {
+    for (const [i, el] of words.entries()) {
       if (!on()) return;
       el.classList.add("read");
       at(el, "write");
       await sleep(34 + el.textContent.length * 11);
       const m = el.closest(".lxi-m");
-      if (!m || first[i + 1]?.closest(".lxi-m") === m) continue;
+      if (!m || words[i + 1]?.closest(".lxi-m") === m) continue;
       const n = Number(m.dataset.n);
       m.classList.add("found");
       await sleep(260);
@@ -129,50 +116,25 @@ export function playLexa(root, copy) {
       else at(m, "pleased");
       await sleep(n === 2 ? 5200 : 3600);
     }
-    if (!on()) return;
-    lit(0);
-    level(copy.first);
-    tell(...SAY.first);
-    you("soft", { warm: 1 });
-    await sleep(2600);
-    if (!on()) return;
-    root.classList.add("is-second");
-    second = true;
-    for (const el of more) {
-      if (!on()) return;
-      el.classList.add("read");
-      at(el, "write");
-      await sleep(60 + el.textContent.length * 15);
-    }
-    await sleep(350);
-    if (!on()) return;
-    note(2);
-    level(copy.second);
-    at(more.at(-1), "pleased");
-    await sleep(3400);
     if (on()) end();
   }
 
   /* ---- a phone: the visitor's scrolling is her reading ---- */
   let G = null, tape = [], shownAt = -1, was = "", asked = 0;
-  /** One entry to a step: how many words are read, which note stands, which try. */
+  /** One entry to a step: how many words are read, and which note stands. She reads two words to a step. */
   function script() {
     tape = [];
-    let read = 0;
     const hold = (k, e) => { for (let i = 0; i < k; i++) tape.push(e); };
-    hold(6, { read: 0, say: "open" });
-    first.forEach((w, i) => {
-      read++;
-      tape.push({ read, w, say: tape.at(-1).say, found: tape.at(-1).found || 0 });
-      const m = w.closest(".lxi-m");
-      if (!m || first[i + 1]?.closest(".lxi-m") === m) return;
+    hold(3, { read: 0, say: "open" });
+    let step = 0;
+    words.forEach((w, i) => {
+      const read = i + 1, m = w.closest(".lxi-m"), last = words[i + 1]?.closest(".lxi-m") !== m;
+      if (++step % 2 === 0 || last) tape.push({ read, w, say: tape.at(-1).say, found: tape.at(-1).found || 0 });
+      if (!last) return;
       const n = Number(m.dataset.n);
-      hold(n === 2 ? 20 : 14, { read, say: `n${n}`, found: n, m });
+      hold(n === 2 ? 20 : 15, { read, say: `n${n}`, found: n, m });
     });
-    hold(13, { read, say: "first", found: 2 });
-    more.forEach((w, i) => tape.push({ read, more: i + 1, w, say: "first", found: 2, two: true }));
-    hold(12, { read, more: more.length, say: "a2", found: 2, two: true, m: $('.lxi-m[data-n="2"]') });
-    hold(16, { read, more: more.length, say: "end", found: 2, two: true });
+    hold(12, { read: words.length, say: "end", found: 2 });
   }
   function plain(length = "") {
     if (!G && !root.classList.contains("is-scroll")) return;
@@ -186,7 +148,6 @@ export function playLexa(root, copy) {
   function measure() {
     plain(root.style.height); // measured again, it keeps its length: the page under it never moves
     root.classList.add("is-scroll");
-    room();
     script();
     const W = wrap.clientWidth, H = side.clientHeight, whole = wrap.clientHeight; // whole: with the browser's own bar put away
     const spare = H - 26 - sheet.offsetTop - sheet.offsetHeight;
@@ -244,24 +205,20 @@ export function playLexa(root, copy) {
   function state(e, i) {
     if (i === shownAt) return;
     shownAt = i;
-    first.forEach((w, k) => w.classList.toggle("read", k < e.read));
-    more.forEach((w, k) => w.classList.toggle("read", k < (e.more || 0)));
-    second = Boolean(e.two);
-    root.classList.toggle("is-second", second);
+    words.forEach((w, k) => w.classList.toggle("read", k < e.read));
     all(".lxi-m, .lxi-n").forEach((x) => x.classList.toggle("found", Number(x.dataset.n) <= (e.found || 0)));
-    level(e.say === "end" || e.say === "a2" ? copy.second : e.say === "first" ? copy.first : -1);
+    level(e.say === "end" ? copy.first : -1);
     if (says.dataset.say !== e.say) {
       says.dataset.say = e.say;
       if (SAY[e.say]) tell(...SAY[e.say]);
       else note(Number(e.say[1]));
     }
-    lit(/^[na]\d/.test(e.say) ? e.say[1] : second ? 2 : 0);
+    lit(/^n\d/.test(e.say) ? e.say[1] : 0);
     const key = e.w ? "w" : e.say;
     if (e.w) at(e.w, "write");
     else if (key !== was) {
       if (e.say === "n2") doubt();
       else if (e.m) at(e.m, "pleased");
-      else if (e.say === "first") you("soft", { warm: 1 });
       else if (e.say === "end") you("fond", { warm: 1 });
     }
     was = key;
@@ -305,22 +262,12 @@ export function playLexa(root, copy) {
       run++;
       seen = true;
       done = false;
-      if (!root.classList.contains("is-done")) stand(second);
+      if (!root.classList.contains("is-done")) stand();
     }
     note(n);
-    if (n === 2 && !second) doubt();
+    if (n === 2) doubt();
     else at(b, "pleased");
   }, { signal }));
-  all("[data-try]").forEach((b) => b.addEventListener("click", () => {
-    run++;
-    seen = true;
-    if (b.dataset.try === "2") return end();
-    done = false;
-    stand(false);
-    tell(...SAY.back);
-    you("soft", { warm: 1 });
-  }, { signal }));
-
   // She is fetched once the page has settled and her section is near; off the screen she is not drawn.
   let near = () => {};
   const fetchHer = () => {
@@ -346,7 +293,7 @@ export function playLexa(root, copy) {
     told();
     cancelAnimationFrame(asked);
     plain();
-    root.classList.remove("is-live", "is-second", "is-done");
+    root.classList.remove("is-live", "is-done");
     L.end();
   };
 }

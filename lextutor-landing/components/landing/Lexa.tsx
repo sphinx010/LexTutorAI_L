@@ -12,7 +12,7 @@ const Words = ({ text }: { text: string }) =>
     </span>
   ));
 
-// Lexa introduces herself, then reads one answer twice (lexa/reading.js). The words are on the page from the start; her
+// Lexa introduces herself, then reads one answer (lexa/reading.js). The words are on the page from the start; her
 // drawing is fetched when the section is near, and a still picture of her stands until then.
 export default function Lexa() {
   const root = useRef<HTMLElement>(null);
@@ -55,29 +55,16 @@ export default function Lexa() {
                 <small>
                   <span>Civil Litigation, </span>2025 Question 3(a)
                 </small>
-                <div className="lxi-try" role="group" aria-label="Which answer">
-                  <button type="button" data-try="1" aria-pressed="false">
-                    First try
-                  </button>
-                  <button type="button" data-try="2" aria-pressed="false">
-                    Second try
-                  </button>
-                </div>
               </div>
               <p className="lxi-q">
                 What procedure will you use to recover the money expeditiously without full trial? Give reasons.
               </p>
               <p className="lxi-a">
-                {lexaAnswer.map(({ n, text, more }) => (
+                {lexaAnswer.map(({ n, text }) => (
                   <span key={n}>
                     {n > 1 && " "}
                     <span className="lxi-m" data-n={n}>
                       <Words text={text} />
-                      {more && (
-                        <span className="lxi-more">
-                          <Words text={more} />
-                        </span>
-                      )}
                       <span className="w">.</span>
                     </span>
                     <button type="button" className="lxi-n" data-n={n} aria-label={`Note ${n}`}>
