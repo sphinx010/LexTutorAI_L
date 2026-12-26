@@ -19,7 +19,7 @@ export default function Nav({ page = false }: { page?: boolean }) {
       <div className="lx-wrap lx-nav-inner">
         <a className="lx-brand" href={page ? HOME_HREF : "#top"} aria-label="LexTutor home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/landing/art/lextutor_lt_logo_white.svg" alt="" width={22} height={22} />
+          <img src="/landing/art/lextutor_lt_logo_white.svg?v=2" alt="" width={22} height={22} />
           <span>
             Lex<b>Tutor</b>
           </span>
