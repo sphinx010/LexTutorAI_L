@@ -4,16 +4,28 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { whileSeen } from "./seen";
-import { TextLink } from "./Button";
-import { WORKSPACES_HREF, dtcData, spotlightSteps, workspaceIndex } from "./content";
+import LexaPoints from "./LexaPoints";
+import { dtcData, lexaAnswer, lexaCopy, lexaPoints, spotlightSteps, workspaceIndex } from "./content";
 
 gsap.registerPlugin(useGSAP);
 
 const DTC_HIGHLIGHTS = [19, 16, 14, 12, 9, 6, 3, 0];
-const DRV_WORDS = ["Solid", "Strong", "Exam-ready"] as const;
 
-// On the landing a phone reads the four modes in brief, with one way on to the page that shows each of them at work
-// ("page"); a wider screen has both in one place.
+// The end of a question: 2025 Question 3, its six parts as the paper sets them. `of` is the points each part asks for as the
+// app counts them today; `hit` and the level are one example attempt's. `rank` is where a part comes when they are sorted.
+const CLOSE = [
+  { part: "a", level: 4, hit: 4, of: 4, rank: 0, tag: "Strongest" },
+  { part: "b", level: 3, hit: 3, of: 4, rank: 2, tag: "" },
+  { part: "c", level: 2, hit: 2, of: 3, rank: 3, tag: "" },
+  { part: "d", level: 0, hit: 1, of: 3, rank: 5, tag: "Fix first" },
+  { part: "e", level: 3, hit: 5, of: 6, rank: 1, tag: "" },
+  { part: "f", level: 1, hit: 1, of: 3, rank: 4, tag: "" },
+];
+const HIT = CLOSE.reduce((n, row) => n + row.hit, 0);
+const OF = CLOSE.reduce((n, row) => n + row.of, 0);
+
+// The four modes at work. The landing shows them on a wide screen (a phone has the four letters, Letters.tsx); their own
+// page ("page") shows them on every screen, and Lexa's review beside the words as well.
 export default function Workspaces({ page = false }: { page?: boolean }) {
   const Title = page ? "h1" : "h2";
   const root = useRef<HTMLElement>(null);
@@ -31,6 +43,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
   const [dtcTagX, setDtcTagX] = useState(0);
   const [spotIdx, setSpotIdx] = useState(0);
   const [drvIdx, setDrvIdx] = useState(0);
+  const [pointIdx, setPointIdx] = useState(0);
 
   const stopQc = useCallback(() => {
     qcTimersRef.current.forEach((id) => window.clearTimeout(id));
@@ -113,14 +126,13 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
       easing: IN,
       fill: "both",
     });
-    call(0.18, () => countNum(bigN, 14, 920));
+    call(0.18, () => countNum(bigN, HIT, 920));
     anim(one, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-14px)" }], {
       duration: 0.28,
       delay: 1.55,
       easing: OUTQ,
     });
 
-    const rank = [0, 1, 5, 2, 3, 4];
     const h = 38;
     const t2 = 1.68;
     anim(two, [{ opacity: 0 }, { opacity: 1 }], { duration: 0.01, delay: t2 });
@@ -141,7 +153,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
 
     const sortAt = t2 + 0.85;
     rows.forEach((row, i) => {
-      const to = rank.indexOf(i);
+      const to = CLOSE[i].rank;
       anim(row, [{ transform: "none" }, { transform: `translateY(${(to - i) * h}px)` }], {
         duration: 0.8,
         delay: sortAt + to * 0.02,
@@ -181,7 +193,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
     anim(wash, [{ transform: "none" }, { transform: "translateY(-102%)" }], { duration: 0.85, delay: carry + 0.02, easing: LIFT });
     call(carry + 0.28, () => {
       if (home) home.style.opacity = "1";
-      countNum(pageN, 14, 780);
+      countNum(pageN, HIT, 780);
     });
 
     const L = 3;
@@ -270,7 +282,8 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
             }
           ),
           demo("#dlxSpot", 3400, () => setSpotIdx((i) => (i + 1) % spotlightSteps.length)),
-          demo("#drvEmbed", 2900, () => setDrvIdx((i) => (i + 1) % 3)),
+          demo("#drvEmbed", 4200, () => setDrvIdx((i) => (i + 1) % 3)),
+          demo("#lxpEmbed", 5600, () => setPointIdx((i) => (i + 1) % lexaPoints.length)),
         ];
         return () => demos.forEach((stop) => stop());
       });
@@ -286,10 +299,10 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
 
   const activeSitting = dtcData[dtcIdx];
   const activeSpot = spotlightSteps[spotIdx];
-  const drvLvlIdx = 2 + (drvIdx % 3);
+  const drvLvlIdx = drvIdx === 2 ? lexaCopy.second : lexaCopy.first;
 
   return (
-    <section ref={root} id="workspaces" className={`lx-section lx-ch-green${page ? "" : " is-brief"}`} aria-labelledby="lx-ws-title">
+    <section ref={root} id={page ? "workspaces" : undefined} className={`lx-section lx-ch-green${page ? "" : " is-brief"}`} aria-labelledby="lx-ws-title">
       <div className="lx-cols" aria-hidden="true" />
       <div className="lx-wrap lx-ws-grid">
         <div className="lx-ws-side">
@@ -317,7 +330,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
         </div>
 
         <div className="lx-ws-cards">
-          {/* 01 · ANSWER: Clean 2025 Q3 Question Room + Authentic Question Close Show */}
+          {/* 01 · ANSWER: the question room, 2025 Question 3, and the end of a question */}
           <article id="ws-answer" className="lx-ws-card" aria-labelledby="ws-answer-t">
             <div className="lx-mode-plate">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -360,15 +373,15 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                     </div>
                   </div>
                   <div className="lx-qroom-cmd">
-                    <span>Part (a)</span>
+                    <span>Part (d)</span>
                     <p>
-                      What procedure will you use to recover the money expeditiously without full trial? Give reasons.
+                      Assuming Mallam Mai Rogo is out of time to defend the action, draft the process he will file,
+                      without supporting documents.
                     </p>
                   </div>
                 </div>
 
-                {/* EXACT AUTHENTIC QUESTION CLOSE SHOW (.qc-page) */}
-                <div ref={qcStageRef} className="qc-stage" id="qcStage" aria-label="Authentic LexTutor Question Close show">
+                <div ref={qcStageRef} className="qc-stage" id="qcStage" aria-label="The end of a question in LexTutor">
                   <header className="qc-bar">
                     <span />
                     <p className="qc-ttl">
@@ -407,48 +420,26 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                     </div>
                     <div className="qc-count">
                       <b>
-                        <span data-qc-n="">14</span>
-                        <i> / 17</i>
+                        <span data-qc-n="">{HIT}</span>
+                        <i> / {OF}</i>
                       </b>
                       <span>points the examiner wanted</span>
                     </div>
                     <ul className="qc-rows">
-                      <li className="qc-row is-best" data-lv="4">
-                        <span className="qc-tile">a</span>
-                        <span className="qc-lv">Exam-ready</span>
-                        <span className="qc-tag">Strongest</span>
-                        <span className="qc-pts">3/3</span>
-                      </li>
-                      <li className="qc-row" data-lv="3">
-                        <span className="qc-tile">b</span>
-                        <span className="qc-lv">Strong</span>
-                        <span className="qc-tag" />
-                        <span className="qc-pts">3/3</span>
-                      </li>
-                      <li className="qc-row" data-lv="2">
-                        <span className="qc-tile">c</span>
-                        <span className="qc-lv">Solid</span>
-                        <span className="qc-tag" />
-                        <span className="qc-pts">3/3</span>
-                      </li>
-                      <li className="qc-row" data-lv="1">
-                        <span className="qc-tile">d</span>
-                        <span className="qc-lv">Developing</span>
-                        <span className="qc-tag" />
-                        <span className="qc-pts">2/3</span>
-                      </li>
-                      <li className="qc-row is-fix" data-lv="0">
-                        <span className="qc-tile">e</span>
-                        <span className="qc-lv">Not quite</span>
-                        <span className="qc-tag">Fix first &rsaquo;</span>
-                        <span className="qc-pts">1/3</span>
-                      </li>
-                      <li className="qc-row" data-lv="3">
-                        <span className="qc-tile">f</span>
-                        <span className="qc-lv">Strong</span>
-                        <span className="qc-tag" />
-                        <span className="qc-pts">2/2</span>
-                      </li>
+                      {CLOSE.map(({ part, level, hit, of, tag }) => (
+                        <li
+                          key={part}
+                          className={`qc-row${tag === "Strongest" ? " is-best" : tag ? " is-fix" : ""}`}
+                          data-lv={level}
+                        >
+                          <span className="qc-tile">{part}</span>
+                          <span className="qc-lv">{lexaCopy.levels[level]}</span>
+                          <span className="qc-tag">{tag === "Fix first" ? "Fix first ›" : tag}</span>
+                          <span className="qc-pts">
+                            {hit}/{of}
+                          </span>
+                        </li>
+                      ))}
                     </ul>
                   </div>
 
@@ -458,43 +449,20 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                       <span className="qc-k">Civil Litigation · Question 3</span>
                       <span className="qc-big">
                         <span data-qc-big="">0</span>
-                        <i>/ 17</i>
+                        <i>/ {OF}</i>
                       </span>
                       <span className="qc-sub">points the examiner wanted.</span>
                     </div>
                     <div className="qc-beat is-two">
                       <span className="qc-k">6 parts answered</span>
                       <div className="qc-rk">
-                        <div className="qc-rr is-key" data-i="0">
-                          <span className="qc-pl">a</span>
-                          <span className="qc-pv">Exam-ready</span>
-                          <span className="qc-tg">Strongest</span>
-                        </div>
-                        <div className="qc-rr" data-i="1">
-                          <span className="qc-pl">b</span>
-                          <span className="qc-pv">Strong</span>
-                          <span className="qc-tg" />
-                        </div>
-                        <div className="qc-rr" data-i="2">
-                          <span className="qc-pl">c</span>
-                          <span className="qc-pv">Solid</span>
-                          <span className="qc-tg" />
-                        </div>
-                        <div className="qc-rr" data-i="3">
-                          <span className="qc-pl">d</span>
-                          <span className="qc-pv">Developing</span>
-                          <span className="qc-tg" />
-                        </div>
-                        <div className="qc-rr is-key" data-i="4">
-                          <span className="qc-pl">e</span>
-                          <span className="qc-pv">Not quite</span>
-                          <span className="qc-tg">Fix first</span>
-                        </div>
-                        <div className="qc-rr" data-i="5">
-                          <span className="qc-pl">f</span>
-                          <span className="qc-pv">Strong</span>
-                          <span className="qc-tg" />
-                        </div>
+                        {CLOSE.map(({ part, level, tag }, i) => (
+                          <div key={part} className={`qc-rr${tag ? " is-key" : ""}`} data-i={i}>
+                            <span className="qc-pl">{part}</span>
+                            <span className="qc-pv">{lexaCopy.levels[level]}</span>
+                            <span className="qc-tg">{tag}</span>
+                          </div>
+                        ))}
                       </div>
                     </div>
                     <div className="qc-beat is-level">
@@ -818,7 +786,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
             </div>
           </article>
 
-          {/* 04 · REVIEW: Authentic Facing Pages (.drv-rv) in Real Clause-Level Lexa Voice */}
+          {/* 04 · REVIEW: Lexa Points, and on this page's own address the review beside the words */}
           <article id="ws-review" className="lx-ws-card" aria-labelledby="ws-review-t">
             <div className="lx-mode-plate">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -836,14 +804,16 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
             </div>
             <div className="lx-ws-body">
               <p className="lx-ws-line">
-                Your script sits on the left page; Lexa speaks directly beside the exact clause she caught on the right,
-                pointing out what you got right, what you left out, and the authority behind each concern.
+                {page
+                  ? "Lexa speaks beside the words she means: what you got right, and what to fix first. Send it again, and she reads it again."
+                  : "Lexa keeps count of the authorities you leave out. Open one to see what it holds, each answer that needed it, and a question you haven’t tried."}
               </p>
 
-              <div className="drv-embed" id="drvEmbed" aria-label="Authentic Lexa Points facing-page review">
+              {page && (
+              <div className="drv-embed" id="drvEmbed" aria-label="Lexa’s review beside the answer">
                 <div className="drv-top">
                   <span className="drv-top-k">2025 Question 3(a) · Civil Litigation</span>
-                  <span className="drv-rc">Lexa · Clause-level review</span>
+                  <span className="drv-rc">{drvIdx === 2 ? "Second try" : "First try"}</span>
                 </div>
 
                 <div className="drv-g is-focus" id="drvGrid">
@@ -853,80 +823,35 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
 
                   <div>
                     <p className="drv-ya">Your answer</p>
-                    <div className={`drv-cl${drvIdx === 0 ? " hot" : ""}`}>
-                      <p className="drv-ans">
-                        <span className="drv-u rec">
-                          I will apply for summary judgment under Order 13 Rule 1 of the High Court of Lagos State
-                          (Civil Procedure) Rules 2019.
-                        </span>
-                      </p>
-                    </div>
-                    <div className={`drv-cl${drvIdx === 1 ? " hot" : ""}`}>
-                      <p className="drv-ans">
-                        <span className="drv-u fix">
-                          With the originating process I will file the statement of claim, documents, witnesses’
-                          depositions, and the application with supporting affidavit.
-                        </span>
-                      </p>
-                    </div>
-                    <div className={`drv-cl${drvIdx === 2 ? " hot" : ""}`}>
-                      <p className="drv-ans">
-                        <span className="drv-u dev">
-                          The affidavit will state that the defendant has no defence to the action.
-                        </span>
-                      </p>
-                    </div>
+                    {lexaAnswer.map(({ n, text, more }) => (
+                      <div key={n} className={`drv-cl${(drvIdx === 0) === (n === 1) ? " hot" : ""}`}>
+                        <p className="drv-ans drv-fit">
+                          <span>
+                            <span className={`drv-u ${n === 1 || drvIdx === 2 ? "rec" : "fix"}`}>
+                              {text}
+                              {drvIdx === 2 && more}.
+                            </span>
+                          </span>
+                          {/* room for the second try, so nothing under it moves */}
+                          <span aria-hidden="true">
+                            {text}
+                            {more}.
+                          </span>
+                        </p>
+                      </div>
+                    ))}
                   </div>
 
                   <div>
-                    <div className="drv-lx-tally" aria-hidden="true">
-                      <span>
-                        <i className="drv-gl rec" />
-                        <b>1</b>Recognised
-                      </span>
-                      <span>
-                        <i className="drv-gl fix" />
-                        <b>1</b>Correction
-                      </span>
-                      <span>
-                        <i className="drv-gl dev" />
-                        <b>1</b>Develop
-                      </span>
-                    </div>
-                    <div className={`drv-nt${drvIdx === 0 ? " hot" : ""}`}>
-                      <div className="drv-vd">
-                        <i className="drv-gl rec" />
-                        Recognised
+                    {[lexaCopy.notes[0], drvIdx === 2 ? lexaCopy.again : lexaCopy.notes[1]].map((note, i) => (
+                      <div key={i} className={`drv-nt${(drvIdx === 0) === (i === 0) ? " hot" : ""}`}>
+                        <div className="drv-vd">
+                          <i className={`drv-gl ${note.kind === "Recognised" ? "rec" : "fix"}`} />
+                          {note.kind}
+                        </div>
+                        <p className="drv-tx">{note.text}</p>
                       </div>
-                      <p className="drv-tx">
-                        You named the right Lagos procedure right away: summary judgment under Order 13 Rule 1, rather
-                        than mixing in the Abuja undefended list.
-                        <cite>Lagos CPR 2019, Order 13 Rule 1</cite>
-                      </p>
-                    </div>
-                    <div className={`drv-nt${drvIdx === 1 ? " hot" : ""}`}>
-                      <div className="drv-vd">
-                        <i className="drv-gl fix" />
-                        Correct this
-                      </div>
-                      <p className="drv-tx">
-                        You listed the front-loaded bundle and the supporting affidavit, but you left out the written
-                        brief. Under Order 13 Rule 1, a summary judgment application in Lagos must go in with a written
-                        brief beside the affidavit.
-                        <cite>Lagos CPR 2019, Order 13 Rule 1</cite>
-                      </p>
-                    </div>
-                    <div className={`drv-nt${drvIdx === 2 ? " hot" : ""}`}>
-                      <div className="drv-vd dev">
-                        <i className="drv-gl dev" />
-                        Develop this
-                      </div>
-                      <p className="drv-tx">
-                        You stated the belief of no defence only in general terms. Tie it directly to these facts:
-                        Alhaji Shinkafa supplied all 6,000 bags, delivery was confirmed, and Mallam Mai Rogo still owes
-                        ₦202,000,000.00.
-                      </p>
-                    </div>
+                    ))}
                   </div>
                 </div>
 
@@ -934,11 +859,11 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                   <div>
                     <div className="drv-ready-k">Readiness</div>
                     <div className="drv-big">
-                      <span>{DRV_WORDS[drvIdx % 3]}</span>
+                      <span>{lexaCopy.levels[drvLvlIdx]}</span>
                     </div>
                   </div>
                   <div className="drv-steps">
-                    {["Not quite", "Developing", "Solid", "Strong", "Exam-ready"].map((label, k) => (
+                    {lexaCopy.levels.map((label, k) => (
                       <span key={label} className={k === drvLvlIdx ? "lit" : undefined}>
                         {label}
                       </span>
@@ -946,14 +871,17 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                   </div>
                 </div>
               </div>
+              )}
+
+              {page && (
+                <p className="lx-ws-line lx-ws-next">
+                  She keeps count of the authorities you leave out, too. Open one to see what it holds, each answer that
+                  needed it, and a question you haven’t tried.
+                </p>
+              )}
+              <LexaPoints open={pointIdx} onOpen={setPointIdx} />
             </div>
           </article>
-
-          {!page && (
-            <p className="lx-ws-more">
-              <TextLink href={WORKSPACES_HREF}>See each mode at work</TextLink>
-            </p>
-          )}
         </div>
       </div>
     </section>

@@ -1,0 +1,258 @@
+/* Lexa's section, the four letters on a phone, and Lexa Points (founder, 26 December 2026).
+   --sv is the phone's screen with the browser's bar showing, --lv with the bar put away: words are laid out in the first,
+   and whatever stands on the foot of the screen reaches to the second. */
+:root { --sv: 100vh; --lv: 100vh; }
+@supports (height: 100svh) { :root { --sv: 100svh; --lv: 100lvh; } }
+
+.lx-opening { overflow: clip; } /* the picture's shadow stays in its own room */
+
+/* ── LEXA ─────────────────────────────────────────────────── */
+.lxi { --say: #2a0b10; --say-ink: #fbf3e8; --say-soft: rgba(251, 243, 232, 0.84); position: relative; min-height: 940px; overflow: hidden; isolation: isolate; }
+.lxi [hidden] { display: none !important; }
+.lxi .lx-wrap { position: relative; z-index: 2; }
+.lxi-side { width: min(48%, 640px); margin-left: auto; padding: 92px 0 60px; }
+.lxi h2 { margin: 0; font: 500 clamp(56px, 6.2vw, 88px)/0.94 var(--display); letter-spacing: -0.048em; white-space: nowrap; }
+.lxi h2 span { display: block; margin-top: 14px; font-size: 0.5em; line-height: 1.06; letter-spacing: -0.035em; color: #7a1622; text-wrap: balance; white-space: normal; }
+.lxi-who { margin: 18px 0 0; font-size: 19px; line-height: 1.48; color: var(--muted); text-wrap: pretty; }
+
+/* her: placed by lexa/stage.js. The still picture stands in the same place until she is drawn */
+.lxi-her { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.lxi-her img { position: absolute; left: 0; top: 0; max-width: none; width: 720px; height: 768px; transform-origin: 0 0; opacity: 0; transition: opacity 420ms var(--ease-out); }
+.lxi.is-live .lxi-her img { opacity: 1; }
+.lxi.is-live .lxi-her.has-her img { opacity: 0; }
+.lxi-drawn { position: absolute; left: 0; top: 0; animation: lxi-come 420ms var(--ease-out) backwards; }
+.lxi-drawn canvas { display: block; width: 100%; height: 100%; }
+@keyframes lxi-come { from { opacity: 0; } }
+
+/* what she says: the app guide's own card */
+.lxi-slot { margin-top: 26px; }
+.lxi-says { position: relative; height: 134px; padding: 16px 24px; border-radius: 10px; background: var(--say); color: var(--say-ink); }
+.lxi-says i { position: absolute; left: -7px; top: 58px; width: 14px; height: 14px; background: var(--say); transform: rotate(45deg) skew(8deg, 8deg); }
+.lxi-says b { display: block; font: 500 18px/1.25 var(--display); letter-spacing: -0.02em; }
+.lxi-says p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: var(--say-soft); text-wrap: pretty; }
+.lxi-says.is-line { display: flex; flex-direction: column; justify-content: center; }
+.lxi-says.is-line b { font-size: 27px; line-height: 1.12; letter-spacing: -0.03em; }
+.lxi-says.is-line p { font-size: 17px; }
+.lxi .is-new { animation: lxi-in 420ms var(--ease-out) backwards; }
+@keyframes lxi-in { from { opacity: 0; transform: translateY(6px); } }
+.lxi-go { display: none; align-items: center; justify-content: center; height: 46px; padding: 0 20px; border-radius: 7px; background: var(--say-ink); color: var(--say); font: 500 16px/1 var(--display); text-decoration: none; white-space: nowrap; transition: transform 160ms var(--ease-out); }
+.is-ask .lxi-go { display: inline-flex; }
+.lxi-go:active { transform: scale(0.97); }
+.lxi-go:focus-visible { outline: 2px solid #e0bd84; outline-offset: 3px; }
+
+/* the answer, as she reads it */
+.lxi-sheet { margin-top: 12px; padding: 16px 28px 18px; border: 1px solid rgba(42, 11, 16, 0.14); border-radius: 10px; background: #fbf7ef; }
+.lxi-top { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
+.lxi-top small { font-size: 14px; color: var(--muted); }
+.lxi-try { display: flex; opacity: 0; pointer-events: none; transition: opacity 320ms; }
+.lxi.is-done .lxi-try { opacity: 1; pointer-events: auto; }
+.lxi-try button { position: relative; height: 32px; padding: 0 11px; border: 1px solid rgba(42, 11, 16, 0.22); font: 500 13px/1 var(--display); color: var(--muted); }
+.lxi-try button:first-child { border-radius: 6px 0 0 6px; }
+.lxi-try button:last-child { margin-left: -1px; border-radius: 0 6px 6px 0; }
+.lxi-try button::after { content: ""; position: absolute; inset: -7px 0; }
+.lxi-try button[aria-pressed="true"] { background: var(--say); border-color: var(--say); color: var(--say-ink); }
+.lxi-q { margin: 5px 0 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(42, 11, 16, 0.1); font: 500 17px/1.4 var(--display); letter-spacing: -0.01em; text-wrap: pretty; }
+.lxi-a { margin: 0; font-size: 17.5px; line-height: 1.66; }
+.lxi.is-live .lxi-a .w { opacity: 0.3; transition: opacity 260ms; }
+.lxi.is-live .lxi-a .w.read { opacity: 1; }
+.lxi-more { display: none; }
+.lxi.is-second .lxi-more { display: inline; }
+.lxi-m { text-decoration: underline dotted 1.5px transparent; text-underline-offset: 5px; transition: text-decoration-color 320ms, background-color 240ms; }
+.lxi-m.found { text-decoration-color: #8a6526; }
+.lxi-m.on { background-color: rgba(200, 154, 72, 0.2); }
+.lxi-n { display: inline-grid; place-items: center; position: relative; width: 20px; height: 20px; margin: 0 1px 0 5px; vertical-align: 2px; border: 1px solid #8a6526; border-radius: 4px; color: #6d4d17; font: 500 11.5px/1 var(--mono); opacity: 0; transform: scale(0.8); pointer-events: none; transition: opacity 240ms, transform 320ms var(--ease-out), background-color 200ms, color 200ms; }
+.lxi-n::after { content: ""; position: absolute; inset: -12px; }
+.lxi-n.found { opacity: 1; transform: none; pointer-events: auto; }
+.lxi-n.on { background: #6d4d17; color: #fff; }
+.lxi :is(.lxi-n, .lxi-try button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lxi-ready { display: flex; align-items: baseline; gap: 18px; margin-top: 12px; padding-top: 14px; border-top: 1px solid rgba(42, 11, 16, 0.1); }
+.lxi-ready b { min-width: 124px; min-height: 25px; font: 500 25px/1 var(--display); letter-spacing: -0.03em; opacity: 0; transition: opacity 420ms; }
+.lxi-ready.is-on b { opacity: 1; }
+.lxi-ready ol { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lxi-ready li { padding-top: 7px; border-top: 2px solid rgba(42, 11, 16, 0.14); font-size: 12.5px; white-space: nowrap; color: var(--quiet); transition: border-color 420ms, color 420ms; }
+.lxi-ready li.on { border-color: #7a1622; color: var(--ink); }
+
+@media (min-width: 901px) {
+  .lxi-says.is-ask { padding-right: 190px; }
+  .lxi-go { position: absolute; right: 24px; top: 50%; margin-top: -23px; }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .lxi-says { height: 176px; }
+  .lxi-says.is-ask { padding-right: 24px; }
+  .lxi-go { position: static; align-self: flex-start; margin-top: 12px; height: 40px; }
+  .lxi-ready { display: block; }
+  .lxi-ready b { display: block; }
+  .lxi-ready ol { margin-top: 12px; }
+}
+@media (max-width: 900px) {
+  .lxi { min-height: 0; padding: 64px 0 56px; }
+  .lxi-side { width: auto; padding: 0; }
+  .lxi h2 { white-space: normal; }
+  .lxi h2 span { margin-top: 10px; font-size: 31px; }
+  .lxi-l { display: none; }
+  .lxi-who { margin-top: 14px; font-size: 17px; }
+  .lxi-slot { display: flex; align-items: flex-end; justify-content: flex-end; min-height: 240px; margin: 14px 0 12px; }
+  .lxi-says { width: calc(100% - 128px); height: auto; min-height: 92px; padding: 13px 15px; }
+  .lxi-says i { left: -6px; top: auto; bottom: 52px; }
+  .lxi-says b { font-size: 16px; }
+  .lxi-says p { font-size: 14px; line-height: 1.42; }
+  .lxi-says.is-line b { font-size: 21px; }
+  .lxi-says.is-line p { font-size: 14.5px; }
+  .lxi-go { margin-top: 11px; width: 100%; height: 44px; }
+  .lxi-sheet { position: relative; z-index: 2; margin-top: 0; padding: 10px 16px 14px; }
+  .lxi-top small span { display: none; }
+  .lxi-q { font-size: 15.5px; }
+  .lxi-a { font-size: 16px; line-height: 1.6; }
+  .lxi-ready { display: block; }
+  .lxi-ready b { display: block; min-width: 0; min-height: 22px; font-size: 22px; }
+  .lxi-ready ol { margin-top: 10px; gap: 4px; }
+  .lxi-ready li { font-size: 11px; letter-spacing: -0.01em; }
+}
+
+/* A phone, scrolled: one screen that stands while the visitor's thumb moves her */
+.lxi.is-scroll { padding: 0; overflow: visible; }
+.lxi.is-scroll .lx-wrap { position: sticky; top: 0; height: var(--lv); overflow: hidden; }
+.lxi.is-scroll .lxi-side { height: var(--sv); }
+.lxi.is-scroll :is(.lxi-head, .lxi-slot, .lxi-sheet) { position: absolute; left: var(--m); right: var(--m); margin: 0; will-change: transform, opacity; }
+.lxi.is-scroll .lxi-head { top: 84px; z-index: 2; }
+.lxi.is-scroll .lxi-slot { top: 74px; height: 218px; min-height: 0; z-index: 2; }
+.lxi.is-scroll .lxi-sheet { top: 304px; z-index: 3; overflow: hidden; }
+.lxi.is-scroll .lxi-sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 20px; border-radius: 10px 10px 0 0; background: linear-gradient(#fbf7ef 30%, rgba(251, 247, 239, 0)); pointer-events: none; }
+.lxi.is-scroll .lxi-in { will-change: transform; }
+.lxi.is-scroll .lxi-try { display: none; }
+.lxi.is-scroll .lxi-a .w { transition-duration: 140ms; }
+@media (max-height: 780px) {
+  .lxi.is-scroll .lxi-head { top: 76px; }
+  .lxi.is-scroll .lxi-slot { top: 66px; height: 206px; }
+  .lxi.is-scroll .lxi-says { padding: 11px 13px; }
+  .lxi.is-scroll .lxi-says p { font-size: 13.5px; line-height: 1.36; }
+  .lxi.is-scroll .lxi-go { height: 40px; margin-top: 9px; }
+  .lxi.is-scroll .lxi-sheet { top: 280px; padding: 6px 14px 11px; }
+  .lxi.is-scroll .lxi-q { margin: 0 0 8px; padding-bottom: 8px; font-size: 14.5px; }
+  .lxi.is-scroll .lxi-a { font-size: 15px; line-height: 1.5; }
+  .lxi.is-scroll .lxi-ready { margin-top: 8px; padding-top: 8px; }
+  .lxi.is-scroll .lxi-ready b { min-height: 19px; font-size: 19px; }
+  .lxi.is-scroll .lxi-ready ol { margin-top: 7px; }
+}
+@media (max-width: 345px) {
+  .lxi.is-scroll .lxi-says { width: calc(100% - 100px); padding: 10px 11px; }
+  .lxi.is-scroll .lxi-says p { font-size: 13px; line-height: 1.32; }
+  .lxi.is-scroll .lxi-says.is-line b { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .lxi *, .lxi *::before { transition: none !important; animation: none !important; } }
+
+/* ── THE FOUR LETTERS, on a phone ─────────────────────────── */
+.lx4 { display: none; }
+@media (max-width: 900px) {
+  .is-brief { display: none; } /* the demos are the wide screen's, and the workspaces page's */
+  .lx4 { --all: calc(var(--sv) - var(--nav-h)); --s: clamp(54px, calc(var(--all) * 0.092), 74px); --bar: calc(var(--lv) - var(--sv)); display: block; position: relative; padding: 76px 0 64px; }
+  .lx4 .lx-wrap { position: relative; }
+  .lx4-deck { position: relative; height: calc(var(--all) * 2.65); margin-top: 30px; }
+  .lx4-stage { position: sticky; top: var(--nav-h); height: calc(var(--all) + var(--bar)); overflow: hidden; }
+  .lx4 article { --w: 0.4; --in: 0; position: absolute; inset: 0 0 auto; height: calc(var(--all) - 3 * var(--s) + var(--bar)); color: #fff4ea; will-change: transform; }
+  .lx4 article:nth-child(1) { --w: 1; --in: 1; }
+  .lx4 article:nth-child(2) { transform: translateY(calc(var(--all) - 3 * var(--s))); }
+  .lx4 article:nth-child(3) { transform: translateY(calc(var(--all) - 2 * var(--s))); }
+  .lx4 article:nth-child(4) { transform: translateY(calc(var(--all) - var(--s))); }
+  .lx4-page { display: flex; flex-direction: column; height: calc(var(--all) - 3 * var(--s)); padding: 0 var(--m) 18px; }
+  .lx4 h3 { flex: none; height: var(--s); margin: 0; }
+  .lx4 h3 button { display: flex; align-items: center; width: 100%; height: 100%; font: 500 calc(var(--s) * 0.72)/1 var(--display); letter-spacing: -0.05em; text-align: left; }
+  .lx4 h3 b { font-weight: 500; }
+  .lx4 h3 span { opacity: var(--w); }
+  .lx4 h3 button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+  .lx4-it { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+  .lx4-it, .lx4-say { opacity: var(--in); }
+  .lx4-it p { margin: 0; }
+  .lx4-say { margin: 0; padding-top: 14px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); font: 400 17px/1.45 var(--text); text-wrap: pretty; }
+  .lx4-t { font: 500 21px/1.32 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+  .lx4-t b { font-weight: 500; }
+
+  .lx4 .is-ask { background: linear-gradient(160deg, #b04d1e, #381506 86%); }
+  .lx4-q { font: 500 clamp(26px, 9vw, 37px)/1.14 var(--display); letter-spacing: -0.03em; text-wrap: pretty; }
+  .lx4 .is-ask small { margin-top: 16px; font: 400 15.5px/1.4 var(--text); color: #ffe0ba; }
+  .lx4 .is-set { background: linear-gradient(160deg, #7a1b2a, #2b0810 82%); }
+  .lx4-n { font: 500 clamp(46px, 17vw, 74px)/0.95 var(--display); letter-spacing: -0.06em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lx4 .is-set .lx4-t { margin-top: 18px; color: #ffcabd; }
+  .lx4 article.is-doc { background: #fbf7ef; color: #2a0b10; }
+  .lx4-d { font: 700 clamp(18px, 5.4vw, 21px)/1.5 "Tinos", "Times New Roman", serif; }
+  .lx4-d del { font-weight: 400; color: #7d6a66; text-decoration: none; background: linear-gradient(#7a1622, #7a1622) 0 58% / 0 1.5px no-repeat; transition: background-size 700ms var(--ease-io) 350ms; }
+  .in .lx4-d del { background-size: 100% 1.5px; }
+  .lx4-d ins { color: #7a1622; text-decoration: none; }
+  .lx4-d ins span { opacity: 0; transition: opacity 260ms calc(1000ms + var(--i) * 45ms); }
+  .in .lx4-d ins span { opacity: 1; }
+  .lx4 .is-miss { background: linear-gradient(160deg, #1f4a98, #0a1836 84%); }
+  .lx4-a { font: 500 clamp(36px, 11vw, 44px)/1.05 var(--display); letter-spacing: -0.045em; }
+  .lx4-a span { display: block; margin-top: 10px; font: 400 17px/1.4 var(--text); letter-spacing: 0; color: #bdd7ff; }
+  .lx4-pips { display: flex; gap: 8px; margin: 28px 0 14px; }
+  .lx4-pips i { flex: 1; height: 6px; border-radius: 2px; box-shadow: inset 0 0 0 1.5px rgba(189, 215, 255, 0.5); }
+  .lx4-pips i.on { background: #bdd7ff; box-shadow: none; }
+  .lx4-more { margin: 30px 0 0; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  .lx4-it { max-width: 560px; }
+}
+@media (max-width: 900px) and (max-height: 700px) {
+  .lx4-q { font-size: clamp(24px, 8vw, 32px); }
+  .lx4-say { padding-top: 11px; font-size: 16px; }
+}
+@media (max-width: 900px) and (max-height: 600px) {
+  .lx4-say { display: none; }
+  .lx4-n { font-size: 48px; }
+  .lx4-d { font-size: 16px; line-height: 1.4; }
+  .lx4-q { font-size: 21px; }
+  .lx4-pips { margin: 16px 0 10px; }
+  .lx4-t { font-size: 18px; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce), (max-width: 900px) and (max-height: 480px) {
+  .lx4 { --s: 66px; }
+  .lx4-deck, .lx4-stage { position: static; height: auto; }
+  .lx4 article { --w: 1; --in: 1; position: relative; height: auto; transform: none !important; }
+  .lx4-page { height: auto; min-height: 420px; }
+  .lx4 .lx4-say { display: block; margin-top: 24px; }
+}
+@media (max-width: 900px) and (max-height: 480px) { .lx4-page { min-height: 300px; } }
+@media (prefers-reduced-motion: reduce) { .lx4 article * { transition: none !important; } }
+
+/* ── LEXA POINTS: the app's own list, one authority open ──── */
+.lxp { --p-ink: #efebe0; --p-soft: rgba(239, 235, 224, 0.62); --p-line: rgba(239, 235, 224, 0.14); --p-gold: #d3ae62; padding: 20px 26px 8px; border: 1px solid var(--p-line); background: #1a1a18; color: var(--p-ink); }
+.lxp :is(ol, ul) { margin: 0; padding: 0; list-style: none; }
+.lxp-top { margin: 0 0 16px; font-size: 14px; color: var(--p-soft); }
+.lxp-h { margin: 0 0 14px; font: 500 21px/1.2 var(--display); letter-spacing: -0.025em; }
+.lxp-h span { margin-left: 6px; color: var(--p-gold); }
+.lxp-list { border-top: 1px solid var(--p-line); }
+.lxp-list > li + li { border-top: 1px solid var(--p-line); }
+.lxp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 15px; align-items: center; gap: 24px; width: 100%; padding: 14px 0; text-align: left; }
+.lxp-row:focus-visible { outline: 2px solid var(--p-gold); outline-offset: 2px; }
+.lxp-what { display: grid; gap: 3px; min-width: 0; }
+.lxp-what strong { font: 500 17px/1.3 var(--display); letter-spacing: -0.015em; }
+.lxp-what small { font-size: 13.5px; color: var(--p-soft); }
+.lxp-area { font-size: 14px; }
+.lxp-fact { display: grid; gap: 4px; font-size: 13.5px; color: var(--p-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lxp-fact span:first-child { color: var(--p-ink); }
+.lxp-chev { color: var(--p-soft); transition: transform 420ms var(--ease-out); }
+.is-open .lxp-row .lxp-chev { transform: rotate(90deg); }
+.lxp-fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 520ms var(--ease-io), visibility 0s 520ms; }
+.is-open .lxp-fold { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 520ms var(--ease-io), visibility 0s; }
+.lxp-body { min-height: 0; overflow: hidden; }
+.lxp-label { margin: 2px 0 6px; font-size: 13.5px; color: var(--p-soft); }
+.lxp-prop { min-height: 3em; margin: 0 0 12px; font: 400 16px/1.5 var(--text); text-wrap: pretty; }
+.lxp-answers li { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; align-items: baseline; padding: 9px 0; border-top: 1px dotted var(--p-line); font-size: 14px; }
+.lxp-answers span { color: var(--p-soft); font-variant-numeric: tabular-nums; }
+.lxp-answers strong { font: 500 15px/1.3 var(--display); }
+.lxp-answers em { font-style: normal; color: var(--p-soft); }
+.lxp-answers em.is-cited { color: var(--p-gold); }
+.lxp-go { display: flex; align-items: center; gap: 4px; margin: 12px 0 20px; font: 500 15px/1.3 var(--display); }
+@media (max-width: 600px) {
+  .lxp { padding: 18px 16px 4px; }
+  .lxp-row { grid-template-columns: minmax(0, 1fr) 15px; gap: 8px 12px; }
+  .lxp-fact { display: flex; gap: 14px; grid-column: 1; grid-row: 2; }
+  .lxp-prop { min-height: 4.5em; }
+}
+@media (prefers-reduced-motion: reduce) { .lxp-fold, .lxp-chev { transition: none !important; } }
+
+/* the review beside the words, on the workspaces page */
+.drv-fit { display: grid; }
+.drv-fit > * { grid-area: 1 / 1; }
+.drv-fit > [aria-hidden] { visibility: hidden; }
+.drv-nt:last-child { min-height: 118px; }
+.drv-embed + .lx-ws-next { margin-top: 40px; }

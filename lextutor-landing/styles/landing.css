@@ -1050,12 +1050,6 @@ button {
 @keyframes drv-gut-run { from { transform: translateY(-100%); } to { transform: translateY(360%); } }
 
 .drv-ya { margin: 0 0 16px; font: 600 14px/1.2 var(--display); letter-spacing: -0.01em; color: var(--drv-ink); }
-.drv-lx-tally {
-  display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 16px;
-  font: 400 12.5px/1.2 var(--text); color: var(--drv-soft);
-}
-.drv-lx-tally span { display: inline-flex; align-items: center; gap: 7px; }
-.drv-lx-tally b { font: 600 13px/1 var(--display); color: var(--drv-ink); }
 .drv-gl { display: inline-block; width: 16px; height: 3px; flex: none; }
 .drv-gl.rec { background: radial-gradient(circle, var(--drv-gold) 0.85px, transparent 1.25px) 0 50% / 5px 3px repeat-x; }
 .drv-gl.fix { height: 1.5px; background: var(--drv-gold); }
@@ -1582,10 +1576,6 @@ button {
   .lx-ws-index { display: none; }
   .lx-proof-copy { margin-top: 36px; }
   .lx-install-right { margin-top: 16px; }
-  /* The landing reads the four modes in brief; the page behind "See each mode at work" shows each one working. */
-  .is-brief .lx-ws-cards { gap: 22px; }
-  .is-brief :is(.lx-ans-stage, .dtc-embed, .dlx-spot-embed, .drv-embed) { display: none; }
-  .is-brief .lx-ws-line { margin-bottom: 0; }
   .dlx-sp-remark { grid-template-columns: 1fr; gap: 4px; }
   .lx-cases-head :is(h2, h3), .lx-cases-head p { grid-column: 1 / -1; }
   .lx-cites li i { font-size: 22px; }
@@ -1650,7 +1640,6 @@ button {
 }
 
 /* ── The way to the detail, and the detail's own pages ──── */
-.lx-ws-more { display: none; margin: 0; }
 .lx-detail { position: relative; padding-block: clamp(40px, 5vw, 72px); }
 .lx-detail-list { margin: 0; padding-block: 0; list-style: none; }
 .lx-detail-list li { border-top: 1px solid rgba(42, 11, 16, 0.16); }
@@ -1661,7 +1650,6 @@ button {
 .lx-detail-list svg { flex: none; width: 24px; height: 24px; color: var(--accent); transition: transform 220ms var(--ease-out); }
 .lx-detail-list a:active svg { transform: translateX(4px); }
 @media (hover: hover) { .lx-detail-list a:hover svg { transform: translateX(6px); } }
-@media (max-width: 900px) { .lx-ws-more { display: block; } }
 .lx-detail-page > :first-child { padding-top: calc(var(--nav-h) + clamp(8px, 1vw, 20px)); }
 .lx-detail-page > .lx-corpus-band:first-child { padding-top: calc(var(--nav-h) + clamp(40px, 5vw, 76px)); }
 .lx-detail-page > .lx-section:first-child { padding-top: calc(var(--nav-h) + clamp(48px, 6vw, 92px)); }

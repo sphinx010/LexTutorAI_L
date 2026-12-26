@@ -22,8 +22,8 @@ export default function Hero() {
         <div className="lx-hero-foot">
           <p className="lx-hero-lede lx-hero-fade">{heroCopy.lede}</p>
           <div className="lx-hero-actions lx-hero-fade">
-            {/* The pinned header holds the one install button; the hero leads to what the product does. */}
-            <Button href="/#workspaces">{heroCopy.primary}</Button>
+            {/* The pinned header holds the one install button; the hero leads to Lexa at work, the next thing on the page. */}
+            <Button href="/#lexa">{heroCopy.primary}</Button>
             <TextLink href={APP_HREF}>{heroCopy.secondary}</TextLink>
           </div>
         </div>
