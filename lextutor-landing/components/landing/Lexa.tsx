@@ -21,6 +21,7 @@ export default function Lexa() {
 
   return (
     <section ref={root} id="lexa" className="lxi lx-ch-bone" aria-labelledby="lxi-title">
+      <i className="lxi-stop" aria-hidden="true" />
       <div className="lx-cols" aria-hidden="true" />
       <div className="lxi-her" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -35,7 +35,7 @@ export default function Nav({ page = false }: { page?: boolean }) {
           <a className="lx-nav-signin" href={APP_HREF}>
             Sign in
           </a>
-          <Button href={INSTALL_HREF} size="sm">
+          <Button href={INSTALL_HREF} size="sm" moment="Start free">
             Install the app
           </Button>
         </div>

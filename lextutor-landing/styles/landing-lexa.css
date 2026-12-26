@@ -100,6 +100,24 @@
   .lxi-ready li { font-size: 11px; letter-spacing: -0.01em; }
 }
 
+/* A computer: one screen that stands while she says who she is and reads the answer, four short stops */
+@media (min-width: 901px) {
+  .lxi.is-held { min-height: 0; overflow: visible; }
+  .lxi.is-held .lx-wrap { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+  .lxi.is-held .lxi-side { position: absolute; top: 0; right: var(--m); z-index: 2; width: min(48%, 640px); height: 100%; padding: 0; }
+  .lxi.is-held :is(.lxi-head, .lxi-slot, .lxi-sheet) { position: absolute; left: 0; right: 0; margin: 0; transition: opacity 260ms var(--ease-out), transform 520ms var(--ease-out), visibility 0s; }
+  .lxi.is-held :is(.lxi-slot, .lxi-sheet) { opacity: 0; visibility: hidden; transform: translateY(44px); transition-delay: 0s, 0s, 260ms; }
+  .lxi.is-held.is-reading .lxi-head { opacity: 0; visibility: hidden; transform: translateY(-36px); transition: opacity 160ms, transform 320ms var(--ease-out), visibility 0s 160ms; }
+  .lxi.is-held.is-reading :is(.lxi-slot, .lxi-sheet) { opacity: 1; visibility: visible; transform: none; transition-delay: 70ms, 0ms, 0s; }
+  .lxi.is-held .lxi-a .w { opacity: 1; color: rgba(42, 11, 16, 0.3); transition: none; } /* ink, not a layer to each word */
+  .lxi.is-held .lxi-a .w.read { color: inherit; }
+}
+
+/* A flick on a phone comes to rest at her introduction (lexa/reading.js) */
+html.lxi-snap { scroll-snap-type: y proximity; }
+.lxi-stop { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
+html.lxi-snap .lxi-stop { scroll-snap-align: start; scroll-snap-stop: always; }
+
 /* A phone, scrolled: one screen that stands while the visitor's thumb moves her */
 .lxi.is-scroll { padding: 0; overflow: visible; }
 .lxi.is-scroll .lx-wrap { position: sticky; top: 0; height: var(--lv); overflow: hidden; }
