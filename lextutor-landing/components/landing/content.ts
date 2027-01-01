@@ -45,10 +45,9 @@ export const premiseCopy = {
     "Law is structural and interpretive. LexTutor checks the structure with fixed rules, reads the interpretation with a model held to the record, and ties each finding to the rule or authority behind it.",
 } as const;
 
-// Lexa introduces herself, then reads one answer to a past question: one good point, then one to fix (founder, 26 December
-// 2026: "one good point then one bad point is enough"). What she says of it is hers, from a live review of these words that
-// day (Civil Litigation, 2025 Question 3(a)): Solid. The same answer with that fix made was Exam-ready (second, again, more):
-// that second try is told in the Review demo on a computer, not here.
+// What Lexa says of one answer, in the Review demo on a computer: one good point, then one to fix (founder, 26 December 2026).
+// It is hers, from a live review of these words that day (Civil Litigation, 2025 Question 3(a)): Solid. The same answer with
+// that fix made was Exam-ready (second, again, more).
 export const lexaCopy = {
   levels: ["Not quite", "Developing", "Solid", "Strong", "Exam-ready"],
   first: 2,
@@ -64,10 +63,6 @@ export const lexaCopy = {
     },
   ],
   again: { kind: "Recognised", text: "Your grounding facts nail the three essentials: supply, confirmed delivery, and the unpaid balance." },
-  says: {
-    open: ["Let me show you.", ""],
-    end: ["Solid. Fix that and it’s Exam-ready.", "Now give me one of yours."],
-  },
 };
 /** The answer, in its two sentences; `more` is what the second try adds, before the full stop. */
 export const lexaAnswer = [
@@ -440,7 +435,7 @@ export const faqItems = [
   },
   {
     q: "How do I install LexTutor on Android, iPhone, or desktop?",
-    a: "Tap Install the app to open app.lextutor.online/?install=1. On Android Chrome and desktop browsers it installs in one tap; on iPhone Safari tap Share then Add to Home Screen. No app store is needed: open the installed icon and sign in with Google.",
+    a: "Tap Install the app to open app.lextutor.online/?install=1. On Android Chrome and desktop browsers it installs in one tap; on an iPhone, open the menu beside the address in Safari, tap Share, scroll down to Add to Home Screen, then tap Add. No app store is needed: open the installed icon and sign in with Google.",
     defaultOpen: false,
   },
   {

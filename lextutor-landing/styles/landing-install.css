@@ -1,0 +1,31 @@
+/* The install section: iPhone or Android, each with its own steps and its own phone. */
+.ip-kind { display: flex; gap: 26px; margin-top: 36px; }
+.ip-kind button { min-height: 44px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: #fff4ea; font: 500 18px/1 var(--display); letter-spacing: -0.015em; opacity: 0.62; cursor: pointer; transition: opacity 160ms, border-color 160ms; }
+.ip-kind button[aria-pressed="true"] { opacity: 1; border-color: #ffd7a8; } .ip-kind button:focus-visible, .ip-steps button:focus-visible { outline: 2px solid #ffd7a8; outline-offset: 3px; }
+.ip-kind + .lx-inst-beats, .ip-kind ~ .ip-steps { margin-top: 14px; }
+.ip-steps .lx-inst-beat { display: block; padding: 0; opacity: 0.6; } .ip-steps .lx-inst-beat.on { opacity: 1; }
+.ip-steps button { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; width: 100%; padding: 13px 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.ip-phone { --z: 1; --panel: #1f1d1a; } .ip-phone .lx-demo-scr { background: #0d0605; } .ip-phone .lx-demo-scene { font: 500 calc(14px * var(--z))/1.2 var(--display); color: #fff4ea; }
+.ip-phone svg { width: calc(19px * var(--z)); height: calc(19px * var(--z)); flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ip-dots svg { fill: currentColor; stroke: none; }
+.ip-site { width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0.75; } .ip-dim { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(10, 4, 2, 0.85)); }
+.ip-bar { position: absolute; left: 10px; right: 10px; bottom: 16px; display: flex; gap: 7px; align-items: center; } .ip-bar i { position: relative; display: grid; place-items: center; flex: none; width: calc(36px * var(--y, 1)); height: calc(36px * var(--y, 1)); border-radius: 50%; background: #34302b; } .ip-bar span { flex: 1; min-width: 0; height: calc(36px * var(--y, 1)); border-radius: 99px; background: #34302b; font: 400 12px/1 var(--display); display: grid; place-items: center; overflow: hidden; white-space: nowrap; }
+.ip-dots { box-shadow: 0 0 0 2px #ffd7a8; }
+.ip-phone ul { margin: 0; padding: 0; list-style: none; } .ip-i { display: inline-block; width: 19px; height: 19px; margin: 0 2px; vertical-align: -4px; fill: #ffd7a8; } .ip-i.is-line { margin-right: -2px; fill: none; stroke: #ffd7a8; stroke-width: 2.4; stroke-linecap: round; }
+.ip-phone li { position: relative; display: flex; align-items: center; gap: 11px; min-height: calc(40px * var(--y, 1)); padding: 0 14px; } .ip-phone li + li { border-top: 1px solid rgba(255, 244, 234, 0.1); } .ip-phone li b { font-weight: 500; white-space: nowrap; }
+.ip-phone s { display: block; height: 8px; border-radius: 9px; background: rgba(255, 244, 234, 0.16); }
+.ip-menu { position: absolute; right: 10px; bottom: calc(26px + 36px * var(--y, 1)); width: 76%; border-radius: 20px; background: #34302b; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6); transform-origin: 92% 100%; opacity: 0; transform: scale(0.86); }
+.on > .ip-menu { opacity: 1; transform: none; transition: opacity 200ms 1300ms, transform 320ms 1300ms cubic-bezier(0.23, 1, 0.32, 1); } .ip-menu li:first-child { color: #ffd7a8; }
+.ip-sheet { position: absolute; inset: 11% 0 0; padding: 18px 12px; border-radius: 22px 22px 0 0; background: var(--panel); } .ip-sheet ul { border-radius: 15px; background: rgba(255, 244, 234, 0.07); } .ip-sheet .is-it { color: #1b0c07; background: #ffd7a8; }
+.ip-head { display: flex; align-items: center; gap: 12px; padding: 0 4px 16px; } .ip-head img { width: calc(42px * var(--y, 1)); height: calc(42px * var(--y, 1)); border-radius: 10px; } .ip-head b { display: block; font-weight: 500; } .ip-head small { display: block; margin-top: 3px; font: 400 11.5px/1 var(--display); opacity: 0.62; }
+.ip-rounds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 4px 4px 18px; } .ip-rounds s { height: auto; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 244, 234, 0.09); }
+.ip-top { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 24px; } .ip-top s { width: 34px; height: 34px; border-radius: 50%; } .ip-top em { position: relative; padding: 9px 18px; border-radius: 99px; background: #ffd7a8; color: #1b0c07; font-style: normal; font-weight: 600; }
+.ip-add li { justify-content: space-between; } .ip-add q { position: relative; width: 44px; height: 26px; border-radius: 99px; background: #7fc99a; quotes: none; flex: none; } .ip-add q::after { content: ""; position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; } .ip-add q::before { content: none; }
+.ip-s3 { padding: 24px 18px 18px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(165deg, #5b1420 0%, #2b0710 60%, #16040a 100%); } .ip-s3 .lx-sc2-app { position: relative; } .ip-s3 .lx-sc2-app span { font-size: calc(9.5px * var(--z)); }
+.ip-ring { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 2px solid #ffd7a8; border-radius: 50%; opacity: 0; pointer-events: none; } .ip-phone li .ip-ring { left: 26px; } .is-it .ip-ring, .ip-top .ip-ring { border-color: #7a1622; }
+.on .ip-ring { animation: lxTap 1.5s ease-out 0.5s infinite; } .on .ip-menu .ip-ring { animation-delay: 1.7s; }
+.ip-top .ip-ring { inset: -5px; width: auto; height: auto; margin: 0; border-radius: 99px; border-color: #ffd7a8; } .on .ip-top .ip-ring { animation-name: ipPress; } @keyframes ipPress { 0% { transform: scale(0.94); opacity: 0.9; } 100% { transform: scale(1.22); opacity: 0; } }
+@media (max-width: 760px) {
+  .ip-kind { grid-column: 1 / -1; grid-row: 4; margin-top: 26px; } .lx-install .lx-inst-beats, .lx-install .lx-install-right { grid-row: 5; margin-top: 16px; }
+  .ip-phone { --z: 1.3; --y: 1.3; } .ip-phone .ip-sheet li { padding: 0 10px; gap: 8px; } .ip-steps button { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 10px 0; } .ip-bar { gap: 5px; } .ip-bar span { font-size: 12px; } .ip-head small { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) { .on .ip-ring { animation: none; } .on > .ip-menu { transition: none; } }
