@@ -1,91 +1,123 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { playLexa } from "./lexa/reading";
-import { APP_HREF, lexaAnswer, lexaCopy } from "./content";
+import { APP_HREF } from "./content";
+import { LAST, STEP } from "./lexa/stops";
+import { playStory } from "./lexa/story";
 
-const Words = ({ text }: { text: string }) =>
-  text.split(" ").map((word, i) => (
-    <span key={i}>
-      {i > 0 && " "}
-      <span className="w">{word}</span>
-    </span>
-  ));
+const WRONG = "The affidavit will state that the defendant has no defence to the action.";
+/** From the first, at the back, to the hall, in front. */
+const DAYS = ["Day 1", "Day 2", "Day 9", "Day 30", "The hall"];
 
-// Lexa introduces herself, then reads one answer (lexa/reading.js). The words are on the page from the start; her
-// drawing is fetched when the section is near, and a still picture of her stands until then.
+// A mistake that sounds right becomes a habit; then Lexa, and what changes for the student (founder, 1 January 2027).
+// The words are on the page from the start; lexa/story.js places everything that moves, and fetches her when she is near.
 export default function Lexa() {
   const root = useRef<HTMLElement>(null);
 
-  useEffect(() => (root.current ? playLexa(root.current, lexaCopy) : undefined), []);
+  useEffect(() => (root.current ? playStory(root.current) : undefined), []);
 
   return (
-    <section ref={root} id="lexa" className="lxi lx-ch-bone" aria-labelledby="lxi-title">
-      <i className="lxi-stop" aria-hidden="true" />
-      <div className="lx-cols" aria-hidden="true" />
-      <div className="lxi-her" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/landing/lexa/still.webp" width={720} height={768} alt="" loading="lazy" decoding="async" />
-      </div>
-      <div className="lx-wrap">
-        <div className="lxi-side">
-          <div className="lxi-head">
-            <h2 id="lxi-title">
-              I’m Lexa. <span>I find your mistakes before the examiner does.</span>
-            </h2>
-            <p className="lxi-who">
-              I know over 3,500 question parts, drafts included<span className="lxi-l">, and the law behind them</span>. I&nbsp;
-              <span className="lxi-l">read every line you write, and I&nbsp;</span>remember what you keep missing.
-            </p>
+    <section
+      ref={root}
+      id="lexa"
+      className="st lx-ch-bone"
+      aria-labelledby="st-t"
+      style={{ height: `calc(var(--lv) + ${LAST * STEP}px)` }}
+    >
+      <div className="st-stage">
+        <i className="st-dark" />
+        <div className="st-view">
+          <div className="st-g st-a" data-at="1">
+            <div className="st-open">
+              <h3 className="st-big">
+                It sounds <br />
+                right.
+              </h3>
+              <p>
+                You’ve read the topic and you’re sure you’ve grasped it. <b>But against exam demands?</b>{" "}
+                It&nbsp;falls short, and you can’t tell why.
+              </p>
+            </div>
+            <h3 className="st-big is-second">
+              So it <br className="st-wide" />
+              becomes <br />a habit.
+            </h3>
+            <div className="st-deck">
+              {DAYS.map((day, k) => (
+                <div
+                  key={day}
+                  className={`st-card st-day${k === DAYS.length - 1 ? " st-hall" : ""}`}
+                  data-k={k}
+                  data-i={DAYS.length - 1 - k}
+                >
+                  <small>{day}</small>
+                  {/* Where there is room for one line only, it gives the end of the sentence. */}
+                  <p className="st-it">
+                    <span className="st-lead">The affidavit will state that the defendant </span>
+                    <span className="st-cut">… </span>has no defence to the action.
+                  </p>
+                </div>
+              ))}
+              <div className="st-card st-front" data-i="0">
+                <small>Civil Litigation, 2025 Question 3(a)</small>
+                <p className="st-q">
+                  <span className="st-rest">
+                    What procedure will you use to recover the money expeditiously without full trial?{" "}
+                  </span>
+                  <b>Give reasons.</b>
+                </p>
+                {/* Each word comes in turn, as it is written. */}
+                <p className="st-it">
+                  {WRONG.split(" ").map((word, i) => (
+                    <span key={i} style={{ "--i": i } as React.CSSProperties}>
+                      {word}{" "}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="lxi-slot">
-            <div className="lxi-says" aria-live="polite">
-              <i />
-              <b>{lexaCopy.says.open[0]}</b>
-              <p hidden />
-              <a className="lxi-go" href={APP_HREF}>
+          <div className="st-g" data-at="2">
+            <div className="st-r st-who">
+              <h2 id="st-t">
+                I’m Lexa. <span>I find your mistakes before the examiner does.</span>
+              </h2>
+              <p>
+                I know all 76 topics in the five courses, what the papers test in each one, and the law behind it.
+              </p>
+            </div>
+          </div>
+
+          <div className="st-g" data-at="3">
+            <div className="st-r st-say">
+              <h3 className="st-line">You stop guessing what went wrong.</h3>
+              <p className="st-small">
+                I show you the exact line, then teach you the point behind it in the way you learn best.
+              </p>
+            </div>
+          </div>
+
+          <div className="st-g" data-at="4">
+            <div className="st-r st-done">
+              <h3 className="st-line">
+                You walk into the hall <span>without that mistake.</span>
+              </h3>
+              <a className="st-try" href={APP_HREF}>
                 Try Lexa free
               </a>
             </div>
           </div>
-
-          <div className="lxi-sheet">
-            <div className="lxi-in">
-              <div className="lxi-top">
-                <small>
-                  <span>Civil Litigation, </span>2025 Question 3(a)
-                </small>
-              </div>
-              <p className="lxi-q">
-                What procedure will you use to recover the money expeditiously without full trial? Give reasons.
-              </p>
-              <p className="lxi-a">
-                {lexaAnswer.map(({ n, text }) => (
-                  <span key={n}>
-                    {n > 1 && " "}
-                    <span className="lxi-m" data-n={n}>
-                      <Words text={text} />
-                      <span className="w">.</span>
-                    </span>
-                    <button type="button" className="lxi-n" data-n={n} aria-label={`Note ${n}`}>
-                      {n}
-                    </button>
-                  </span>
-                ))}
-              </p>
-              <div className="lxi-ready">
-                <b />
-                <ol>
-                  {lexaCopy.levels.map((level) => (
-                    <li key={level}>{level}</li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-          </div>
         </div>
+        <div className="st-her" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/landing/lexa/still.webp" width={720} height={768} alt="" loading="lazy" decoding="async" />
+        </div>
+        <div className="st-safe" aria-hidden="true" />
       </div>
+      {Array.from({ length: LAST + 1 }, (_, i) => (
+        <i key={i} className="st-stop" style={{ top: i * STEP }} aria-hidden="true" />
+      ))}
     </section>
   );
 }

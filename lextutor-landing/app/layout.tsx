@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "../styles/globals.css";
 import "../styles/landing.css";
 import "../styles/landing-lexa.css";
+import "../styles/landing-install.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { structuredData } from "@/components/landing/content";
 import { sharePage } from "@/components/landing/share";

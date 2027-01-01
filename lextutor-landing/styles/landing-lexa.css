@@ -6,148 +6,89 @@
 
 .lx-opening { overflow: clip; } /* the picture's shadow stays in its own room */
 
-/* ── LEXA ─────────────────────────────────────────────────── */
-.lxi { --say: #2a0b10; --say-ink: #fbf3e8; --say-soft: rgba(251, 243, 232, 0.84); position: relative; min-height: 940px; overflow: hidden; isolation: isolate; }
-.lxi [hidden] { display: none !important; }
-.lxi .lx-wrap { position: relative; z-index: 2; }
-.lxi-side { width: min(48%, 640px); margin-left: auto; padding: 92px 0 60px; }
-.lxi h2 { margin: 0; font: 500 clamp(56px, 6.2vw, 88px)/0.94 var(--display); letter-spacing: -0.048em; white-space: nowrap; }
-.lxi h2 span { display: block; margin-top: 14px; font-size: 0.5em; line-height: 1.06; letter-spacing: -0.035em; color: #7a1622; text-wrap: balance; white-space: normal; }
-.lxi-who { margin: 18px 0 0; font-size: 19px; line-height: 1.48; color: var(--muted); text-wrap: pretty; }
+/* ── LEXA: a mistake that sounds right, and the end of it ───
+   lexa/story.js places everything that moves. */
+.st { --paper: #fbf7ef; --line: rgba(42, 11, 16, 0.14); --out: cubic-bezier(0.23, 1, 0.32, 1); --right: max(var(--m), calc(50% - 720px + var(--m))); position: relative; color: #2a0b10; background: rgb(239, 232, 220); }
+.st h2, .st h3, .st p { margin: 0; padding: 0; }
+.st ~ .lx-install-band { position: relative; z-index: 1; }
+.st-stop { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+html.st-snap { scroll-snap-type: y proximity; } html.st-snap .st-stop { scroll-snap-align: start; scroll-snap-stop: always; }
 
-/* her: placed by lexa/stage.js. The still picture stands in the same place until she is drawn */
-.lxi-her { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
-.lxi-her img { position: absolute; left: 0; top: 0; max-width: none; width: 720px; height: 768px; transform-origin: 0 0; opacity: 0; transition: opacity 420ms var(--ease-out); }
-.lxi.is-live .lxi-her img { opacity: 1; }
-.lxi.is-live .lxi-her.has-her img { opacity: 0; }
-.lxi-drawn { position: absolute; left: 0; top: 0; animation: lxi-come 420ms var(--ease-out) backwards; }
-.lxi-drawn canvas { display: block; width: 100%; height: 100%; }
-@keyframes lxi-come { from { opacity: 0; } }
+/* until its script has placed it, only the first words stand */
+.st:not(.is-live) :is(.st-g:not(.st-a), .is-second, .st-deck, .st-her) { visibility: hidden; }
+.st-stage { position: sticky; top: 0; height: var(--lv); overflow: hidden; }
+.st-safe { position: absolute; top: 0; width: 1px; height: var(--sv); visibility: hidden; }
+.st-dark { position: absolute; inset: 0; background: #1f070b; visibility: hidden; will-change: transform; }
+.st-view { position: absolute; inset: 0; }
+.st-g { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; pointer-events: none; }
+.st-g.is-in :is(.st-r, .st-big, .st-card) { pointer-events: auto; }
 
-/* what she says: the app guide's own card */
-.lxi-slot { margin-top: 26px; }
-.lxi-says { position: relative; height: 134px; padding: 16px 24px; border-radius: 10px; background: var(--say); color: var(--say-ink); }
-.lxi-says i { position: absolute; left: -7px; top: 58px; width: 14px; height: 14px; background: var(--say); transform: rotate(45deg) skew(8deg, 8deg); }
-.lxi-says b { display: block; font: 500 18px/1.25 var(--display); letter-spacing: -0.02em; }
-.lxi-says p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; color: var(--say-soft); text-wrap: pretty; }
-.lxi-says.is-line { display: flex; flex-direction: column; justify-content: center; }
-.lxi-says.is-line b { font-size: 27px; line-height: 1.12; letter-spacing: -0.03em; }
-.lxi-says.is-line p { font-size: 17px; }
-.lxi .is-new { animation: lxi-in 420ms var(--ease-out) backwards; }
-@keyframes lxi-in { from { opacity: 0; transform: translateY(6px); } }
-.lxi-go { display: none; align-items: center; justify-content: center; height: 46px; padding: 0 20px; border-radius: 7px; background: var(--say-ink); color: var(--say); font: 500 16px/1 var(--display); text-decoration: none; white-space: nowrap; transition: transform 160ms var(--ease-out); }
-.is-ask .lxi-go { display: inline-flex; }
-.lxi-go:active { transform: scale(0.97); }
-.lxi-go:focus-visible { outline: 2px solid #e0bd84; outline-offset: 3px; }
+.st-big { position: absolute; left: var(--right); bottom: calc(100% - var(--sv) + 9vh); font: 500 clamp(64px, 8.3vw, 124px)/0.9 var(--display); letter-spacing: -0.055em; white-space: nowrap; }
+.st-big.is-second { color: #fbf3e8; }
+.st-open { position: absolute; left: var(--right); top: 0; height: var(--sv); padding-top: 72px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; will-change: transform, opacity; }
+.st-open .st-big { position: static; } .st-open p b { font-weight: 600; color: #7a1622; } .st-open p { margin-top: 26px; max-width: min(23em, 35vw); font: 400 21px/1.45 var(--text); color: #533b37; text-wrap: pretty; }
+/* what the question demands, marked once the answer has been written without it */
+.st-q b { padding-bottom: 2px; font-weight: 400; background: linear-gradient(#7a1622, #7a1622) 0 100% / 0 2px no-repeat; } .st.is-written .st-q b, .st.is-flat .st-q b { color: #7a1622; background-size: 100% 2px; transition: background-size 520ms 2150ms var(--out), color 300ms 2150ms; }
+.st.is-live .st-front .st-it span { color: transparent; } .st.is-written .st-front .st-it span, .st.is-flat .st-front .st-it span { color: #2a0b10; transition: color 1ms calc(400ms + var(--i) * 85ms); }
+.st-r { position: absolute; right: var(--right); top: calc(50% + 36px); width: min(48%, 640px); transform: translateY(-50%); }
 
-/* the answer, as she reads it */
-.lxi-sheet { margin-top: 12px; padding: 16px 28px 18px; border: 1px solid rgba(42, 11, 16, 0.14); border-radius: 10px; background: #fbf7ef; }
-.lxi-top { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
-.lxi-top small { font-size: 14px; color: var(--muted); }
-.lxi-q { margin: 5px 0 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(42, 11, 16, 0.1); font: 500 17px/1.4 var(--display); letter-spacing: -0.01em; text-wrap: pretty; }
-.lxi-a { margin: 0; font-size: 17.5px; line-height: 1.66; }
-.lxi.is-live .lxi-a .w { opacity: 0.3; transition: opacity 260ms; }
-.lxi.is-live .lxi-a .w.read { opacity: 1; }
-.lxi-m { text-decoration: underline dotted 1.5px transparent; text-underline-offset: 5px; transition: text-decoration-color 320ms, background-color 240ms; }
-.lxi-m.found { text-decoration-color: #8a6526; }
-.lxi-m.on { background-color: rgba(200, 154, 72, 0.2); }
-.lxi-n { display: inline-grid; place-items: center; position: relative; width: 20px; height: 20px; margin: 0 1px 0 5px; vertical-align: 2px; border: 1px solid #8a6526; border-radius: 4px; color: #6d4d17; font: 500 11.5px/1 var(--mono); opacity: 0; transform: scale(0.8); pointer-events: none; transition: opacity 240ms, transform 320ms var(--ease-out), background-color 200ms, color 200ms; }
-.lxi-n::after { content: ""; position: absolute; inset: -12px; }
-.lxi-n.found { opacity: 1; transform: none; pointer-events: auto; }
-.lxi-n.on { background: #6d4d17; color: #fff; }
-.lxi .lxi-n:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.lxi-ready { display: flex; align-items: baseline; gap: 18px; margin-top: 12px; padding-top: 14px; border-top: 1px solid rgba(42, 11, 16, 0.1); }
-.lxi-ready b { min-width: 124px; min-height: 25px; font: 500 25px/1 var(--display); letter-spacing: -0.03em; opacity: 0; transition: opacity 420ms; }
-.lxi-ready.is-on b { opacity: 1; }
-.lxi-ready ol { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }
-.lxi-ready li { padding-top: 7px; border-top: 2px solid rgba(42, 11, 16, 0.14); font-size: 12.5px; white-space: nowrap; color: var(--quiet); transition: border-color 420ms, color 420ms; }
-.lxi-ready li.on { border-color: #7a1622; color: var(--ink); }
+/* an answer, and the answers behind it */
+.st-deck { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; }
+.st-card { position: absolute; left: 0; top: 0; padding: 22px 30px 26px; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); will-change: transform, opacity; overflow: hidden; }
+.st-card small { display: block; font: 400 15px/1.4 var(--text); color: #654e49; }
+.st-q { margin-top: 6px !important; padding-bottom: 16px !important; border-bottom: 1px solid var(--line); font: 400 17px/1.45 var(--text); color: #654e49; text-wrap: pretty; }
+.st-it { margin-top: 6px !important; font: 500 20px/1.32 var(--display); letter-spacing: -0.018em; text-wrap: pretty; }
+.st-card:not(.st-front) .st-it { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.st-card[hidden] { display: none; } .st-cut, .is-one .st-lead { display: none; } .is-one .st-cut { display: inline; }
+.st-front .st-it { margin-top: 18px !important; font-size: clamp(24px, 2.15vw, 32px); line-height: 1.2; letter-spacing: -0.03em; }
+/* the same answer, day after day: redder and heavier each time */
+.st-day { --day: 25px; transform-origin: 50% 0; backface-visibility: hidden; box-shadow: 0 -8px 24px rgba(31, 7, 11, 0.28); } .st-a .st-day small { font: 600 var(--day)/1.25 var(--display); letter-spacing: -0.02em; color: inherit; }
+.st-day[data-k="1"] { --day: 26px; background: #ecdacd; } .st-day[data-k="2"] { --day: 28px; background: #d6ada0; border-color: transparent; } .st-day[data-k="3"] { --day: 31px; background: #a24645; border-color: transparent; color: #fff4ea; } .st-day:is([data-k="2"], [data-k="3"]) .st-it { font-weight: 600; }
+.st-hall { --day: 42px; background: #7a1622; border-color: transparent; color: #fff4ea; } .st-a .st-hall small { line-height: 1.1; letter-spacing: -0.04em; } .st-hall .st-it { margin-top: 12px !important; font-weight: 600; font-size: clamp(24px, 2.15vw, 32px); line-height: 1.2; letter-spacing: -0.03em; }
+.is-one .st-hall .st-lead { display: inline; } .is-one .st-hall .st-cut { display: none; }
 
-@media (min-width: 901px) {
-  .lxi-says.is-ask { padding-right: 190px; }
-  .lxi-go { position: absolute; right: 24px; top: 50%; margin-top: -23px; }
-}
-@media (min-width: 901px) and (max-width: 1240px) {
-  .lxi-says { height: 176px; }
-  .lxi-says.is-ask { padding-right: 24px; }
-  .lxi-go { position: static; align-self: flex-start; margin-top: 12px; height: 40px; }
-  .lxi-ready { display: block; }
-  .lxi-ready b { display: block; }
-  .lxi-ready ol { margin-top: 12px; }
-}
+/* her */
+.st-her { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.st-her img { position: absolute; left: 0; top: 0; max-width: none; width: 720px; height: 768px; transform-origin: 0 0; } .st-her.has-her img { opacity: 0; }
+.st-drawn { position: absolute; left: 0; top: 0; animation: st-come 420ms var(--ease-out) backwards; } .st-drawn canvas { display: block; width: 100%; height: 100%; }
+@keyframes st-come { from { opacity: 0; } }
+.st-who h2 { font: 500 clamp(56px, 6.2vw, 92px)/0.94 var(--display); letter-spacing: -0.048em; white-space: nowrap; }
+.st-who h2 span { display: block; margin-top: 16px; font-size: 0.5em; line-height: 1.06; letter-spacing: -0.035em; color: #7a1622; text-wrap: balance; white-space: normal; }
+.st-who p { margin-top: 20px; max-width: 29em; font: 400 19px/1.5 var(--text); color: #654e49; text-wrap: pretty; }
+
+/* what changes for the student */
+.st-line { font: 500 clamp(44px, 5.2vw, 78px)/0.98 var(--display); letter-spacing: -0.048em; text-wrap: balance; } .st-line span { color: #7a1622; }
+.st-small { margin-top: 22px !important; max-width: 27em; font: 400 19px/1.5 var(--text); color: #654e49; text-wrap: pretty; }
+.st-try { display: inline-flex; align-items: center; justify-content: center; height: 52px; margin-top: 34px; padding: 0 28px; border-radius: 4px; background: #2a0b10; color: #fbf3e8; font: 500 17px/1 var(--display); text-decoration: none; transition: transform 160ms var(--out); }
+.st-try:active { transform: scale(0.97); } .st-try:focus-visible { outline: 2px solid #7a1622; outline-offset: 3px; }
+
+@media (min-width: 901px) and (max-width: 1180px) { :is(.st-front, .st-hall) .st-it { font-size: 24px; } .st-q { font-size: 16px; } .st-card { padding: 18px 22px 20px; } }
+@media (min-width: 901px) and (max-height: 800px) { .st-line { font-size: clamp(40px, 4.7vw, 64px); } }
+
 @media (max-width: 900px) {
-  .lxi { min-height: 0; padding: 64px 0 56px; }
-  .lxi-side { width: auto; padding: 0; }
-  .lxi h2 { white-space: normal; }
-  .lxi h2 span { margin-top: 10px; font-size: 31px; }
-  .lxi-l { display: none; }
-  .lxi-who { margin-top: 14px; font-size: 17px; }
-  .lxi-slot { display: flex; align-items: flex-end; justify-content: flex-end; min-height: 240px; margin: 14px 0 12px; }
-  .lxi-says { width: calc(100% - 128px); height: auto; min-height: 92px; padding: 13px 15px; }
-  .lxi-says i { left: -6px; top: auto; bottom: 52px; }
-  .lxi-says b { font-size: 16px; }
-  .lxi-says p { font-size: 14px; line-height: 1.42; }
-  .lxi-says.is-line b { font-size: 21px; }
-  .lxi-says.is-line p { font-size: 14.5px; }
-  .lxi-go { margin-top: 11px; width: 100%; height: 44px; }
-  .lxi-sheet { position: relative; z-index: 2; margin-top: 0; padding: 10px 16px 14px; }
-  .lxi-top small span { display: none; }
-  .lxi-q { font-size: 15.5px; }
-  .lxi-a { font-size: 16px; line-height: 1.6; }
-  .lxi-ready { display: block; }
-  .lxi-ready b { display: block; min-width: 0; min-height: 22px; font-size: 22px; }
-  .lxi-ready ol { margin-top: 10px; gap: 4px; }
-  .lxi-ready li { font-size: 11px; letter-spacing: -0.01em; }
+  .st { --right: var(--m); } .st-wide { display: none; }
+  .st-open { left: var(--m); right: var(--m); top: 92px; height: auto; padding: 0; display: block; } .st-open p { margin-top: 14px; max-width: 24em; font-size: 18px; line-height: 1.42; }
+  .st-big { top: 92px; bottom: auto; font-size: clamp(44px, 13.9vw, 84px); }
+  .st-r { left: var(--m); top: auto; width: auto; transform: none; }
+  .st-card { padding: 14px 17px 16px; } .st-card small { font-size: 14px; } .st-q { margin-top: 3px !important; padding-bottom: 11px !important; font-size: 15.5px; line-height: 1.38; }
+  .st-it { margin-top: 2px !important; font-size: 17px; line-height: 1.26; } :is(.st-front, .st-hall) .st-it { margin-top: 6px !important; font-size: 25px; line-height: 1.17; }
+  .st-day { --day: 19px; } .st-day[data-k="1"] { --day: 20px; } .st-day[data-k="2"] { --day: 21px; } .st-day[data-k="3"] { --day: 23px; } .st-hall { --day: 32px; }
+  :is(.st-who, .st-say) { top: 88px; } .st-done { bottom: calc(100% - var(--sv) + 26px); } .st-who h2 { font-size: clamp(50px, 15vw, 76px); } .st-who h2 span { margin-top: 10px; font-size: 29px; } .st-who p { margin-top: 12px; font-size: 16.5px; line-height: 1.42; }
+  .st-line { font-size: clamp(34px, 11.4vw, 72px); line-height: 1; } .st-small { margin-top: 14px !important; font-size: 17px; line-height: 1.42; } .st-try { width: 100%; margin-top: 22px; }
 }
+@media (max-width: 900px) and (max-height: 760px) { .st-rest { display: none; } .st-q { padding-bottom: 7px !important; } .st-big, .st-open { top: 80px; } :is(.st-who, .st-say) { top: 76px; } }
+@media (max-width: 900px) and (max-height: 640px) {
+  .st-line { font-size: clamp(32px, 10.4vw, 54px); } .st-small { margin-top: 10px !important; font-size: 16px; } .st-try { height: 48px; margin-top: 14px; } .st-done { bottom: calc(100% - var(--sv) + 18px); }
+  .st-open p { margin-top: 10px; font-size: 16px; } .st-card { padding: 11px 15px 13px; } :is(.st-front, .st-hall) .st-it { font-size: 22px; } .st-it { font-size: 16px; } .st-who h2 span { font-size: 26px; } .st-who p { font-size: 15.5px; }
+}
+@media (max-width: 345px) { .st-it { font-size: 15px; } .st-who h2 span { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { .st *, .st *::before { transition: none !important; animation: none !important; } }
 
-/* A computer: one screen that stands while she says who she is and reads the answer, four short stops */
-@media (min-width: 901px) {
-  .lxi.is-held { min-height: 0; overflow: visible; }
-  .lxi.is-held .lx-wrap { position: sticky; top: 0; height: 100vh; overflow: hidden; }
-  .lxi.is-held .lxi-side { position: absolute; top: 0; right: var(--m); z-index: 2; width: min(48%, 640px); height: 100%; padding: 0; }
-  .lxi.is-held :is(.lxi-head, .lxi-slot, .lxi-sheet) { position: absolute; left: 0; right: 0; margin: 0; transition: opacity 260ms var(--ease-out), transform 520ms var(--ease-out), visibility 0s; }
-  .lxi.is-held :is(.lxi-slot, .lxi-sheet) { opacity: 0; visibility: hidden; transform: translateY(44px); transition-delay: 0s, 0s, 260ms; }
-  .lxi.is-held.is-reading .lxi-head { opacity: 0; visibility: hidden; transform: translateY(-36px); transition: opacity 160ms, transform 320ms var(--ease-out), visibility 0s 160ms; }
-  .lxi.is-held.is-reading :is(.lxi-slot, .lxi-sheet) { opacity: 1; visibility: visible; transform: none; transition-delay: 70ms, 0ms, 0s; }
-  .lxi.is-held .lxi-a .w { opacity: 1; color: rgba(42, 11, 16, 0.3); transition: none; } /* ink, not a layer to each word */
-  .lxi.is-held .lxi-a .w.read { color: inherit; }
-}
-
-/* A flick on a phone comes to rest at her introduction (lexa/reading.js) */
-html.lxi-snap { scroll-snap-type: y proximity; }
-.lxi-stop { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; }
-html.lxi-snap .lxi-stop { scroll-snap-align: start; scroll-snap-stop: always; }
-
-/* A phone, scrolled: one screen that stands while the visitor's thumb moves her */
-.lxi.is-scroll { padding: 0; overflow: visible; }
-.lxi.is-scroll .lx-wrap { position: sticky; top: 0; height: var(--lv); overflow: hidden; }
-.lxi.is-scroll .lxi-side { height: var(--sv); }
-.lxi.is-scroll :is(.lxi-head, .lxi-slot, .lxi-sheet) { position: absolute; left: var(--m); right: var(--m); margin: 0; will-change: transform, opacity; }
-.lxi.is-scroll .lxi-head { top: 84px; z-index: 2; }
-.lxi.is-scroll .lxi-slot { top: 74px; height: 218px; min-height: 0; z-index: 2; }
-.lxi.is-scroll .lxi-sheet { top: 304px; z-index: 3; overflow: hidden; }
-.lxi.is-scroll .lxi-sheet::before { content: ""; position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 20px; border-radius: 10px 10px 0 0; background: linear-gradient(#fbf7ef 30%, rgba(251, 247, 239, 0)); pointer-events: none; }
-.lxi.is-scroll .lxi-in { will-change: transform; }
-.lxi.is-scroll .lxi-a .w { transition-duration: 140ms; }
-@media (max-height: 780px) {
-  .lxi.is-scroll .lxi-head { top: 76px; }
-  .lxi.is-scroll .lxi-slot { top: 66px; height: 206px; }
-  .lxi.is-scroll .lxi-says { padding: 11px 13px; }
-  .lxi.is-scroll .lxi-says p { font-size: 13.5px; line-height: 1.36; }
-  .lxi.is-scroll .lxi-go { height: 40px; margin-top: 9px; }
-  .lxi.is-scroll .lxi-sheet { top: 280px; padding: 6px 14px 11px; }
-  .lxi.is-scroll .lxi-q { margin: 0 0 8px; padding-bottom: 8px; font-size: 14.5px; }
-  .lxi.is-scroll .lxi-a { font-size: 15px; line-height: 1.5; }
-  .lxi.is-scroll .lxi-ready { margin-top: 8px; padding-top: 8px; }
-  .lxi.is-scroll .lxi-ready b { min-height: 19px; font-size: 19px; }
-  .lxi.is-scroll .lxi-ready ol { margin-top: 7px; }
-}
-@media (max-width: 345px) {
-  .lxi.is-scroll .lxi-says { width: calc(100% - 100px); padding: 10px 11px; }
-  .lxi.is-scroll .lxi-says p { font-size: 13px; line-height: 1.32; }
-  .lxi.is-scroll .lxi-says.is-line b { font-size: 19px; }
-}
-@media (prefers-reduced-motion: reduce) { .lxi *, .lxi *::before { transition: none !important; animation: none !important; } }
+/* too short a window to stand in: the same story, one part under the other */
+.st.is-flat .st-stage { position: static; height: auto; overflow: visible; padding: 104px 0 64px; } .st.is-flat .st-view { position: static; display: grid; }
+.st.is-flat .st-g { position: static; transform: none !important; visibility: visible !important; padding: 16px var(--m); pointer-events: auto; } .st.is-flat :is(.st-dark, .st-her, .st-card:not(.st-front)) { display: none; }
+.st.is-flat :is(.st-open, .st-big, .st-r, .st-deck, .st-card) { position: static; width: auto !important; height: auto !important; max-width: 640px; transform: none !important; opacity: 1 !important; visibility: visible !important; } .st.is-flat .st-big { font-size: 46px; } .st.is-flat .st-big br, .st.is-flat .st-big.is-second { display: none; } .st.is-flat .st-deck { margin-top: 18px; }
+.st.is-flat .st-line { font-size: 46px; }
 
 /* ── THE FOUR LETTERS, on a phone ─────────────────────────── */
 .lx4 { display: none; }

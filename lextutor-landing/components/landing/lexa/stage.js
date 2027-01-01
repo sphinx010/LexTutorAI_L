@@ -77,7 +77,7 @@ const script = (src) =>
     ? Promise.resolve()
     : new Promise((done, fail) => {
         const el = document.createElement("script");
-        el.src = FROM + src;
+        el.src = `${FROM}${src}?v=2`; // by its version: a saved older copy has not the face she smiles with
         el.onload = done;
         el.onerror = () => fail(new Error(src));
         document.head.append(el);
@@ -155,7 +155,7 @@ export function lexaStage(host) {
     L = window.LexaHead;
     const look = L.look;
     her = document.createElement("div");
-    her.className = "lxi-drawn";
+    her.className = "st-drawn";
     cv = document.createElement("canvas");
     her.append(cv);
     const mine = cv;
@@ -260,6 +260,14 @@ export function lexaStage(host) {
       ty = y;
       Object.assign(B, { px: 0, py: 0, tilt: 0, warm: 0 }, how); // px turns her head further than her eyes go: past 0.35 the back of her hair shows
       if (face) mood(face);
+    },
+    /** A smile that comes slowly, stays a moment and passes. */
+    smile(after = 0.3, stays = 2.2) {
+      tx = ty = 0;
+      Object.assign(B, { px: 0, py: 0, tilt: 0, warm: 0, melt: 0.8 });
+      mood("ease");
+      plan = [[after, () => mood("kind")], [after + stays, () => { B.melt = 1.2; mood("ease"); }]];
+      plan.t = 0;
     },
     greet() {
       B.warm = 0;
