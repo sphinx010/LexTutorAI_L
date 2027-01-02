@@ -452,8 +452,13 @@ export const faqItems = [
     defaultOpen: false,
   },
   {
-    q: "Which courses, past papers, and audio tools are included?",
-    a: "All five mandatory Nigerian Law School Bar Part II courses: Civil Litigation (2010 to 2026), Criminal Litigation (2013 to 2026), Corporate Law Practice (2009 to 2026), Property Law Practice (2009 to 2026), and Professional Ethics and Skills (2010 to 2026). That covers 99 past papers, 573 questions, 2,972 question parts, 76 weekly topics, 627 subtopics, 657 Exam Targets, 87 Process Guides, 576 Draft Lab exercises, 560 studio-mastered scenario read-alouds, and built-in voice input.",
+    q: "When should a Nigerian Law School student start using LexTutor: from Week 1 of classes or only in the final weeks before Bar Finals?",
+    a: "From the very start of the Nigerian Law School session. LexTutor maps all 76 topics directly to the official Nigerian Law School weekly teaching calendar (Induction Week 2 through Week 18 across all five courses), making it a day-one tutoring and study companion alongside weekly lectures, pre-class tasks, and group activities. Starting early lets you learn each week’s topic and high-frequency exam hotspots with Lexa in First principles or Side by side mode, master that week’s Process Guide before bad drafting habits form, listen to the 560 word-synced studio-recorded scenario read-alouds to digest complex exam fact patterns more easily, and build Lexa’s memory of your strengths and gaps throughout the session. By the time lectures end and Bar Finals approach, you are already fluent in how the exam works rather than cramming at the end.",
+    defaultOpen: false,
+  },
+  {
+    q: "Which courses, past papers, and studio-recorded audio tools are included?",
+    a: "All five mandatory Nigerian Law School Bar Part II courses mapped to the official weekly lecture calendar (Weeks 2 to 18): Civil Litigation (2010 to 2026), Criminal Litigation (2013 to 2026), Corporate Law Practice (2009 to 2026), Property Law Practice (2009 to 2026), and Professional Ethics and Skills (2010 to 2026). That covers 99 past papers, 573 questions, 2,972 question parts, 76 weekly topics, 627 subtopics, 657 Exam Targets, 87 Process Guides, 576 Draft Lab exercises, built-in voice input, and 560 studio-recorded, word-synced scenario read-alouds designed to help students listen to, digest, and become conversant with dense Bar Finals fact patterns far more easily.",
     defaultOpen: false,
   },
   {
@@ -533,7 +538,7 @@ export const structuredData = {
         audienceType: "Nigerian Law School Bar Part II candidates and legal trainees",
       },
       description:
-        "Complete Bar Part II examination-intelligence, adaptive syllabus tutoring, written evaluation, and legal drafting platform across all five Nigerian Law School courses: 2,972 past question parts across 99 papers (2009 to 2026), 76 weekly topics, 627 ranked subtopics, 657 Exam Targets, integrated Topic Drilldown tutoring (Study this with Lexa and Ask Lexa adapting live across 4 teaching styles and 4 depths, with clickable inline statute and case pop-ups backed by a pre-emission citation gate and cross-app memory of each student's strengths and weak spots), 87 interactive Process Guides (617 parts, 469 mistakes, 126 worked redlines), 576 Draft Lab exercises with 368 deterministic rules and the Criminal Charge Engine, 560 studio-mastered scenario read-alouds, voice input, 95 indexed Nigerian statutory instruments, and 416 cases read in the full judgment or law report. Full cross-platform parity on iPhone, Android, and desktop with no external AI API key required.",
+        "Complete day-one weekly Nigerian Law School Bar Part II companion, adaptive syllabus tutor, written evaluation, and legal drafting platform mapped to the official NLS weekly teaching schedule (Weeks 2 to 18) across all five courses: 2,972 past question parts across 99 papers (2009 to 2026), 76 weekly topics, 627 ranked subtopics, 657 Exam Targets, integrated Topic Drilldown tutoring (Study this with Lexa and Ask Lexa adapting live across 4 teaching styles and 4 depths, with clickable inline statute and case pop-ups backed by a pre-emission citation gate and cross-app memory of each student's strengths and weak spots), 87 interactive Process Guides (617 parts, 469 mistakes, 126 worked redlines), 576 Draft Lab exercises with 368 deterministic rules and the Criminal Charge Engine, 560 studio-recorded word-synced scenario read-alouds to help digest complex exam fact patterns effortlessly, voice input, 95 indexed Nigerian statutory instruments, and 416 cases read in the full judgment or law report. Full cross-platform parity on iPhone, Android, and desktop with no external AI API key required.",
       offers: [
         {
           "@type": "Offer",
@@ -553,16 +558,16 @@ export const structuredData = {
         },
       ],
       featureList: [
-        "Topic Drilldown & Integrated Lexa Teaching: 76 weekly topics, 627 ranked subtopics (Asked Most), and 657 Exam Targets separating compulsory and optional appearances across 99 papers (2009 to 2026), with every topic opening straight into Study this with Lexa, past questions, and Draft Lab",
+        "Day-One Weekly NLS Calendar Companion & Integrated Lexa Teaching: all 76 weekly topics mapped directly to the official Nigerian Law School teaching schedule (Weeks 2 to 18), 627 ranked subtopics (Asked Most), and 657 Exam Targets across 99 papers (2009 to 2026), built to accompany weekly lectures and tasks from Week 1 with every topic opening straight into Study this with Lexa, past questions, and Draft Lab",
         "Adaptive AI Tutor with Clickable Inline Statute & Case Pop-Ups: Study this with Lexa and Ask Lexa adjust live to 4 teaching styles (Senior counsel, First principles, Side by side with tables, Exam sharp) and 4 depths; every sentence passes a pre-emission citation gate, every cited statute or case opens in an instant pop-up without leaving the lesson, and tapping any sentence triggers Ask about this",
-        "Cross-App Learner Memory & Lexa Points: remembers each student's strengths, weak spots, recurring errors, and repeatedly omitted authorities across all five courses, adapting Lexa's lessons directly to your gaps and linking to unattempted past questions testing those authorities",
+        "Cross-App Learner Memory & Lexa Points: remembers each student's strengths, weak spots, recurring errors, and repeatedly omitted authorities across all five courses throughout the Law School session, adapting Lexa's lessons directly to your gaps and linking to unattempted past questions testing those authorities",
         "Paper Practice & Question Close: 2,972 past-paper question parts with line-by-line examiner point scoring, 5-level readiness ladder, fatal omission detection, and review-to-lesson handoff",
         "87 Interactive Process Guides: 617 document parts, 469 common drafting mistakes, 126 worked drafted-versus-corrected examples, decision tests, and verified full-document samples across all five courses",
         "Draft Lab & Spotlight Audit: 576 graded legal drafting exercises (including 14 editable redraft tasks) audited by 368 deterministic drafting rules with clause-level gold-rule highlighting and suggested wording",
         "Criminal Charge Engine: deterministic checking of charge forms, counts, venue rules, and statutory compliance under ACJA 2015, ACJL Lagos 2021, Criminal Code, and Penal Code",
         "Verified Nigerian Primary Law & Case Pages: 95 indexed enactments (89 current including Nigeria Tax Act 2025, Electoral Act 2026, ISA 2025, NIIRA 2025, FCT CPR 2025, Supreme Court Rules 2024, plus 6 repealed-law guards) and a 523-case Case Layer (416 judgment-read or report-verified) with overruled-law alerts",
-        "Audio & Voice Input: 560 studio-mastered scenario read-alouds synced to question facts plus built-in voice dictation across mobile and desktop",
-        "Full Cross-Platform Parity Without API Keys: identical app, AI tutor, and grading on iPhone, iPad, Android, Windows, and macOS via direct PWA install with no external Claude or Gemini API key required",
+        "560 Studio-Recorded, Word-Synced Scenario Read-Alouds & Voice Input: studio-mastered audio narrations synced word for word with dense Bar Finals fact patterns so students can listen to, digest, and become conversant with complex exam scenarios effortlessly, paired with built-in voice dictation",
+        "Full Cross-Platform Parity Without API Keys: identical app, AI tutor, studio read-alouds, and grading on iPhone, iPad, Android, Windows, and macOS via direct PWA install with no external Claude or Gemini API key required",
       ],
     },
     {

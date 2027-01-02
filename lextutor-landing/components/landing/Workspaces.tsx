@@ -479,7 +479,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
 
               <p className="lx-ws-fact">
                 {page
-                  ? "99 past papers, 573 questions, 2,972 parts, 560 studio-mastered scenario read-alouds, and voice input across iPhone, Android, and desktop"
+                  ? "99 past papers, 573 questions, 2,972 parts, 560 studio-recorded word-synced scenario read-alouds to listen to and digest dense Bar Finals fact patterns effortlessly, and built-in voice input across iPhone, Android, and desktop"
                   : "99 past papers, 573 questions, 2,972 parts and 560 studio-mastered scenario read-alouds"}
               </p>
             </div>
@@ -654,7 +654,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
 
               <p className="lx-ws-fact">
                 {page
-                  ? "76 weekly topics, 627 ranked subtopics and 657 Exam Targets across all five Nigerian Law School syllabuses (2009 to 2026). Every topic opens directly into Study this with Lexa, where she teaches to your chosen style (Senior counsel, First principles, Side by side, Exam sharp) and depth, backs every sentence with clickable inline statute and case pop-ups, lets you tap any sentence to Ask about this, remembers your strengths and weak spots across all five courses, and links straight into past questions or Draft Lab."
+                  ? "All 76 weekly topics mapped directly to the official Nigerian Law School teaching calendar (Weeks 2 to 18), with 627 ranked subtopics and 657 Exam Targets across all five courses (2009 to 2026). Built as a day-one weekly study companion alongside lectures and class tasks: every topic opens directly into Study this with Lexa, where she teaches to your chosen style (Senior counsel, First principles, Side by side, Exam sharp) and depth, backs every sentence with clickable inline statute and case pop-ups, lets you tap any sentence to Ask about this, remembers your strengths and weak spots throughout the session, and links straight into past questions or Draft Lab."
                   : "Mapped weekly across all five Nigerian Law School syllabuses from 2009 to 2026"}
               </p>
             </div>
