@@ -654,7 +654,7 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
 
               <p className="lx-ws-fact">
                 {page
-                  ? "76 weekly topics, 627 ranked subtopics and 657 Exam Targets across all five Nigerian Law School syllabuses (2009 to 2026). Open any subtopic to study it with Lexa in four styles (Senior counsel, First principles, Side by side, Exam sharp) or ask follow-up questions in Ask Lexa, then move straight into past questions or Draft Lab."
+                  ? "76 weekly topics, 627 ranked subtopics and 657 Exam Targets across all five Nigerian Law School syllabuses (2009 to 2026). Every topic opens directly into Study this with Lexa, where she teaches to your chosen style (Senior counsel, First principles, Side by side, Exam sharp) and depth, backs every sentence with clickable inline statute and case pop-ups, lets you tap any sentence to Ask about this, remembers your strengths and weak spots across all five courses, and links straight into past questions or Draft Lab."
                   : "Mapped weekly across all five Nigerian Law School syllabuses from 2009 to 2026"}
               </p>
             </div>

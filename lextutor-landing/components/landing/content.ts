@@ -423,12 +423,12 @@ export const faqItems = [
   },
   {
     q: "Does LexTutor teach the Nigerian Law School syllabus, or does it only grade written answers?",
-    a: "LexTutor does both in one connected loop. Through Study this with Lexa and Ask Lexa, Lexa teaches all 76 weekly topics and 627 subtopics across the five Bar Part II courses and answers open follow-up questions grounded strictly in Nigerian law. You can choose from four teaching styles (Senior counsel, First principles, Side by side with comparison tables, and Exam sharp) and four depths (Auto, Brief, Balanced, and Detailed), then move straight from any lesson into past questions or Draft Lab. When a written review flags a missed point, Lexa opens a targeted lesson on that exact rule.",
+    a: "LexTutor does both in one connected loop, and Lexa lives directly inside Topic Drilldown. Open any of the 76 weekly topics or 627 ranked subtopics and tap Study this with Lexa to learn the exact rules examiners test, or tap any sentence in her explanation to Ask about this. You can adjust her teaching style (Senior counsel, First principles, Side by side with comparison tables, or Exam sharp) and depth (Auto, Brief, Balanced, or Detailed) at any time. Every sentence she writes passes a citation gate and carries clickable inline citations that open the exact Nigerian statute section or verified Case Page right in a pop-up without leaving your lesson. Lexa also remembers your strengths, weak spots, past mistakes, and repeatedly omitted authorities across all five courses, adapting her lessons and practice recommendations directly to your needs.",
     defaultOpen: false,
   },
   {
     q: "Does LexTutor track which topics and questions come up most often in Bar Finals?",
-    a: "Yes. Topic Drilldown maps all 76 weekly syllabus topics, 627 subtopics, and 657 Exam Targets across 99 past Bar Finals papers from 2009 to 2026. Every topic separates compulsory question appearances above the baseline from optional appearances below it, and subtopics are ranked by how often examiners ask them (for example, Commencement of Actions in 19 of 20 Civil papers, Drafting Charges in 16 of 16 Criminal papers, and Sale of Land and Leases in 22 of 22 Property papers).",
+    a: "Yes. Topic Drilldown maps all 76 weekly syllabus topics, 627 subtopics, and 657 Exam Targets across 99 past Bar Finals papers from 2009 to 2026. Every topic separates compulsory question appearances above the baseline from optional appearances below it, ranks subtopics by how often examiners ask them (for example, Commencement of Actions in 19 of 20 Civil papers, Drafting Charges in 16 of 16 Criminal papers, and Sale of Land and Leases in 22 of 22 Property papers), and links directly into Study this with Lexa, past-paper questions, and Draft Lab exercises for that exact subtopic.",
     defaultOpen: false,
   },
   {
@@ -533,7 +533,7 @@ export const structuredData = {
         audienceType: "Nigerian Law School Bar Part II candidates and legal trainees",
       },
       description:
-        "Complete Bar Part II examination-intelligence, syllabus tutoring, written evaluation, and legal drafting platform across all five Nigerian Law School courses: 2,972 past question parts across 99 papers (2009 to 2026), 76 weekly topics, 627 ranked subtopics, 657 Exam Targets, personalized AI tutoring (Study this with Lexa and Ask Lexa in 4 styles and 4 depths), 87 interactive Process Guides (617 parts, 469 mistakes, 126 worked redlines), 576 Draft Lab exercises with 368 deterministic rules and the Criminal Charge Engine, 560 studio-mastered scenario read-alouds, voice input, 95 indexed Nigerian statutory instruments, and 416 cases read in the full judgment or law report. Full cross-platform parity on iPhone, Android, and desktop with no external AI API key required.",
+        "Complete Bar Part II examination-intelligence, adaptive syllabus tutoring, written evaluation, and legal drafting platform across all five Nigerian Law School courses: 2,972 past question parts across 99 papers (2009 to 2026), 76 weekly topics, 627 ranked subtopics, 657 Exam Targets, integrated Topic Drilldown tutoring (Study this with Lexa and Ask Lexa adapting live across 4 teaching styles and 4 depths, with clickable inline statute and case pop-ups backed by a pre-emission citation gate and cross-app memory of each student's strengths and weak spots), 87 interactive Process Guides (617 parts, 469 mistakes, 126 worked redlines), 576 Draft Lab exercises with 368 deterministic rules and the Criminal Charge Engine, 560 studio-mastered scenario read-alouds, voice input, 95 indexed Nigerian statutory instruments, and 416 cases read in the full judgment or law report. Full cross-platform parity on iPhone, Android, and desktop with no external AI API key required.",
       offers: [
         {
           "@type": "Offer",
@@ -553,13 +553,13 @@ export const structuredData = {
         },
       ],
       featureList: [
-        "Topic Drilldown & High-Yield Analytics: 76 weekly topics, 627 ranked subtopics (Asked Most), and 657 Exam Targets separating compulsory and optional appearances across 99 papers (2009 to 2026)",
-        "Study this with Lexa & Ask Lexa: syllabus-wide guided AI tutoring and grounded legal Q&A across all 76 topics in 4 teaching styles (Senior counsel, First principles, Side by side with tables, Exam sharp) and 4 depth levels",
+        "Topic Drilldown & Integrated Lexa Teaching: 76 weekly topics, 627 ranked subtopics (Asked Most), and 657 Exam Targets separating compulsory and optional appearances across 99 papers (2009 to 2026), with every topic opening straight into Study this with Lexa, past questions, and Draft Lab",
+        "Adaptive AI Tutor with Clickable Inline Statute & Case Pop-Ups: Study this with Lexa and Ask Lexa adjust live to 4 teaching styles (Senior counsel, First principles, Side by side with tables, Exam sharp) and 4 depths; every sentence passes a pre-emission citation gate, every cited statute or case opens in an instant pop-up without leaving the lesson, and tapping any sentence triggers Ask about this",
+        "Cross-App Learner Memory & Lexa Points: remembers each student's strengths, weak spots, recurring errors, and repeatedly omitted authorities across all five courses, adapting Lexa's lessons directly to your gaps and linking to unattempted past questions testing those authorities",
         "Paper Practice & Question Close: 2,972 past-paper question parts with line-by-line examiner point scoring, 5-level readiness ladder, fatal omission detection, and review-to-lesson handoff",
         "87 Interactive Process Guides: 617 document parts, 469 common drafting mistakes, 126 worked drafted-versus-corrected examples, decision tests, and verified full-document samples across all five courses",
         "Draft Lab & Spotlight Audit: 576 graded legal drafting exercises (including 14 editable redraft tasks) audited by 368 deterministic drafting rules with clause-level gold-rule highlighting and suggested wording",
         "Criminal Charge Engine: deterministic checking of charge forms, counts, venue rules, and statutory compliance under ACJA 2015, ACJL Lagos 2021, Criminal Code, and Penal Code",
-        "Lexa Points & Authority Memory: tracks statutes, rules, and cases a student repeatedly omits and links directly to unattempted past questions testing those authorities",
         "Verified Nigerian Primary Law & Case Pages: 95 indexed enactments (89 current including Nigeria Tax Act 2025, Electoral Act 2026, ISA 2025, NIIRA 2025, FCT CPR 2025, Supreme Court Rules 2024, plus 6 repealed-law guards) and a 523-case Case Layer (416 judgment-read or report-verified) with overruled-law alerts",
         "Audio & Voice Input: 560 studio-mastered scenario read-alouds synced to question facts plus built-in voice dictation across mobile and desktop",
         "Full Cross-Platform Parity Without API Keys: identical app, AI tutor, and grading on iPhone, iPad, Android, Windows, and macOS via direct PWA install with no external Claude or Gemini API key required",
