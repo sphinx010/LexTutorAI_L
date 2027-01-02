@@ -41,11 +41,19 @@ LexTutor is the only platform that closes the entire Bar Part II preparation loo
 - **Professional Ethics and Skills (2010 to 2026):** 21 papers, 106 questions, 568 parts, 16 weekly topics, 111 subtopics, 103 Exam Targets, 10 Process Guides, 113 Draft Lab tasks (36 deterministic rules).
 
 ## Access, Free Tier & Founding Cohort Pricing
+- **Open Immediate Access (No Waitlist, No Request-Access Gate):** Any Nigerian Law School student can sign in immediately with Google at https://app.lextutor.online/ or install the PWA directly from Safari or Chrome at https://app.lextutor.online/?install=1.
 - **Free on Google Sign-In (No Card, No API Key):** 3 full Lexa reviews (Paper Practice or Draft Lab), 5 Ask Lexa questions, and 1 complete guided Topic Tutor lesson (up to 30 turns), plus ongoing access to past questions, Topic Drilldown frequency analytics, Process Guides, and Draft Lab's deterministic structural assessment.
 - **Founding Cohort Price:** NGN 7,500 for 30 days (single Paystack payment, all five courses included, up to 50 Lexa reviews/day, 90 Topic Tutor turns/day, and 25 Ask Lexa questions/day; no external AI API keys or extra subscriptions required).
 
 ## Key Pages & Resources
 - Main Site: https://lextutor.online/
+- Bar Finals App Guide: https://lextutor.online/bar-finals-app
+- Course Frequency & Prep Pages:
+  - Civil Litigation: https://lextutor.online/courses/civil-litigation
+  - Criminal Litigation: https://lextutor.online/courses/criminal-litigation
+  - Corporate Law Practice: https://lextutor.online/courses/corporate-law-practice
+  - Property Law Practice: https://lextutor.online/courses/property-law-practice
+  - Professional Ethics and Skills: https://lextutor.online/courses/professional-ethics
 - Complete Reference (Full Spec + All 76 Topics Frequency Map): https://lextutor.online/llms-full.txt
 - Four Study Modes & Tutoring Loop: https://lextutor.online/workspaces
 - Verification Engine (Rules -> Decisions -> Synthesis): https://lextutor.online/engine

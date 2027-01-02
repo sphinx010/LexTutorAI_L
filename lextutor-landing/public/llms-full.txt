@@ -236,7 +236,9 @@ Unlike general-purpose AI chatbots or similarity-based RAG systems that predict 
 
 ## 6. Device Support, Installation & Pricing
 
+- **Open Immediate Access:** LexTutor is open immediately via Google sign-in at https://app.lextutor.online/ (no waitlist, no request-access gate, and no app-store approval delay).
 - **Platforms:** Android, iPhone (iOS), iPad, Windows, and macOS. Installs directly from Chrome or Safari as a standalone Progressive Web App via https://app.lextutor.online/?install=1 (no Play Store or App Store needed).
+- **Public Guide & Course Frequency Pages:** https://lextutor.online/bar-finals-app plus dedicated per-course pages at /courses/civil-litigation, /courses/criminal-litigation, /courses/corporate-law-practice, /courses/property-law-practice, and /courses/professional-ethics.
 - **No External API Keys:** Students never have to obtain, paste, or separately pay for Google AI Studio, OpenAI, or Anthropic API keys.
 - **Free Tier (Google Sign-In):**
   - 3 full Lexa written or drafting reviews

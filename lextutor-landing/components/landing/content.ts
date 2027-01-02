@@ -7,6 +7,7 @@ export const TERMS_HREF = "https://app.lextutor.online/terms";
 export const FOUNDER_EMAIL = "paul@lextutor.online";
 
 export const HOME_HREF = "/";
+export const BAR_FINALS_APP_HREF = "/bar-finals-app";
 export const WORKSPACES_HREF = "/workspaces";
 export const ENGINE_HREF = "/engine";
 export const LIBRARY_HREF = "/library";
@@ -20,6 +21,7 @@ export const navItems = [
 ] as const;
 
 export const footerItems = [
+  { href: BAR_FINALS_APP_HREF, label: "Bar Finals App" },
   { href: "/#workspaces", label: "Workspaces" },
   { href: "/#courses", label: "Courses" },
   { href: ENGINE_HREF, label: "Engine" },
@@ -473,7 +475,7 @@ export const faqItems = [
   },
   {
     q: "What is included for free, and what is the Founding Cohort price?",
-    a: "Every new Google account starts free with 3 full Lexa reviews (across Paper Practice and Draft Lab), 5 Ask Lexa questions, and 1 complete guided Topic Tutor lesson (up to 30 turns), alongside ongoing access to past questions, Topic Drilldown frequency analytics, Process Guides, and Draft Lab’s deterministic structural checks. Full 30-day access across all five courses is available at the Founding Cohort price of ₦7,500 via a single Paystack payment, including up to 50 Lexa reviews per day, 90 Topic Tutor turns per day, and 25 Ask Lexa questions per day, with no separate AI API key required.",
+    a: "LexTutor is open immediately with Google sign-in: there is no waitlist and no request-access gate. Every new Google account starts free with 3 full Lexa reviews (across Paper Practice and Draft Lab), 5 Ask Lexa questions, and 1 complete guided Topic Tutor lesson (up to 30 turns), alongside ongoing access to past questions, Topic Drilldown frequency analytics, Process Guides, and Draft Lab’s deterministic structural checks. Full 30-day access across all five courses is available at the Founding Cohort price of ₦7,500 via a single Paystack payment, including up to 50 Lexa reviews per day, 90 Topic Tutor turns per day, and 25 Ask Lexa questions per day, with no separate AI API key required.",
     defaultOpen: false,
   },
   {
@@ -546,7 +548,7 @@ export const structuredData = {
           price: "0",
           priceCurrency: "NGN",
           description:
-            "Free on Google sign-in with no API key required: 3 full Lexa reviews, 5 Ask Lexa questions, and 1 complete guided Topic Tutor lesson (up to 30 turns), plus ongoing access to past questions, Topic Drilldown frequency analytics, Process Guides, and Draft Lab structural assessment.",
+            "Open immediate Google sign-in with no waitlist, no request-access gate, and no API key required: 3 full Lexa reviews, 5 Ask Lexa questions, and 1 complete guided Topic Tutor lesson (up to 30 turns), plus ongoing access to past questions, Topic Drilldown frequency analytics, Process Guides, and Draft Lab structural assessment.",
         },
         {
           "@type": "Offer",
