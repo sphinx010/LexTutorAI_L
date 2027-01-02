@@ -29,8 +29,8 @@ export const footerItems = [
 
 export const detailItems = [
   { href: ENGINE_HREF, title: "How Lexa checks an answer", line: "Fixed rules, then typed decisions, then the note on your own words." },
-  { href: LIBRARY_HREF, title: "The statutes, rules and cases it reads", line: "79 Nigerian enactments, and 415 cases read in the judgment or law report." },
-  { href: QUESTIONS_HREF, title: "Questions and answers", line: "Legal grounding, coverage and installation." },
+  { href: LIBRARY_HREF, title: "The statutes, rules and cases it reads", line: "95 Nigerian enactments, and 416 cases read in the judgment or law report." },
+  { href: QUESTIONS_HREF, title: "Questions and answers", line: "Legal grounding, tutoring, coverage, pricing and installation." },
 ] as const;
 
 export const heroCopy = {
@@ -365,6 +365,7 @@ export const indexedStatutes = [
   "Court of Appeal Rules 2021",
   "Supreme Court Rules 2024",
   "Fundamental Rights (Enforcement Procedure) Rules 2009",
+  "Electoral Act 2026",
   "Administration of Criminal Justice Act 2015",
   "Administration of Criminal Justice Law of Lagos State 2021",
   "Criminal Code Act",
@@ -375,18 +376,20 @@ export const indexedStatutes = [
   "Investments and Securities Act 2025",
   "Banks and Other Financial Institutions Act 2020",
   "Federal Competition and Consumer Protection Act 2019",
+  "Nigerian Insurance Industry Reform Act 2025",
   "Arbitration and Mediation Act 2023",
   "Money Laundering (Prevention and Prohibition) Act 2022",
   "Nigeria Data Protection Act 2023",
+  "Nigeria Tax Act 2025",
   "Land Use Act",
   "Lagos State Tenancy Law 2011",
   "Land Registration Law of Lagos State 2015",
   "Mortgage and Property Law of Lagos State 2010",
   "Property and Conveyancing Law 1959",
   "Wills Law of Lagos State",
-  "Stamp Duties Act",
   "Legal Practitioners Act",
   "Rules of Professional Conduct for Legal Practitioners 2023",
+  "Legal Practitioners Remuneration Order 2023",
 ] as const;
 
 export const casesRowA = [
@@ -415,37 +418,62 @@ export const casesRowB = [
 export const faqItems = [
   {
     q: "How does LexTutor anchor every review to Nigerian law?",
-    a: "Every evaluation is constrained to LexTutor’s indexed library of 79 Nigerian statutes, Rules of Court, and practice regulations alongside 415 judicial authorities read directly in the full judgment or Nigerian law report. Statutory construction, including non-obstante overrides, subordinate “subject to” qualifiers, domesticated versus ratified international conventions, and jurisdiction-specific procedure across Lagos, Abuja, and the Federal High Court, is checked before any note is written.",
+    a: "Every evaluation is constrained to LexTutor’s indexed library of 95 Nigerian statutory instruments (89 current statutes, Rules of Court, and regulations, plus 6 superseded enactments kept specifically to catch outdated-law mistakes) alongside a 523-case Case Layer in which 416 judicial authorities were read directly in the full judgment or Nigerian law report. Statutory construction, including non-obstante overrides, subordinate “subject to” qualifiers, domesticated versus ratified international conventions, and jurisdiction-specific procedure across Lagos, Abuja, and the Federal High Court, is checked before any note is written.",
     defaultOpen: true,
   },
   {
-    q: "Is Lexa a person?",
-    a: "No. Lexa is LexTutor’s AI. She checks your work against Nigerian statutes, rules and cases.",
+    q: "Does LexTutor teach the Nigerian Law School syllabus, or does it only grade written answers?",
+    a: "LexTutor does both in one connected loop. Through Study this with Lexa and Ask Lexa, Lexa teaches all 76 weekly topics and 627 subtopics across the five Bar Part II courses and answers open follow-up questions grounded strictly in Nigerian law. You can choose from four teaching styles (Senior counsel, First principles, Side by side with comparison tables, and Exam sharp) and four depths (Auto, Brief, Balanced, and Detailed), then move straight from any lesson into past questions or Draft Lab. When a written review flags a missed point, Lexa opens a targeted lesson on that exact rule.",
     defaultOpen: false,
   },
   {
-    q: "How does LexTutor differ from general AI chatbots for Nigerian Law School preparation?",
-    a: "Unlike general-purpose AI chatbots that generate prose from open-web probability and frequently blur Lagos CPR 2019 with FCT Abuja rules, LexTutor runs deterministic checks against 79 indexed Nigerian statutes and Rules of Court alongside 415 report-verified judicial authorities before drafting a single note.",
+    q: "Does LexTutor track which topics and questions come up most often in Bar Finals?",
+    a: "Yes. Topic Drilldown maps all 76 weekly syllabus topics, 627 subtopics, and 657 Exam Targets across 99 past Bar Finals papers from 2009 to 2026. Every topic separates compulsory question appearances above the baseline from optional appearances below it, and subtopics are ranked by how often examiners ask them (for example, Commencement of Actions in 19 of 20 Civil papers, Drafting Charges in 16 of 16 Criminal papers, and Sale of Land and Leases in 22 of 22 Property papers).",
+    defaultOpen: false,
+  },
+  {
+    q: "How does LexTutor train legal drafting for Bar Finals?",
+    a: "LexTutor pairs 87 interactive Process Guides (45 Civil, 10 Criminal, 11 Property, 11 Corporate, and 10 Ethics) with 576 graded Draft Lab exercises. The Process Guides teach 617 document parts, 469 common drafting mistakes, 126 worked drafted-versus-corrected examples, and decision tests using verified full-document samples. In Draft Lab, students assemble processes in sequence or correct 14 pre-loaded redraft questions, audited against 368 deterministic drafting rules (plus the Criminal Charge Engine) and reviewed clause by clause in Spotlight mode with suggested wording.",
+    defaultOpen: false,
+  },
+  {
+    q: "How does LexTutor differ from study-library apps, MCQ banks, and general AI chatbots?",
+    a: "Digital note bundles, MCQ drills, and retrieval Q&A chatbots help you read materials, but Bar Part II grades written execution and formal drafting under strict procedural rules. General-purpose chatbots rely on open-web probability, blur Lagos CPR 2019 with FCT CPR 2025, and fabricate Nigerian authorities. LexTutor combines high-frequency syllabus intelligence, grounded personalized teaching, 87 drafting guides, and deterministic plus examiner-calibrated marking of your actual written answers and full court processes against current Nigerian law.",
     defaultOpen: false,
   },
   {
     q: "How does LexTutor prevent fabricated Nigerian cases and outdated statutes?",
-    a: "Every evaluation is constrained to LexTutor’s indexed statutory corpus, including CAMA 2020, ISA 2025, FCT CPR 2025, Lagos CPR 2019, Evidence Act 2011 (as amended 2023), RPC 2023, and Supreme Court Rules 2024, and to a verified Case Layer read directly in the full judgment or Nigerian law report. Where a required authority or procedural step is absent, Lexa flags the omission rather than inventing citations.",
+    a: "Every lesson, answer review, and draft audit is bound to LexTutor’s verbatim statutory library, including Electoral Act 2026, Nigeria Tax Act 2025, Nigerian Insurance Industry Reform Act 2025, Investments and Securities Act 2025, FCT CPR 2025, Supreme Court Rules 2024, Evidence Act 2011 (as amended 2023), RPC 2023, CAMA 2020, and Lagos CPR 2019, plus six superseded enactments (such as the repealed Stamp Duties Act and FCT CPR 2018) tracked expressly to flag outdated citations. Verified Case Layer entries include in-app Case Pages with exact ratio holdings, scope limits (not authority for), and law-changed warnings.",
+    defaultOpen: false,
+  },
+  {
+    q: "Is Lexa a person?",
+    a: "No. Lexa is LexTutor’s AI tutor and examiner. She teaches every syllabus topic in your chosen style, answers follow-up questions, and checks your written answers and legal drafts against verified Nigerian statutes, Rules of Court, and cases.",
+    defaultOpen: false,
+  },
+  {
+    q: "Which courses, past papers, and audio tools are included?",
+    a: "All five mandatory Nigerian Law School Bar Part II courses: Civil Litigation (2010 to 2026), Criminal Litigation (2013 to 2026), Corporate Law Practice (2009 to 2026), Property Law Practice (2009 to 2026), and Professional Ethics and Skills (2010 to 2026). That covers 99 past papers, 573 questions, 2,972 question parts, 76 weekly topics, 627 subtopics, 657 Exam Targets, 87 Process Guides, 576 Draft Lab exercises, 560 studio-mastered scenario read-alouds, and built-in voice input.",
+    defaultOpen: false,
+  },
+  {
+    q: "Does LexTutor work on iPhone, iPad, Android, and desktop, and do I need my own AI API key?",
+    a: "LexTutor runs with full feature parity across iPhone (iOS), iPad, Android, Windows, and macOS straight from Safari or Chrome as an installable Progressive Web App. Every feature, including Lexa’s topic tutoring, Ask Lexa, written answer reviews, Draft Lab, and voice input, works natively on every device without needing to obtain, paste, or separately pay for a Claude, Gemini, or OpenAI API key.",
     defaultOpen: false,
   },
   {
     q: "How do I install LexTutor on Android, iPhone, or desktop?",
-    a: "Tap Install the app to open app.lextutor.online/?install=1. On Android Chrome and desktop browsers it installs in one tap; on an iPhone, open the menu beside the address in Safari, tap Share, scroll down to Add to Home Screen, then tap Add. No app store is needed: open the installed icon and sign in with Google.",
+    a: "Tap Install the app to open app.lextutor.online/?install=1. On Android Chrome and desktop browsers it installs in one tap; on an iPhone, open the menu beside the address in Safari, tap Share, scroll down to Add to Home Screen, leave Open as Web App on, then tap Add. No app store is needed: open the installed icon and sign in with Google.",
     defaultOpen: false,
   },
   {
-    q: "Which courses and exam years are included?",
-    a: "All five Nigerian Law School courses: Civil Litigation (2010–2026), Criminal Litigation (2013–2026), Corporate Law Practice (2009–2026), Property Law Practice (2009–2026), and Professional Ethics and Skills (2010–2026): 573 past questions in 2,972 parts across 99 papers, with 560 studio-mastered scenario read-alouds.",
+    q: "What is included for free, and what is the Founding Cohort price?",
+    a: "Every new Google account starts free with 3 full Lexa reviews (across Paper Practice and Draft Lab), 5 Ask Lexa questions, and 1 complete guided Topic Tutor lesson (up to 30 turns), alongside ongoing access to past questions, Topic Drilldown frequency analytics, Process Guides, and Draft Lab’s deterministic structural checks. Full 30-day access across all five courses is available at the Founding Cohort price of ₦7,500 via a single Paystack payment, including up to 50 Lexa reviews per day, 90 Topic Tutor turns per day, and 25 Ask Lexa questions per day, with no separate AI API key required.",
     defaultOpen: false,
   },
   {
-    q: "What is included for free when I sign in?",
-    a: "Every new Google account starts with three full reviews from Lexa free across past examination questions and Draft Lab processes before you decide to subscribe.",
+    q: "Is LexTutor affiliated with lextutor.ca?",
+    a: "No. LexTutor (lextutor.online) is operated by LexTutor Corp in Nigeria and built by Ayooluwa Paul Obembe, Esq. specifically for Nigerian Law School Bar Part II examinations and Nigerian legal practice. It is completely distinct from Tom Cobb’s Canadian vocabulary and linguistics website at lextutor.ca.",
     defaultOpen: false,
   },
 ] as const;
@@ -465,33 +493,76 @@ export const structuredData = {
         jobTitle: "Founder & Legal Engineer",
       },
       email: "paul@lextutor.online",
+      sameAs: [
+        "https://www.linkedin.com/company/lextutor/",
+        "https://www.instagram.com/lextutor.online",
+      ],
       areaServed: { "@type": "Country", name: "Nigeria" },
+      knowsAbout: [
+        "Nigerian Law School Bar Part II Examinations",
+        "Nigerian Civil Litigation",
+        "Nigerian Criminal Litigation",
+        "Nigerian Corporate Law Practice",
+        "Nigerian Property Law Practice",
+        "Nigerian Professional Ethics and Skills",
+        "Nigerian Legal Drafting",
+        "High Court of Lagos State Civil Procedure Rules 2019",
+        "High Court of the FCT Civil Procedure Rules 2025",
+        "Companies and Allied Matters Act 2020",
+        "Administration of Criminal Justice Act 2015",
+        "Evidence Act 2011 as amended 2023",
+        "Nigeria Tax Act 2025",
+        "Electoral Act 2026",
+      ],
       description:
-        "Written theory and legal drafting evaluation system proven across the Nigerian Law School Bar Part II regimen. Constrained to indexed Nigerian Rules of Court, federal and state statutes, statutory construction canons (non-obstante clauses, subordinate clauses, incorporated conventions), and 415 report-verified judicial authorities. Distinct from Canadian vocabulary tool lextutor.ca.",
+        "Examination-intelligence, personalized syllabus tutoring, written theory evaluation, and legal drafting platform built for the Nigerian Law School Bar Part II curriculum. Constrained to 95 indexed Nigerian statutory instruments (89 current plus 6 superseded repeal guards), statutory construction canons, and a 523-case Case Layer (416 read in the full judgment or Nigerian law report). Distinct from Canadian vocabulary tool lextutor.ca.",
     },
     {
       "@type": "SoftwareApplication",
       "@id": "https://lextutor.online/#app",
       name: "LexTutor",
       applicationCategory: "EducationalApplication",
-      operatingSystem: "Android, iOS, Windows, macOS (installs directly from the browser as a Progressive Web App)",
+      operatingSystem: "iOS (iPhone and iPad), Android, Windows, macOS (installs directly from Safari or Chrome as a Progressive Web App)",
       url: "https://app.lextutor.online/",
       installUrl: "https://app.lextutor.online/?install=1",
       inLanguage: "en-NG",
       publisher: { "@id": "https://lextutor.online/#organization" },
-      description:
-        "Train the judgment the exam demands across all five Nigerian Law School courses: 2,972 past question parts from 573 questions across 99 papers (2009 to 2026), 560 studio-mastered scenario read-alouds, 576 Draft Lab legal drafting exercises, and line-by-line Lexa Points anchored to 79 primary Nigerian statutes and 415 report-verified cases.",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "NGN",
-        description: "Three full reviews from Lexa, free on sign-in.",
+      audience: {
+        "@type": "EducationalAudience",
+        educationalRole: "student",
+        audienceType: "Nigerian Law School Bar Part II candidates and legal trainees",
       },
+      description:
+        "Complete Bar Part II examination-intelligence, syllabus tutoring, written evaluation, and legal drafting platform across all five Nigerian Law School courses: 2,972 past question parts across 99 papers (2009 to 2026), 76 weekly topics, 627 ranked subtopics, 657 Exam Targets, personalized AI tutoring (Study this with Lexa and Ask Lexa in 4 styles and 4 depths), 87 interactive Process Guides (617 parts, 469 mistakes, 126 worked redlines), 576 Draft Lab exercises with 368 deterministic rules and the Criminal Charge Engine, 560 studio-mastered scenario read-alouds, voice input, 95 indexed Nigerian statutory instruments, and 416 cases read in the full judgment or law report. Full cross-platform parity on iPhone, Android, and desktop with no external AI API key required.",
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Free Starter Access",
+          price: "0",
+          priceCurrency: "NGN",
+          description:
+            "Free on Google sign-in with no API key required: 3 full Lexa reviews, 5 Ask Lexa questions, and 1 complete guided Topic Tutor lesson (up to 30 turns), plus ongoing access to past questions, Topic Drilldown frequency analytics, Process Guides, and Draft Lab structural assessment.",
+        },
+        {
+          "@type": "Offer",
+          name: "Founding Cohort Pass (30 Days)",
+          price: "7500",
+          priceCurrency: "NGN",
+          description:
+            "Founding Cohort price: ₦7,500 single payment for 30 days of full access across all five Nigerian Law School Bar Part II courses, including up to 50 Lexa written and drafting reviews per day, 90 Topic Tutor turns per day, and 25 Ask Lexa questions per day, with no external AI API key required.",
+        },
+      ],
       featureList: [
-        "Answer: Paper Practice across 99 past papers (2009 to 2026) with Question Close readiness analysis",
-        "Trace: Topic Drilldown mapping compulsory and optional examination appearances across every sitting",
-        "Build: Draft Lab checking formal Nigerian court processes, deeds, and resolutions component by component with Spotlight review",
-        "Review: Lexa Points facing-page clause-level notes tied verbatim to Nigerian statutes and Case Layer holdings",
+        "Topic Drilldown & High-Yield Analytics: 76 weekly topics, 627 ranked subtopics (Asked Most), and 657 Exam Targets separating compulsory and optional appearances across 99 papers (2009 to 2026)",
+        "Study this with Lexa & Ask Lexa: syllabus-wide guided AI tutoring and grounded legal Q&A across all 76 topics in 4 teaching styles (Senior counsel, First principles, Side by side with tables, Exam sharp) and 4 depth levels",
+        "Paper Practice & Question Close: 2,972 past-paper question parts with line-by-line examiner point scoring, 5-level readiness ladder, fatal omission detection, and review-to-lesson handoff",
+        "87 Interactive Process Guides: 617 document parts, 469 common drafting mistakes, 126 worked drafted-versus-corrected examples, decision tests, and verified full-document samples across all five courses",
+        "Draft Lab & Spotlight Audit: 576 graded legal drafting exercises (including 14 editable redraft tasks) audited by 368 deterministic drafting rules with clause-level gold-rule highlighting and suggested wording",
+        "Criminal Charge Engine: deterministic checking of charge forms, counts, venue rules, and statutory compliance under ACJA 2015, ACJL Lagos 2021, Criminal Code, and Penal Code",
+        "Lexa Points & Authority Memory: tracks statutes, rules, and cases a student repeatedly omits and links directly to unattempted past questions testing those authorities",
+        "Verified Nigerian Primary Law & Case Pages: 95 indexed enactments (89 current including Nigeria Tax Act 2025, Electoral Act 2026, ISA 2025, NIIRA 2025, FCT CPR 2025, Supreme Court Rules 2024, plus 6 repealed-law guards) and a 523-case Case Layer (416 judgment-read or report-verified) with overruled-law alerts",
+        "Audio & Voice Input: 560 studio-mastered scenario read-alouds synced to question facts plus built-in voice dictation across mobile and desktop",
+        "Full Cross-Platform Parity Without API Keys: identical app, AI tutor, and grading on iPhone, iPad, Android, Windows, and macOS via direct PWA install with no external Claude or Gemini API key required",
       ],
     },
     {
@@ -505,7 +576,7 @@ export const structuredData = {
           name: "Civil Litigation",
           provider: { "@id": "https://lextutor.online/#organization" },
           description:
-            "20 papers, 120 questions, 635 parts (2010 to 2026), 173 Draft Lab tasks. Lagos CPR 2019, FCT CPR 2025, FHC CPR 2019, Court of Appeal Rules 2021, Evidence Act 2011.",
+            "20 papers, 120 questions, 635 parts (2010 to 2026), 15 weekly topics, 124 subtopics, 149 Exam Targets, 45 Process Guides, 173 Draft Lab tasks (100 deterministic rules). Lagos CPR 2019, FCT CPR 2025, FHC CPR 2019, Court of Appeal Rules 2021, Supreme Court Rules 2024, Electoral Act 2026, Evidence Act 2011.",
         },
         {
           "@type": "Course",
@@ -513,7 +584,7 @@ export const structuredData = {
           name: "Criminal Litigation",
           provider: { "@id": "https://lextutor.online/#organization" },
           description:
-            "16 papers, 96 questions, 522 parts (2013 to 2026), 42 Draft Lab tasks. ACJA 2015, ACJL Lagos 2021, Criminal Code Act, Penal Code Act 1960, Police Act 2020.",
+            "16 papers, 96 questions, 522 parts (2013 to 2026), 16 weekly topics, 129 subtopics, 100 Exam Targets, 10 Process Guides, 42 Draft Lab tasks (73 deterministic rules and the Criminal Charge Engine). ACJA 2015, ACJL Lagos 2021, Criminal Code Act, Penal Code Act 1960, Police Act 2020.",
         },
         {
           "@type": "Course",
@@ -521,7 +592,7 @@ export const structuredData = {
           name: "Corporate Law Practice",
           provider: { "@id": "https://lextutor.online/#organization" },
           description:
-            "20 papers, 119 questions, 587 parts (2009 to 2026), 93 Draft Lab tasks. CAMA 2020, Companies Regulations 2021, ISA 2025, BOFIA 2020, FCCPA 2019, AMA 2023.",
+            "20 papers, 119 questions, 587 parts (2009 to 2026), 16 weekly topics, 143 subtopics, 158 Exam Targets, 11 Process Guides, 93 Draft Lab tasks (79 deterministic rules). CAMA 2020, Companies Regulations 2021, ISA 2025, BOFIA 2020, FCCPA 2019, NIIRA 2025, AMA 2023, Nigeria Tax Act 2025.",
         },
         {
           "@type": "Course",
@@ -529,7 +600,7 @@ export const structuredData = {
           name: "Property Law Practice",
           provider: { "@id": "https://lextutor.online/#organization" },
           description:
-            "22 papers, 132 questions, 660 parts (2009 to 2026), 155 Draft Lab tasks. Land Use Act, Lagos State Tenancy Law 2011, Land Registration Law of Lagos State 2015, PCL 1959.",
+            "22 papers, 132 questions, 660 parts (2009 to 2026), 13 weekly topics, 120 subtopics, 147 Exam Targets, 11 Process Guides, 155 Draft Lab tasks (80 deterministic rules). Land Use Act, Lagos State Tenancy Law 2011, Land Registration Law of Lagos State 2015, MPL 2010, PCL 1959, Nigeria Tax Act 2025.",
         },
         {
           "@type": "Course",
@@ -537,7 +608,7 @@ export const structuredData = {
           name: "Professional Ethics and Skills",
           provider: { "@id": "https://lextutor.online/#organization" },
           description:
-            "21 papers, 106 questions, 568 parts (2010 to 2026), 113 Draft Lab tasks. Legal Practitioners Act, Rules of Professional Conduct 2023, Legal Practitioners Remuneration Order 2023.",
+            "21 papers, 106 questions, 568 parts (2010 to 2026), 16 weekly topics, 111 subtopics, 103 Exam Targets, 10 Process Guides, 113 Draft Lab tasks (36 deterministic rules). Legal Practitioners Act, Rules of Professional Conduct 2023, Legal Practitioners Remuneration Order 2023.",
         },
       ],
     },

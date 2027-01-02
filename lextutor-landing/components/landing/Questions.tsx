@@ -9,7 +9,7 @@ export default function Questions() {
           <h1 id="lx-questions-title" className="lx-h2">
             Questions
           </h1>
-          <p className="lx-questions-sub">Direct answers on legal grounding, coverage, and installation.</p>
+          <p className="lx-questions-sub">Direct answers on legal grounding, tutoring, drafting, pricing, and installation.</p>
         </div>
         <div className="lx-split-main lx-faq-list">
           {faqItems.map((item) => (

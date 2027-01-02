@@ -6,9 +6,9 @@ import { questionsData } from "@/components/landing/content";
 
 export const metadata: Metadata = {
   title: "Questions and answers | LexTutor",
-  description: "How LexTutor anchors a review to Nigerian law, which courses and years it covers, what is free, and how to install it on Android, iPhone or desktop.",
+  description: "How LexTutor teaches all 76 syllabus topics, grades written answers and 576 Draft Lab exercises against 95 Nigerian enactments and 416 verified cases, Founding Cohort pricing (₦7,500), and installation on iPhone, Android, or desktop.",
   alternates: { canonical: "/questions" },
-  ...sharePage("Questions and answers | LexTutor", "How LexTutor anchors a review to Nigerian law, which courses and years it covers, what is free, and how to install it on Android, iPhone or desktop.", "/questions"),
+  ...sharePage("Questions and answers | LexTutor", "How LexTutor teaches all 76 syllabus topics, grades written answers and 576 Draft Lab exercises against 95 Nigerian enactments and 416 verified cases, Founding Cohort pricing (₦7,500), and installation on iPhone, Android, or desktop.", "/questions"),
 };
 
 export default function Page() {

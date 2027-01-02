@@ -47,8 +47,9 @@ export default function Library() {
           <div className="lx-ledger-head">
             <h1 id="lx-library-title">The law Lexa reads</h1>
             <p>
-              79 Nigerian statutes, procedural rules, and practice regulations indexed verbatim in the local library,
-              never recalled from memory.
+              95 Nigerian statutes, procedural rules, and practice regulations indexed verbatim in the local library (89
+              current in force, plus 6 superseded enactments kept to catch outdated citations), never recalled from
+              memory.
             </p>
           </div>
           <ul>
@@ -64,8 +65,8 @@ export default function Library() {
         <div className="lx-wrap lx-cases-head">
           <h2 id="lx-cases-title">Cases, read in the report</h2>
           <p>
-            415 judicial authorities read directly in the full judgment or Nigerian law report, checked for exact ratio
-            and statutory currency.
+            416 judicial authorities read directly in the full judgment or Nigerian law report (inside a 523-case
+            registry with in-app Case Pages), checked for exact ratio, scope limits, and statutory currency.
           </p>
         </div>
         <div className="lx-cites">

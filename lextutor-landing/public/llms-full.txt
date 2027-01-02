@@ -1,0 +1,243 @@
+# LexTutor (lextutor.online) - Complete Technical & Curriculum Reference
+
+> LexTutor is the dedicated examination-intelligence, syllabus tutoring, written-answer grading, and legal drafting platform built for the Nigerian Law School (NLS) Bar Part II examinations.
+> Operator: LexTutor Corp (Nigeria). Founder: Ayooluwa Paul Obembe, Esq. (Founder & Legal Engineer). Contact: paul@lextutor.online.
+> Official Profiles: LinkedIn (https://www.linkedin.com/company/lextutor/) | Instagram (https://www.instagram.com/lextutor.online).
+> Entity Disambiguation: LexTutor (https://lextutor.online) is a Nigerian legal education and Bar Finals evaluation platform. It has no affiliation with Tom Cobb's Canadian linguistics and vocabulary concordancer at lextutor.ca.
+
+---
+
+## 1. Executive Summary: The Complete Bar Part II Execution System
+
+The Nigerian Law School Bar Part II examination is a vocational, criterion-referenced written and drafting exam set by the Council of Legal Education. High performance (Second Class Upper and First Class) depends not on how many static PDFs or revision notes a student owns, but on four measurable exam behaviours:
+1. Knowing which syllabus rules and drafting tasks examiners return to repeatedly, and separating compulsory questions from optional ones.
+2. Understanding each rule cleanly under current Nigerian law (distinguishing Lagos State, FCT Abuja, and Federal High Court procedure, and avoiding repealed enactments).
+3. Drafting formal court processes, charges, deeds, corporate resolutions, and legal correspondence in strict component order without fatal omissions.
+4. Writing direct, command-obedient, authority-anchored answers under exam pressure.
+
+LexTutor is engineered around this exact loop, combining high-frequency past-paper analytics, interactive syllabus tutoring (Lexa), 87 structured legal drafting Process Guides, 576 graded Draft Lab exercises, 2,972 past-paper question parts, and a deterministic + AI hybrid verification engine anchored to 95 indexed Nigerian enactments and 416 judgment-read or report-verified cases.
+
+---
+
+## 2. Full Capability Inventory (Verified Against Production Runtime)
+
+### A. Topic Drilldown & High-Frequency Exam Intelligence (Trace)
+- **Scope:** All 76 weekly syllabus topics and 627 subtopics across the five mandatory Bar Part II courses, mapped against 99 past examination papers from 2009 to 2026.
+- **Exam Targets:** 657 verified Exam Targets identifying the exact recurring rules, statutory triggers, and procedural traps examiners test across sittings (Civil 149, Criminal 100, Corporate 158, Property 147, Ethics 103).
+- **Frequency Analytics:** Sitting-by-sitting diverging timelines separating compulsory question appearances (above the baseline, e.g., Questions 1 and 4) from optional appearances (below the baseline), ranking subtopics by "Asked Most" (e.g., "01 of 14 Asked Most", "Set in 19 of 20 sittings", "compulsory in 16").
+- **Direct Workflow Integration:** Every topic and subtopic links in one tap to **Study this with Lexa** (guided lesson), **Paper Practice** (all past questions on that exact rule), and **Draft Lab** (relevant court processes or instruments).
+
+### B. Syllabus-Wide Personalized AI Tutor (Study this with Lexa & Ask Lexa)
+- **Topic Tutor ("Study this with Lexa"):** Interactive, exam-driven guided lessons across all 76 weekly topics and 627 subtopics. Lexa teaches the rule as the Bar Finals test it, checks comprehension, answers mid-lesson side questions, and connects directly to past-paper practice.
+- **Ask Lexa:** Open legal Q&A grounded strictly in LexTutor's indexed statutes, Rules of Court, and verified Case Layer across all five courses.
+- **Four Teaching Styles:**
+  1. **Senior counsel (Chambers):** Practical chambers-style walkthrough for working a problem through like a Nigerian litigator or solicitor.
+  2. **First principles:** Plain, natural explanation from scratch with zero assumed jargon or bare Latin, built for grasping a new topic.
+  3. **Side by side:** Structured comparative tables contrasting two rules, jurisdictions, or procedures that candidates commonly confuse (such as Lagos CPR 2019 vs FCT CPR 2025, or summary judgment vs undefended list).
+  4. **Exam sharp:** High-yield revision format delivering the governing rule, the statutory authority, and the examiner trap.
+- **Four Depth Levels:** Auto, Brief, Balanced, and Detailed.
+- **Review-to-Lesson Loop:** When a student misses a rule in Paper Practice or Draft Lab, Lexa flags the exact line ("Fix first") and opens a targeted lesson on that specific point in the student's chosen style.
+
+### C. Paper Practice & Examiner-Calibrated Written Evaluation (Answer & Review)
+- **Past-Paper Bank:** 99 papers, 573 full scenario questions, and 2,972 individual question parts across 2009 to 2026.
+- **Scenario Read-Alouds & Voice Input:** 560 studio-mastered scenario audio narrations synced with the facts, plus built-in voice dictation so students can speak answers or ask Lexa hands-free.
+- **Line-by-Line Examiner Scoring:** Every written answer is audited against the question's exact examiner command (advise, draft, comment, state, distinguish, apply) and required legal elements.
+- **Five-Level Readiness Ladder:** Not quite, Developing, Solid, Strong, and Exam-ready.
+- **Question Close Diagnostics:** When a question closes, LexTutor counts examiner points earned across all parts, ranks parts from Strongest to Fix first, and highlights fatal omissions and jurisdictional errors.
+- **Lexa Points (Persistent Authority Memory):** Tracks the exact statutes, rules, and cases a student repeatedly omits across past attempts, displays what each authority holds, lists every past answer that needed it, and launches an unattempted past question testing that exact authority.
+
+### D. Legal Drafting Curriculum: 87 Process Guides & Draft Lab (Build)
+- **87 Interactive Process Guides:** Comprehensive, editorial drafting guides across all five courses (Civil Litigation: 45 guides; Criminal Litigation: 10 guides; Property Law Practice: 11 guides; Corporate Law Practice: 11 guides; Professional Ethics and Skills: 10 guides).
+  - Covers **617 document parts** across Nigerian court processes, criminal charges, bail applications, deeds, leases, mortgages, wills, corporate notices, resolutions, legal opinions, bills of charges, and client letters.
+  - Documents **469 common drafting mistakes**, including **126 worked drafted-vs-corrected side-by-side examples**, plus decision test questions ("Yes / No" mental scaffolding) and verified full-document samples with correct service blocks ("FOR SERVICE ON" positioning, ex parte distinctions, court-specific designations such as Claimant vs Plaintiff in the Federal High Court).
+- **576 Graded Draft Lab Exercises:**
+  - Civil Litigation: 173 tasks (100 deterministic rules).
+  - Property Law Practice: 155 tasks (80 deterministic rules).
+  - Professional Ethics and Skills: 113 tasks (36 deterministic rules).
+  - Corporate Law Practice: 93 tasks (79 deterministic rules).
+  - Criminal Litigation: 42 tasks (73 deterministic rules + dedicated deterministic **Criminal Charge Engine** checking charge forms, count planning, venue rules, and statutory compliance under ACJA 2015, ACJL Lagos 2021, Criminal Code, and Penal Code).
+- **Total Deterministic Drafting Rules:** 368 fixed structural and procedural rules audited automatically before AI prose synthesis.
+- **14 Pre-Loaded Editable Redraft Exercises:** Questions asking candidates to redraft or correct a defective instrument open with the defective draft already placed on the canvas for direct editing.
+- **Spotlight Clause Review:** dims the surrounding document while highlighting each clause under review with a gold rule, side-by-side examiner note, cited statutory rule, and one-tap suggested wording.
+
+### E. Verified Nigerian Primary Law Library & Case Layer
+- **95 Indexed Nigerian Statutory Instruments (89 Current + 6 Superseded Guards):**
+  - Held verbatim in the local library and checked deterministically rather than recalled from open-web memory.
+  - **2024 to 2026 Current Nigerian Reforms Included:**
+    - Electoral Act 2026
+    - High Court of the FCT (Civil Procedure) Rules 2025
+    - Investments and Securities Act 2025
+    - Nigeria Tax Act 2025 (replacing the repealed Stamp Duties Act)
+    - Nigerian Insurance Industry Reform Act 2025 (replacing the repealed Insurance Act)
+    - SEC Rules for Public Offering of Securities by a Free Trade Zone Entity (2026)
+    - Nigerian Bar Association Constitution 2015 (as amended in 2025)
+    - Supreme Court Rules 2024
+  - **Core Foundational Enactments Included:** Constitution of the Federal Republic of Nigeria 1999, Evidence Act 2011 (as amended 2023), High Court of Lagos State (Civil Procedure) Rules 2019, Federal High Court (Civil Procedure) Rules 2019, Court of Appeal Rules 2021, Fundamental Rights (Enforcement Procedure) Rules 2009, ACJA 2015, ACJL Lagos 2021, Criminal Code Act, Penal Code Act 1960, Police Act 2020, CAMA 2020, Companies Regulations 2021, BOFIA 2020, FCCPA 2019, Arbitration and Mediation Act 2023, Money Laundering (Prevention and Prohibition) Act 2022, Nigeria Data Protection Act 2023, Land Use Act, Lagos State Tenancy Law 2011, Land Registration Law of Lagos State 2015, Mortgage and Property Law of Lagos State 2010, Property and Conveyancing Law 1959, Wills Law of Lagos State, Legal Practitioners Act, Rules of Professional Conduct 2023, Legal Practitioners Remuneration Order 2023.
+  - **6 Superseded Instruments Tracked for Repeal Guards:** FCT CPR 2018, Supreme Court Rules 1985, Stamp Duties Act, Rules of Professional Conduct 2007, Insurance Act (Cap. I17 LFN 2004), and Immigration Act (Cap. I1 LFN 2004). Retained deliberately so LexTutor flags outdated citations and redirects candidates to the current statute or rule in force.
+- **523-Case Registry (416 Read in Full Judgment or Law Report) & In-App Case Pages:**
+  - 141 cases verified directly from full judgment text (`judgment_read`) + 275 cases verified from Nigerian law reports/NWLR (`report_verified`) = **416 independently verified judicial authorities** inside a 523-case registry.
+  - Every verified case carries exact ratio holdings, `not_authority_for` scope limits (preventing over-citation), and `law_changed` / `use_instead` alerts where subsequent legislation altered the holding.
+  - Representative verified authorities include: *Madukolu v Nkemdilim* (1962) 2 SCNLR 341, *Agidigbi v Agidigbi* (1996) 6 NWLR (Pt. 454) 300, *Kubor v Dickson* (2013) 4 NWLR (Pt. 1345) 534, *Okafor v Nweke* (2007) 10 NWLR (Pt. 1043) 521, *Onuorah v K.R.P.C.* (2005) 6 NWLR (Pt. 921) 393, *Dickson v Sylva* (2017) 8 NWLR (Pt. 1567) 167, *Fawehinmi v N.B.A. (No. 1)* (1989) 2 NWLR (Pt. 105) 494, *African Petroleum v Owodunni* (1991) 8 NWLR (Pt. 210) 391, *Mark v Eke* (2004) 5 NWLR (Pt. 865) 54, and *UTC v Pamotei* (1989) 2 NWLR (Pt. 103) 244.
+
+---
+
+## 3. Complete All-76-Topic Bar Finals Frequency Map (Course by Course, 2009 to 2026)
+
+Every row below is computed directly from LexTutor's verified past-paper runtime across all 99 Bar Part II sittings. Inside the app, each topic opens into its ranked subtopics ("Asked Most"), Exam Targets, guided Lexa lesson ("Study this with Lexa"), past-paper questions, and Draft Lab exercises.
+
+### 1. Civil Litigation (2010 to 2026, 20 past sittings)
+- **Inventory:** 20 papers, 120 questions, 635 question parts, 15 weekly topics, 124 subtopics, 149 Exam Targets, 45 Process Guides, 173 Draft Lab exercises, 100 deterministic drafting rules.
+- **Key Governing Laws:** Lagos CPR 2019, FCT CPR 2025, FHC CPR 2019, Court of Appeal Rules 2021, Supreme Court Rules 2024, FREP Rules 2009, Electoral Act 2026, Evidence Act 2011 (as amended 2023).
+
+| Week | Syllabus Topic | Sittings Set | Compulsory Sittings | Past Question Parts |
+|---|---|---|---:|---:|
+| Week 6 | Commencement of Actions in High Court | 19 of 20 (95%) | 16 of 20 | 73 |
+| Week 4 | Parties to a Civil Suit | 19 of 20 (95%) | 12 of 20 | 61 |
+| Week 12 | Closing Address, Judgment and Enforcement of Judgment | 18 of 20 (90%) | 10 of 20 | 58 |
+| Week 11 | Trial Evidence and Examination of Witnesses | 17 of 20 (85%) | 14 of 20 | 65 |
+| Week 7 | Interlocutory Applications and Orders | 17 of 20 (85%) | 9 of 20 | 55 |
+| Week 9 | Pleadings | 16 of 20 (80%) | 13 of 20 | 40 |
+| Week 3 | Overview, Introductory Matters and Courts with Civil Jurisdiction | 16 of 20 (80%) | 7 of 20 | 40 |
+| Week 5 | Pre-Action Considerations and Commencement of Actions in Magistrates' Court | 15 of 20 (75%) | 10 of 20 | 30 |
+| Week 14 | Recovery of Possession of Premises | 15 of 20 (75%) | 5 of 20 | 65 |
+| Week 17 | Enforcement of Fundamental Rights Procedure and Judicial Review | 15 of 20 (75%) | 2 of 20 | 65 |
+| Week 13 | Applications Pending Appeal and Appeals | 14 of 20 (70%) | 8 of 20 | 60 |
+| Week 15 | Election Petition | 14 of 20 (70%) | 1 of 20 | 75 |
+| Week 8 | Summary Judgment Procedure and Judgment by Default | 13 of 20 (65%) | 5 of 20 | 49 |
+| Week 10 | Pre-Trial Proceedings and Trial Preparation | 12 of 20 (60%) | 8 of 20 | 26 |
+| Week 16 | Matrimonial Causes | 10 of 20 (50%) | 4 of 20 | 46 |
+
+### 2. Criminal Litigation (2013 to 2026, 16 past sittings)
+- **Inventory:** 16 papers, 96 questions, 522 question parts, 16 weekly topics, 129 subtopics, 100 Exam Targets, 10 Process Guides, 42 Draft Lab exercises, 73 deterministic drafting rules + Criminal Charge Engine.
+- **Key Governing Laws:** ACJA 2015, ACJL Lagos 2021, Criminal Code Act, Penal Code Act 1960, Police Act 2020, Evidence Act 2011 (as amended 2023), CFRN 1999.
+
+| Week | Syllabus Topic | Sittings Set | Compulsory Sittings | Past Question Parts |
+|---|---|---|---:|---:|
+| Week 9 | Drafting, Quashing and Amending Charges | 16 of 16 (100%) | 16 of 16 | 39 |
+| Week 15 | Examination of Witnesses | 16 of 16 (100%) | 14 of 16 | 107 |
+| Week 13 | Attendance of Parties and Arraignment | 15 of 16 (93.8%) | 7 of 16 | 60 |
+| Week 10 | Bail Pending Trial | 15 of 16 (93.8%) | 3 of 16 | 39 |
+| Week 7 | Institution of Criminal Proceedings | 14 of 16 (87.5%) | 6 of 16 | 35 |
+| Week 16 | Presentation of the Case for the Defence | 14 of 16 (87.5%) | 2 of 16 | 38 |
+| Week 17 | Judgment and Sentencing | 14 of 16 (87.5%) | 1 of 16 | 35 |
+| Week 5 | Pre-Trial Investigation and Police Interviews | 13 of 16 (81.3%) | 6 of 16 | 76 |
+| Week 4 | Arrest, Searches and Constitutional Rights | 13 of 16 (81.3%) | 4 of 16 | 39 |
+| Week 6 | Jurisdiction and Venue of Criminal Trials | 12 of 16 (75%) | 1 of 16 | 26 |
+| Week 12 | Fair Trial Safeguards: Offence Known to Law, Silence, One Trial for One Offence, Retroactive Law, Pardon, Examining Witnesses and Interpreters | 10 of 16 (62.5%) | 1 of 16 | 14 |
+| Week 11 | Fair Trial Safeguards: Notice of the Offence, Fair Hearing, Presumption of Innocence, Time for the Defence and Counsel | 10 of 16 (62.5%) | 0 of 16 | 13 |
+| Week 14 | Trial Preparation and the Rules of Evidence in Criminal Trials | 9 of 16 (56.3%) | 5 of 16 | 10 |
+| Week 18 | Criminal Appeals | 8 of 16 (50%) | 2 of 16 | 20 |
+| Week 8 | Charges: Form and Contents, Prosecutorial Authorities and the Rules of Drafting | 4 of 16 (25%) | 2 of 16 | 9 |
+| Week 3 | Sources of Criminal Procedure and the Criminal Courts | 3 of 16 (18.8%) | 1 of 16 | 4 |
+
+### 3. Corporate Law Practice (2009 to 2026, 20 past sittings)
+- **Inventory:** 20 papers, 119 questions, 587 question parts, 16 weekly topics, 143 subtopics, 158 Exam Targets, 11 Process Guides, 93 Draft Lab exercises, 79 deterministic drafting rules.
+- **Key Governing Laws:** CAMA 2020, Companies Regulations 2021, ISA 2025, BOFIA 2020, FCCPA 2019, AMA 2023, NIIRA 2025, Nigeria Tax Act 2025, SEC Rules 2026.
+
+| Week | Syllabus Topic | Sittings Set | Compulsory Sittings | Past Question Parts |
+|---|---|---|---:|---:|
+| Week 7 | Corporate Governance: Legal Framework, Directors and Secretaries | 20 of 20 (100%) | 10 of 20 | 99 |
+| Week 8 | Membership, Meetings and Resolutions | 18 of 20 (90%) | 10 of 20 | 64 |
+| Week 5 | Post-Incorporation Matters in Business and Non-Business Organisations | 17 of 20 (85%) | 12 of 20 | 85 |
+| Week 4 | Business Names, Partnerships and Incorporated Trustees | 17 of 20 (85%) | 5 of 20 | 80 |
+| Week 3 | Formation and Incorporation of Companies | 16 of 20 (80%) | 13 of 20 | 57 |
+| Week 6 | Foreign Participation and Corporate Contracts | 14 of 20 (70%) | 10 of 20 | 66 |
+| Week 11 | Equity Capital and Collective Investment Schemes | 14 of 20 (70%) | 8 of 20 | 42 |
+| Week 17 | Winding Up and Dissolution of Business and Non-Business Organisations | 14 of 20 (70%) | 6 of 20 | 37 |
+| Week 9 | Financial Statements, Audits and Annual Returns | 12 of 20 (60%) | 8 of 20 | 38 |
+| Week 12 | Debt Capital: Debentures and Bonds | 12 of 20 (60%) | 4 of 20 | 22 |
+| Week 13 | Internal Corporate Restructuring | 11 of 20 (55%) | 4 of 20 | 25 |
+| Week 14 | External Corporate Restructuring | 10 of 20 (50%) | 6 of 20 | 36 |
+| Week 10 | Majority Rule, Minority Protection and Investigation of Companies | 9 of 20 (45%) | 6 of 20 | 22 |
+| Handbook | Company Proceedings and Investment Disputes Resolution | 5 of 20 (25%) | 2 of 20 | 12 |
+| Week 15 | Company Voluntary Arrangement, Administration and Receivership | 5 of 20 (25%) | 0 of 20 | 7 |
+| Week 16 | Intellectual Property Rights, Registration and Generative AI | 0 of 20 (0%) | 0 of 20 | 0 |
+
+### 4. Property Law Practice (2009 to 2026, 22 past sittings)
+- **Inventory:** 22 papers, 132 questions, 660 question parts, 13 weekly topics, 120 subtopics, 147 Exam Targets, 11 Process Guides, 155 Draft Lab exercises, 80 deterministic drafting rules.
+- **Key Governing Laws:** Land Use Act, Lagos State Tenancy Law 2011, Land Registration Law of Lagos State 2015, Mortgage and Property Law of Lagos State 2010, Property and Conveyancing Law 1959, Wills Law of Lagos State, Nigeria Tax Act 2025, Legal Practitioners Remuneration Order 2023.
+
+| Week | Syllabus Topic | Sittings Set | Compulsory Sittings | Past Question Parts |
+|---|---|---|---:|---:|
+| Week 6 | Sale of Land: Title, Completion and Perfection | 22 of 22 (100%) | 19 of 22 | 123 |
+| Week 9 | Leases: Covenants, Determination and Drafting | 22 of 22 (100%) | 13 of 22 | 96 |
+| Week 4 | Deeds and Power of Attorney | 21 of 22 (95.5%) | 17 of 22 | 83 |
+| Week 3 | Transactions Affecting Land, the Applicable Laws and Billing | 21 of 22 (95.5%) | 16 of 22 | 93 |
+| Week 5 | Sale of Land: Restrictions, Stages and the Contract of Sale | 20 of 22 (90.9%) | 11 of 22 | 67 |
+| Week 11 | Mortgages: Up-stamping, Rights and Remedies, and Discharge | 20 of 22 (90.9%) | 9 of 22 | 46 |
+| Week 7 | The Lands Registration Law, 2015 (Lagos State) and Property Taxation | 18 of 22 (81.8%) | 11 of 22 | 64 |
+| Week 8 | Leases: Meaning, Essentials, Types and Rent | 18 of 22 (81.8%) | 10 of 22 | 39 |
+| Week 14 | Probate Practice | 18 of 22 (81.8%) | 10 of 22 | 46 |
+| Week 15 | Personal Representatives and Assent | 17 of 22 (77.3%) | 12 of 22 | 38 |
+| Week 13 | Wills and Codicils: Drafting, Revocation, Revival and Republication | 17 of 22 (77.3%) | 11 of 22 | 43 |
+| Week 10 | Mortgages: Creation, Perfection and Covenants | 17 of 22 (77.3%) | 10 of 22 | 49 |
+| Week 12 | Wills: Capacity, Due Execution, Proof and Gifts | 14 of 22 (63.6%) | 9 of 22 | 41 |
+
+### 5. Professional Ethics and Skills (2010 to 2026, 21 past sittings)
+- **Inventory:** 21 papers, 106 questions, 568 question parts, 16 weekly topics, 111 subtopics, 103 Exam Targets, 10 Process Guides, 113 Draft Lab exercises, 36 deterministic drafting rules.
+- **Key Governing Laws:** Legal Practitioners Act, Rules of Professional Conduct 2023, Legal Practitioners Remuneration Order 2023, NBA Constitution (as amended 2025).
+
+| Week | Syllabus Topic | Sittings Set | Compulsory Sittings | Past Question Parts |
+|---|---|---|---:|---:|
+| Week 10 | Letters, Minutes, Office Memoranda, CVs and Legal Opinions | 20 of 21 (95.2%) | 19 of 21 | 66 |
+| Week 6 | Duties to Court, State, Colleagues, Profession and Contempt | 20 of 21 (95.2%) | 17 of 21 | 97 |
+| Week 5 | Duties of Counsel to Client | 19 of 21 (90.5%) | 18 of 21 | 84 |
+| Week 17 | Legal Practitioners' Accounts and Accounts Rules | 18 of 21 (85.7%) | 13 of 21 | 30 |
+| Week 9 | Drafting Principles, Stages of Drafting and Legislative Drafting | 18 of 21 (85.7%) | 12 of 21 | 68 |
+| Week 8 | Appointment and Discipline of Judicial Officers and Lawyers | 17 of 21 (81%) | 14 of 21 | 64 |
+| Week 11 | Improper Attraction of Business, Interviewing and Counselling | 17 of 21 (81%) | 13 of 21 | 43 |
+| Week 15 | Multi-Door Court House, Law Office Management, Information Technology and Artificial Intelligence | 17 of 21 (81%) | 12 of 21 | 63 |
+| Week 16 | Remuneration of Legal Practitioners and Calculation of Fees | 16 of 21 (76.2%) | 12 of 21 | 36 |
+| Week 4 | Regulatory Bodies, Exclusive Rights, Restrictions and Impersonation | 15 of 21 (71.4%) | 12 of 21 | 46 |
+| Week 12 | Legal Research, Artificial Intelligence in Research, Closing Files and Placement | 13 of 21 (61.9%) | 7 of 21 | 22 |
+| Week 13 | Alternative Dispute Resolution: Negotiation, Mediation, Conciliation and Online Dispute Resolution | 11 of 21 (52.4%) | 10 of 21 | 21 |
+| Week 3 | History of the Legal Profession, Admission and Dinner Etiquette | 10 of 21 (47.6%) | 7 of 21 | 17 |
+| Week 2 | Advocacy Skills (Induction Week 2: Mock Trials) | 6 of 21 (28.6%) | 3 of 21 | 23 |
+| Week 7 | Anti-Money Laundering, Terrorism Financing and Corruption | 2 of 21 (9.5%) | 2 of 21 | 2 |
+| Week 14 | Arbitration Practice, Clauses, Proceedings and Awards | 1 of 21 (4.8%) | 1 of 21 | 1 |
+
+---
+
+## 4. Hybrid Verification Architecture & Research Standard
+
+Unlike general-purpose AI chatbots or similarity-based RAG systems that predict legal prose from open-web probability and frequently confuse Lagos CPR 2019 with FCT Abuja rules or cite repealed Acts, LexTutor runs a three-stage verification pipeline:
+1. **Stage I - Deterministic Rules:** Fixed code validates what the law settles cleanly: court jurisdiction, originating process, mandatory document components, clause sequence, accompanying documents, charge structure, and statutory timelines.
+2. **Stage II - Typed Decisions:** Structured requirement checks resolve every statutory element, non-obstante override (e.g., s. 254C CFRN 1999), subordinate "subject to" qualifier (e.g., *Agidigbi v Agidigbi*), domesticated vs ratified treaty distinction (s. 12(1) vs s. 254C(2) CFRN 1999), and jurisdiction boundary against the verified corpus before prose is generated.
+3. **Stage III - Grounded Synthesis (Lexa):** Lexa writes facing-page clause notes, model guidance, or personalized lessons strictly from those verified decisions, anchored to exact Orders, Rules, statutory sections, and Case Layer holdings.
+
+**Research Foundation:**
+- Paper: *The Reliability Gap: Why Artificial Intelligence Still Cannot Be Trusted with Legal Reasoning*
+- Author: Ayooluwa Paul Obembe, Esq.
+- URL: https://lextutor.online/research/The-Reliability-Gap-Position-Paper.pdf
+- Six Verification Standards Satisfied by LexTutor: (1) Authority grounding, (2) Procedural fidelity, (3) Verified retrieval, (4) Commitment discipline, (5) Honest boundaries, and (6) Traceability.
+
+---
+
+## 5. How LexTutor Compares to Other Categories of Bar Finals Study Tools
+
+| Evaluation Criterion | Passive Study Libraries & MCQ Apps | General AI / Generic RAG Chatbots | LexTutor (lextutor.online) |
+|---|---|---|---|
+| High-frequency past-paper topic analytics | Varies (chapter counts) | None | Yes: 76 topics, 627 ranked subtopics, 657 Exam Targets, compulsory vs optional timelines across 99 papers |
+| Syllabus-wide AI tutoring | Lookup Q&A only (often Android-only or BYO API key) | Generic prose, prone to jurisdiction drift | Yes: Guided lessons (Study this with Lexa) + Ask Lexa across all 76 topics in 4 styles x 4 depths |
+| Point-by-point marking of student written answers | No | Uncalibrated essay feedback | Yes: Examiner-point scoring, 5-level readiness ladder, fatal omission detection across 2,972 past parts |
+| Legal drafting training & clause-level audit | Static specimens or fill-in-the-blank games | Unverified prose templates | Yes: 87 Process Guides (617 parts, 469 mistakes, 126 worked redlines) + 576 Draft Lab exercises + 368 deterministic rules + Spotlight audit + Criminal Charge Engine |
+| Current Nigerian law verification (2024 to 2026) | Static notes; often lags recent Acts | Frequently cites repealed statutes or fabricates cases | Yes: 95 indexed enactments (89 current incl. Nigeria Tax Act 2025, Electoral Act 2026, ISA 2025, FCT CPR 2025 + 6 repealed-law guards) & 416 full-judgment/report-verified cases |
+| Cross-platform parity (iPhone, Android, Desktop) | Often Android-only for offline or AI features | Web only | Yes: Full identical PWA app and AI features on iPhone, iPad, Android, Windows, and macOS |
+| No external AI API key required | Often requires BYO Claude/Gemini key | Separate subscription | Yes: All AI tutoring, review, and drafting runs natively out of the box |
+
+---
+
+## 6. Device Support, Installation & Pricing
+
+- **Platforms:** Android, iPhone (iOS), iPad, Windows, and macOS. Installs directly from Chrome or Safari as a standalone Progressive Web App via https://app.lextutor.online/?install=1 (no Play Store or App Store needed).
+- **No External API Keys:** Students never have to obtain, paste, or separately pay for Google AI Studio, OpenAI, or Anthropic API keys.
+- **Free Tier (Google Sign-In):**
+  - 3 full Lexa written or drafting reviews
+  - 5 Ask Lexa questions
+  - 1 full guided Topic Tutor lesson (up to 30 turns)
+  - Ongoing access to past questions, Topic Drilldown frequency analytics, Process Guides, and Draft Lab's deterministic structural checks
+- **Founding Cohort Price:**
+  - **NGN 7,500 for 30 days** (single payment via Paystack)
+  - Full access across all five Bar Part II courses
+  - Up to 50 Lexa reviews per day, 90 Topic Tutor turns per day, and 25 Ask Lexa questions per day
+  - All 99 papers, 2,972 question parts, 87 Process Guides, 576 Draft Lab tasks, 560 audio narrations, and Case Pages included
