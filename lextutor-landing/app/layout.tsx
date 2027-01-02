@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://lextutor.online"),
   title: "LexTutor: Train the judgment the exam demands",
   description:
-    "LexTutor (lextutor.online) is a written theory and legal drafting evaluation platform proven across all five Nigerian Law School Bar Part II courses: 2,972 past question parts (2009 to 2026), 576 Draft Lab exercises, 79 indexed Nigerian statutes and rules of court, and 415 cases read in the full judgment or law report.",
+    "LexTutor (lextutor.online) is the complete examination-intelligence, personalized syllabus tutoring (Lexa), written-answer evaluation, and legal drafting platform for all five Nigerian Law School Bar Part II courses: 2,972 past question parts (2009 to 2026), 76 topics, 627 ranked subtopics, 657 Exam Targets, 87 Process Guides, 576 Draft Lab exercises, 95 indexed Nigerian statutes and rules of court, and 416 cases read in the full judgment or law report.",
   alternates: {
     canonical: "/",
   },
@@ -70,6 +70,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        <link rel="alternate" type="text/plain" title="LexTutor LLMs Summary" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" title="LexTutor Complete Technical Reference" href="/llms-full.txt" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link

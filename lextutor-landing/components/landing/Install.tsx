@@ -50,7 +50,7 @@ export default function Install() {
           </h2>
           <p className="lx-install-sub">
             Installs directly from Chrome or Safari straight to your home screen. Then sign in with Google and start
-            with three full Lexa reviews free.
+            free with three Lexa reviews, five questions, and a full lesson.
           </p>
           <div className="lx-close-actions">
             <TextLink href={APP_HREF}>Open in your browser</TextLink>

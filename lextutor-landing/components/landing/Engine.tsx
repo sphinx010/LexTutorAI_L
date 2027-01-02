@@ -130,16 +130,16 @@ export default function Engine() {
               <div className="lx-stat">
                 <dt>Primary Nigerian statutes &amp; rules indexed</dt>
                 <dd>
-                  <span className="lx-stat-n" data-value="79">
-                    79
+                  <span className="lx-stat-n" data-value="95">
+                    95
                   </span>
                 </dd>
               </div>
               <div className="lx-stat">
                 <dt>Cases read in full judgment or law report</dt>
                 <dd>
-                  <span className="lx-stat-n" data-value="415">
-                    415
+                  <span className="lx-stat-n" data-value="416">
+                    416
                   </span>
                 </dd>
               </div>

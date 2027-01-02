@@ -478,7 +478,9 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
               </div>
 
               <p className="lx-ws-fact">
-                99 past papers, 573 questions, 2,972 parts and 560 studio-mastered scenario read-alouds
+                {page
+                  ? "99 past papers, 573 questions, 2,972 parts, 560 studio-mastered scenario read-alouds, and voice input across iPhone, Android, and desktop"
+                  : "99 past papers, 573 questions, 2,972 parts and 560 studio-mastered scenario read-alouds"}
               </p>
             </div>
           </article>
@@ -650,7 +652,11 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                 </div>
               </div>
 
-              <p className="lx-ws-fact">Mapped weekly across all five Nigerian Law School syllabuses from 2009 to 2026</p>
+              <p className="lx-ws-fact">
+                {page
+                  ? "76 weekly topics, 627 ranked subtopics and 657 Exam Targets across all five Nigerian Law School syllabuses (2009 to 2026). Open any subtopic to study it with Lexa in four styles (Senior counsel, First principles, Side by side, Exam sharp) or ask follow-up questions in Ask Lexa, then move straight into past questions or Draft Lab."
+                  : "Mapped weekly across all five Nigerian Law School syllabuses from 2009 to 2026"}
+              </p>
             </div>
           </article>
 
@@ -783,6 +789,13 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                   </div>
                 </div>
               </div>
+              {page && (
+                <p className="lx-ws-fact">
+                  87 interactive Process Guides (617 document parts, 469 common drafting mistakes, 126 worked
+                  drafted-versus-corrected examples), 576 Draft Lab exercises including 14 editable redraft tasks, 368
+                  deterministic drafting rules, and the Criminal Charge Engine.
+                </p>
+              )}
             </div>
           </article>
 
@@ -880,6 +893,13 @@ export default function Workspaces({ page = false }: { page?: boolean }) {
                 </p>
               )}
               <LexaPoints open={pointIdx} onOpen={setPointIdx} />
+              {page && (
+                <p className="lx-ws-fact">
+                  Anchored to 95 indexed Nigerian statutes and Rules of Court (89 current, plus 6 superseded enactments
+                  tracked for repeal traps) and 416 cases read in the full judgment or law report, with in-app Case
+                  Pages and direct review-to-lesson handoff.
+                </p>
+              )}
             </div>
           </article>
         </div>
