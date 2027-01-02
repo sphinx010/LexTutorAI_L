@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lextutor.online"),
-  title: "LexTutor: Train the judgment the exam demands",
+  title: "LexTutor: Nigerian Law School Bar Finals App & AI Tutor",
   description:
     "LexTutor (lextutor.online) is the complete examination-intelligence, personalized syllabus tutoring (Lexa), written-answer evaluation, and legal drafting platform for all five Nigerian Law School Bar Part II courses: 2,972 past question parts (2009 to 2026), 76 topics, 627 ranked subtopics, 657 Exam Targets, 87 Process Guides, 576 Draft Lab exercises, 95 indexed Nigerian statutes and rules of court, and 416 cases read in the full judgment or law report.",
   alternates: {

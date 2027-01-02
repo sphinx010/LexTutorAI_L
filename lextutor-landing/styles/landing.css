@@ -1698,3 +1698,45 @@ button {
 .lx-paper-copy { margin-top: 14px; max-width: 58ch; }
 .lx-paper-link { margin-top: 20px; color: var(--accent); }
 @media (max-width: 900px) { .lx-paper-kicker { padding-top: 0; margin-bottom: 12px; } }
+
+/* ── Search-Intent Editorial Guide & Course Frequency Pages ── */
+.lx-guide-hero { padding-bottom: clamp(44px, 5.5vw, 72px); border-bottom: 1px solid rgba(42, 11, 16, 0.16); }
+.lx-guide-meta { margin: 14px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--muted); max-width: 30ch; }
+.lx-guide-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 20px; }
+.lx-guide-actions .lx-paper-link { margin-top: 0; }
+.lx-guide-lede { margin-top: 20px; max-width: 60ch; }
+.lx-guide-metrics {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px;
+  margin: clamp(28px, 3.4vw, 44px) 0 0; padding-top: 22px;
+  border-top: 1px solid rgba(42, 11, 16, 0.14);
+}
+.lx-guide-metrics dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--quiet); }
+.lx-guide-metrics dd { margin: 6px 0 0; font-family: var(--display); font-size: clamp(16px, 1.35vw, 19px); font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
+.lx-guide-section { padding-top: clamp(44px, 5.5vw, 72px); border-top: 1px solid rgba(42, 11, 16, 0.16); }
+.lx-guide-section:first-of-type { border-top: 0; }
+.lx-guide-h2 { margin: 10px 0 0; font-family: var(--display); font-size: clamp(24px, 2.3vw, 34px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; color: var(--ink); }
+.lx-guide-list { margin: 0; padding: 0; list-style: none; }
+.lx-guide-list li { padding: 20px 0; border-top: 1px solid rgba(42, 11, 16, 0.14); }
+.lx-guide-list li:first-child { padding-top: 0; border-top: 0; }
+.lx-guide-kicker { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lx-guide-list h3 { margin: 0; font-family: var(--display); font-size: clamp(18px, 1.6vw, 22px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink); }
+.lx-guide-list p { margin: 8px 0 0; max-width: 62ch; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.lx-guide-courses { margin: 0; padding: 0; list-style: none; }
+.lx-guide-courses li { border-top: 1px solid rgba(42, 11, 16, 0.16); }
+.lx-guide-courses li:last-child { border-bottom: 1px solid rgba(42, 11, 16, 0.16); }
+.lx-guide-courses a { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 20px 0; text-decoration: none; }
+.lx-guide-courses h3 { margin: 0; font-family: var(--display); font-size: clamp(19px, 1.8vw, 25px); font-weight: 500; letter-spacing: -0.025em; color: var(--ink); }
+.lx-guide-courses p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.lx-guide-courses span { flex: none; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--accent); white-space: nowrap; }
+.lx-guide-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 26px; }
+.lx-guide-links .lx-paper-link { margin-top: 0; }
+.lx-guide-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.lx-guide-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+.lx-guide-table th { text-align: left; padding: 0 12px 12px 0; border-bottom: 1px solid rgba(42, 11, 16, 0.24); font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--quiet); white-space: nowrap; }
+.lx-guide-table td { padding: 12px 12px 12px 0; border-bottom: 1px solid rgba(42, 11, 16, 0.11); color: var(--ink); vertical-align: top; }
+.lx-guide-table td.is-mono { font-family: var(--mono); font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.lx-guide-table td.is-num, .lx-guide-table th:last-child { text-align: right; padding-right: 0; }
+@media (max-width: 760px) {
+  .lx-guide-metrics { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .lx-guide-courses a { flex-direction: column; gap: 8px; }
+}
