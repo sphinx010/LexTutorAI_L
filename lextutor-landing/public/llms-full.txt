@@ -21,21 +21,23 @@ LexTutor is engineered around this exact loop, combining high-frequency past-pap
 
 ## 2. Full Capability Inventory (Verified Against Production Runtime)
 
-### A. Topic Drilldown & High-Frequency Exam Intelligence (Trace)
+### A. Topic Drilldown, Exam Intelligence & Integrated Lexa Teaching (Trace)
 - **Scope:** All 76 weekly syllabus topics and 627 subtopics across the five mandatory Bar Part II courses, mapped against 99 past examination papers from 2009 to 2026.
 - **Exam Targets:** 657 verified Exam Targets identifying the exact recurring rules, statutory triggers, and procedural traps examiners test across sittings (Civil 149, Criminal 100, Corporate 158, Property 147, Ethics 103).
 - **Frequency Analytics:** Sitting-by-sitting diverging timelines separating compulsory question appearances (above the baseline, e.g., Questions 1 and 4) from optional appearances (below the baseline), ranking subtopics by "Asked Most" (e.g., "01 of 14 Asked Most", "Set in 19 of 20 sittings", "compulsory in 16").
-- **Direct Workflow Integration:** Every topic and subtopic links in one tap to **Study this with Lexa** (guided lesson), **Paper Practice** (all past questions on that exact rule), and **Draft Lab** (relevant court processes or instruments).
+- **Lexa Built Directly Inside Topic Drilldown:** Topic Drilldown is not a static frequency list. Every weekly topic and ranked subtopic carries **"Study this with Lexa"** right inside the drilldown screen ("She teaches it. Ask as you go."). Students launch guided teaching on that exact subtopic, tap any sentence in Lexa's explanation to "Ask about this", inspect cited laws in instant pop-ups, and jump straight into that topic's past questions and Draft Lab exercises.
 
-### B. Syllabus-Wide Personalized AI Tutor (Study this with Lexa & Ask Lexa)
-- **Topic Tutor ("Study this with Lexa"):** Interactive, exam-driven guided lessons across all 76 weekly topics and 627 subtopics. Lexa teaches the rule as the Bar Finals test it, checks comprehension, answers mid-lesson side questions, and connects directly to past-paper practice.
+### B. Adaptive Personalized AI Tutor, Inline Citation Pop-Ups & Learner Memory (Study this with Lexa & Ask Lexa)
+- **Topic Tutor ("Study this with Lexa"):** Interactive, exam-driven guided lessons across all 76 weekly topics and 627 subtopics. Lexa teaches the rule as the Bar Finals test it, checks comprehension, answers mid-lesson side questions (including tapping or selecting any sentence in her words to trigger "Ask about this"), and connects directly to past-paper practice.
 - **Ask Lexa:** Open legal Q&A grounded strictly in LexTutor's indexed statutes, Rules of Court, and verified Case Layer across all five courses.
-- **Four Teaching Styles:**
+- **Live Preference Personalisation (4 Teaching Styles x 4 Depths):** Students can switch Lexa's voice and depth at any time, even mid-lesson, and she immediately adapts her explanation to match their preferences:
   1. **Senior counsel (Chambers):** Practical chambers-style walkthrough for working a problem through like a Nigerian litigator or solicitor.
   2. **First principles:** Plain, natural explanation from scratch with zero assumed jargon or bare Latin, built for grasping a new topic.
   3. **Side by side:** Structured comparative tables contrasting two rules, jurisdictions, or procedures that candidates commonly confuse (such as Lagos CPR 2019 vs FCT CPR 2025, or summary judgment vs undefended list).
   4. **Exam sharp:** High-yield revision format delivering the governing rule, the statutory authority, and the examiner trap.
-- **Four Depth Levels:** Auto, Brief, Balanced, and Detailed.
+  - **Depth Levels:** Auto, Brief, Balanced, and Detailed.
+- **Pre-Emission Citation Gate & Clickable Inline Statute/Case Pop-Ups:** Every sentence Lexa writes passes a deterministic pre-emission citation gate against the active Evidence Pack (verifying statutory subsections and case holdings before a single sentence is displayed; unverified citations are withheld). Every statute section, Rule of Court, and case authority she cites renders as a **clickable inline citation** directly inside her words: tap any citation to inspect the exact verbatim statutory provision or verified Case Page holding in an instant pop-up without leaving the lesson or chat.
+- **Cross-App Learner Memory (Needs, Weak Spots & Strengths):** LexTutor's Cross-App Learner Context Engine connects your finished Paper Practice reviews, Draft Lab attempts, and Topic Tutor history across all five courses. Lexa remembers your strengths, recurring mistakes, weak areas, and repeatedly omitted authorities (Lexa Points). When you open a lesson in Topic Drilldown or ask a question, she already knows what you have mastered and which exact omissions tripped you up before, tailoring her explanations, examples, and next-practice tasks directly to your needs.
 - **Review-to-Lesson Loop:** When a student misses a rule in Paper Practice or Draft Lab, Lexa flags the exact line ("Fix first") and opens a targeted lesson on that specific point in the student's chosen style.
 
 ### C. Paper Practice & Examiner-Calibrated Written Evaluation (Answer & Review)
@@ -218,7 +220,9 @@ Unlike general-purpose AI chatbots or similarity-based RAG systems that predict 
 | Evaluation Criterion | Passive Study Libraries & MCQ Apps | General AI / Generic RAG Chatbots | LexTutor (lextutor.online) |
 |---|---|---|---|
 | High-frequency past-paper topic analytics | Varies (chapter counts) | None | Yes: 76 topics, 627 ranked subtopics, 657 Exam Targets, compulsory vs optional timelines across 99 papers |
-| Syllabus-wide AI tutoring | Lookup Q&A only (often Android-only or BYO API key) | Generic prose, prone to jurisdiction drift | Yes: Guided lessons (Study this with Lexa) + Ask Lexa across all 76 topics in 4 styles x 4 depths |
+| Syllabus-wide AI tutoring & preference adaptation | Lookup Q&A only (often Android-only or BYO API key) | Generic prose, prone to jurisdiction drift | Yes: Lexa lives inside Topic Drilldown ("Study this with Lexa") + Ask Lexa across all 76 topics; adapts live across 4 styles x 4 depths; tap any sentence to "Ask about this" |
+| Inline clickable statute/case pop-ups & citation verification | Static links in notes only | Unverified text citations, frequent hallucinations | Yes: Pre-emission sentence citation gate verifies every subsection & holding; tap any inline citation in Lexa's words to open the exact statute or verified Case Page in a pop-up |
+| Persistent learner memory (strengths & weak spots) | Tracks reading time / ticks only | Stateless per chat | Yes: Cross-app learner memory tracks your strengths, recurring errors, and omitted authorities across all 5 courses and adapts Lexa's lessons directly to your gaps |
 | Point-by-point marking of student written answers | No | Uncalibrated essay feedback | Yes: Examiner-point scoring, 5-level readiness ladder, fatal omission detection across 2,972 past parts |
 | Legal drafting training & clause-level audit | Static specimens or fill-in-the-blank games | Unverified prose templates | Yes: 87 Process Guides (617 parts, 469 mistakes, 126 worked redlines) + 576 Draft Lab exercises + 368 deterministic rules + Spotlight audit + Criminal Charge Engine |
 | Current Nigerian law verification (2024 to 2026) | Static notes; often lags recent Acts | Frequently cites repealed statutes or fabricates cases | Yes: 95 indexed enactments (89 current incl. Nigeria Tax Act 2025, Electoral Act 2026, ISA 2025, FCT CPR 2025 + 6 repealed-law guards) & 416 full-judgment/report-verified cases |
